@@ -296,7 +296,78 @@ def shell(title, description, main, parent="", current="", edition=""):
 </body></html>"""
 
 
-def chapter_page(ch, chapters, weeks, edition):
+def prediction_field(number, field):
+    name = f"prediction-{number}"
+    attributes = f'id="{name}" data-retry="{escape(field["retry"])}" required'
+    label = escape(field["label"])
+    if "unit" in field:
+        label += f' ({escape(field["unit"])})'
+    if "options" in field:
+        options = "".join(f"<option>{escape(value)}</option>" for value in field["options"])
+        control = f'<select {attributes}><option value="">Choose…</option>{options}</select>'
+    else:
+        keyboard = 'data-signed' if field.get("signed") else 'inputmode="decimal"'
+        control = f'<input type="text" {attributes} {keyboard} maxlength="32" spellcheck="false">'
+    return f'<div><label for="{name}">{label}</label>{control}</div>'
+
+
+def add_self_check(ch, check):
+    """Reuse the original question and feedback, including when scripts are disabled."""
+    heading = ch.headings[4]
+    question = heading.getnext()
+    result = question.getnext()
+    if (not question.text_content().startswith("Self-check.") or
+            not result.text_content().startswith("Check your result.") or result.getnext() != ch.headings[5]):
+        raise ValueError(f"Review the practice section in {ch.stem}")
+
+    cases = check["cases"]
+    fields = check["fields"]
+    if len(cases) < 2 or not fields:
+        raise ValueError(f"Missing cases or prediction fields for {ch.stem}")
+    prompts, solutions = [], []
+    for index, case in enumerate(cases):
+        for field, answer in zip(fields, case["answers"], strict=True):
+            if "options" in field:
+                if answer not in field["options"]:
+                    raise ValueError(f"Unavailable prediction for {ch.stem}: {answer}")
+            elif type(answer) not in (int, float):
+                raise ValueError(f"Expected a numeric prediction for {ch.stem}: {answer}")
+        hidden = " hidden" if index else ""
+        if index == 0:
+            prompt = inner(question)
+            workings = f'<p>{MD.renderInline(case["step"])}</p><p>{inner(result)}</p>'
+        else:
+            prompt = f'<strong>Self-check.</strong> {MD.renderInline(case["prompt"])}'
+            workings = f'<p>{MD.renderInline(case["solution"])}</p>'
+        sample = f'<samp>{escape(case["sample"])}</samp>' if "sample" in case else ""
+        prompts.append(f'<div class="practice-question"{hidden}><p>{prompt}</p>{sample}</div>')
+        answers = escape(json.dumps(case["answers"], ensure_ascii=False))
+        solutions.append(f'<div data-answers="{answers}"{hidden}>{workings}</div>')
+
+    options = "".join(f'<option>{escape(case["label"])}</option>' for case in cases)
+    controls = "".join(prediction_field(i, field) for i, field in enumerate(fields, 1))
+    review = ch.headings[1 if ch.n in (1, 6) else 2]
+    block = f"""<section id="self-check" class="practice" aria-labelledby="{heading.get('id')}">
+<div class="practice-setup"><span class="eyebrow">Ungraded</span>
+<label hidden>{escape(check["control"])} <select class="case-picker" autocomplete="off">{options}</select></label></div>
+<div class="practice-prompts" aria-live="polite">{"".join(prompts)}</div>
+<form hidden autocomplete="off" novalidate>
+<div class="predictions">{controls}</div>
+<div class="practice-actions"><button type="submit" class="button small">Check prediction</button>
+<button type="button" class="retry" hidden>Try again</button></div>
+<p id="practice-feedback" class="feedback" role="status" aria-atomic="true"></p>
+</form>
+<details class="hint"><summary>Get a hint</summary><p>{MD.renderInline(check["hint"])}</p>
+<p><a href="#{review.get("id")}">Review {escape(review.text_content())}</a></p></details>
+<details class="solution"><summary>Worked solution</summary>{"".join(solutions)}</details>
+<p class="reflect"><strong>Explain it.</strong> {MD.renderInline(check["reflect"])}</p>
+</section>"""
+    ch.body.remove(question)
+    ch.body.remove(result)
+    heading.addnext(html.fragment_fromstring(block))
+
+
+def chapter_page(ch, chapters, weeks, edition, check):
     path = DOCS / "chapters" / f"{ch.stem}.md"
     body = ch.body
     first = body.find("h1")
@@ -308,6 +379,7 @@ def chapter_page(ch, chapters, weeks, edition):
     for item in [first, metadata, top_nav, bottom_nav]:
         body.remove(item)
     headings = ch.headings
+    add_self_check(ch, check)
     toc = "".join(f'<li><a href="#{h.get("id")}">{escape(h.text_content())}</a></li>' for h in headings)
     number = f"{ch.n:02}"
     week_links = "".join(
@@ -322,7 +394,7 @@ def chapter_page(ch, chapters, weeks, edition):
         action = f'<a class="button small" href="../examples/{number}/{program}">Run the example <span aria-hidden="true">↗</span></a>'
     else:
         action = '<a class="button small" href="#62-build-a-known-working-version">Start the Python build</a>'
-    quick = f'<div class="tools">{action}<a href="../{ch.pdf}">Chapter PDF</a><a href="{zip_url}" download>Chapter files (ZIP)</a><a href="{ch.stem}.md" download>Markdown</a></div>'
+    quick = f'<div class="tools">{action}<a href="#self-check">Try a self-check</a><a href="../{ch.pdf}">Chapter PDF</a><a href="{zip_url}" download>Chapter files (ZIP)</a><a href="{ch.stem}.md" download>Markdown</a></div>'
     week_label = "Weeks" if "–" in ch.week else "Week"
     hero = f'<div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter {number} <span> / </span> {week_label} {escape(ch.week)} <span> / </span> {escape(ch.time)}</p><h1>{escape(ch.title)}</h1>{quick}</div></div>'
     rail = f'<aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol>{toc}</ol></nav><p class="rail-title">Weekly work</p>{related}</aside>'
@@ -577,10 +649,11 @@ def main():
     edition = re.search(r"Edition ([\d.]+)", home.find("p").text_content()).group(1)
     chapters = read_catalog(home)
     weeks = read_weeks(chapters)
+    checks = json.loads((SITE / "self-checks.json").read_text("utf8"))
     unpack_examples(chapters, weeks)
     home_page(home, chapters, weeks, edition)
     for ch in chapters:
-        chapter_page(ch, chapters, weeks, edition)
+        chapter_page(ch, chapters, weeks, edition, checks[str(ch.n)])
     weekly_index(chapters, weeks, edition)
     for week in weeks:
         week_page(week, chapters, weeks, edition)
@@ -606,7 +679,9 @@ def main():
                 'prepared for Kapiʻolani Community College with AI-assisted drafting. The programming tasks, cases '
                 'and test records were written for ECE 160. The six-level Bloom’s taxonomy illustration and the '
                 'loaded-divider illustration are reproduced intact. The Week 3 divider and Week 12 timing comparisons '
-                'adapt the circuit examples to programming. '
+                'adapt the circuit examples to programming. The interactive chapter practice follows the '
+                '<a href="https://kcchanai.github.io/Basic-Circuit-Analysis/textbook/03-resistive-networks.html#self-check">ECE 211 divider self-check</a> '
+                'with new programming cases and feedback. '
                 '<a href="https://kcchanai.github.io/Basic-Circuit-Analysis/labs/01-read-one-voltage.html">Bloom’s figure</a> · '
                 '<a href="https://kcchanai.github.io/Basic-Circuit-Analysis/labs/03-loaded-divider.html">Divider figure and lab</a> · '
                 '<a href="https://kcchanai.github.io/Basic-Circuit-Analysis/labs/report-guide.html">Report and timing examples</a> · '

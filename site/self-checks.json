@@ -1,0 +1,387 @@
+{
+  "1": {
+    "control": "Battery entry",
+    "fields": [
+      {
+        "label": "Displayed message",
+        "options": ["Starting charge 7%", "Starting charge 07%", "Starting charge 007%", "Starting charge 7.00%"],
+        "retry": "Trace the characters between the label and the percent sign. Where would a zero be added or removed?"
+      }
+    ],
+    "hint": "Look at `field.value` in section 1.2. The button reads text. Does the code ever ask for a number?",
+    "reflect": "Try the same reading with one more leading zero. Why can the display change even when the amount of charge is the same?",
+    "cases": [
+      {
+        "label": "07",
+        "answers": ["Starting charge 07%"],
+        "step": "Join `Starting charge `, `07`, and `%` in that order. Keep both characters from the box."
+      },
+      {
+        "label": "7",
+        "answers": ["Starting charge 7%"],
+        "prompt": "Type `7` in the original battery page. What will the volunteer see after pressing **Show charge**?",
+        "solution": "The box contains one character, `7`. Joining the label, that character, and the percent sign gives `Starting charge 7%`. No instruction adds a leading zero."
+      },
+      {
+        "label": "007",
+        "answers": ["Starting charge 007%"],
+        "prompt": "A volunteer types `007` and presses **Show charge**. Predict the complete message, including any zeros.",
+        "solution": "The box supplies the three characters `0`, `0`, and `7`. The button copies them in order, so the display reads `Starting charge 007%`. Converting the text to a number first would change this behavior."
+      }
+    ]
+  },
+  "2": {
+    "control": "Cost of the first leg",
+    "fields": [
+      {
+        "label": "Completed legs",
+        "retry": "Start your count at zero. Count a leg only after its projected charge passes the reserve test. Stop at the first rejection."
+      },
+      {
+        "label": "Final charge",
+        "unit": "%",
+        "retry": "Write the projected charge beside the current charge. If a leg would leave less than 20%, the gauge keeps its previous reading."
+      }
+    ],
+    "hint": "First subtract the cost from 35. Check whether the result is **below** 20. If the leg goes ahead, use the new charge to check the one-point leg.",
+    "reflect": "Compare first-leg costs of 15 and 14 points. Why can the rover complete a different number of legs and still finish with the same charge?",
+    "cases": [
+      {
+        "label": "16 points",
+        "answers": [0, 35],
+        "step": "Start with zero completed legs. The test is `35 − 16 = 19`, followed by `19 < 20`. The loop stops before either stored value changes."
+      },
+      {
+        "label": "15 points",
+        "answers": [1, 20],
+        "prompt": "Start at 35% with a 20% reserve. Trace the costs `[15, 1]`. How many legs can the rover take, and what will the gauge show at the end?",
+        "solution": "The first leg leaves `35 − 15 = 20%`. Exactly 20% is allowed, so count one leg. The next would leave 19%. The rover stays at the first stop with **1 leg completed and 20% left**."
+      },
+      {
+        "label": "14 points",
+        "answers": [2, 20],
+        "prompt": "Start at 35% with a 20% reserve and costs `[14, 1]`. Predict both the completed count and the final gauge reading.",
+        "solution": "The first leg leaves `35 − 14 = 21%`. The next leaves `21 − 1 = 20%`, which still meets the reserve. The log ends with **2 legs completed and 20% left**."
+      }
+    ]
+  },
+  "3": {
+    "control": "Lower resistance",
+    "fields": [
+      {
+        "label": "Midpoint voltage",
+        "unit": "V",
+        "retry": "Convert the upper 1 kΩ to 1000 Ω. Multiply 10 V by the lower resistance divided by the sum of both resistances."
+      }
+    ],
+    "hint": "Draw the meter between the midpoint and ground. Which resistor is between those two points? Use that resistance on top of the fraction.",
+    "reflect": "Keep the supply and upper resistor fixed. Why does increasing the lower resistance raise the midpoint voltage?",
+    "cases": [
+      {
+        "label": "0 Ω",
+        "answers": [0],
+        "step": "Convert `1 kΩ` to `1000 Ω`. The midpoint calculation is `10 × 0 ÷ (1000 + 0) = 0 V`."
+      },
+      {
+        "label": "1000 Ω",
+        "answers": [5],
+        "prompt": "Use a 10 V supply, a 1 kΩ upper resistor, and a 1000 Ω lower resistor. Predict the midpoint voltage measured from ground.",
+        "solution": "The upper resistor is also 1000 Ω. The total is 2000 Ω, and the lower resistor accounts for half of it. The program computes `10 × 1000 ÷ 2000` and displays `Midpoint voltage 5.00 V`."
+      },
+      {
+        "label": "3000 Ω",
+        "answers": [7.5],
+        "prompt": "Keep the supply at 10 V and the upper resistor at 1 kΩ. Set the lower resistor to 3000 Ω. What voltage should the program report at the midpoint?",
+        "solution": "The total is `1000 + 3000 = 4000 Ω`. The lower resistor takes three quarters of the supply, so `10 × 3000 ÷ 4000 = 7.5 V`. The display reads `Midpoint voltage 7.50 V`. The other 2.50 V is across the upper resistor."
+      }
+    ]
+  },
+  "4": {
+    "control": "First entry in ohms",
+    "fields": [
+      {
+        "label": "First result",
+        "options": ["Valid zero", "Missing reading", "Out of range"],
+        "retry": "Remove surrounding spaces first. If a character remains, convert the text and check whether the number is negative."
+      },
+      {
+        "label": "Second result",
+        "options": ["Valid zero", "Missing reading", "Out of range"],
+        "retry": "The second box contains the digit 0. Follow that character through the empty-text check and the test for values below zero."
+      }
+    ],
+    "hint": "Look at the order of the checks in section 4.3. First `trim()` removes surrounding spaces. Then `Number` converts the remaining text. Which step can tell a blank from a measured zero?",
+    "reflect": "Why would converting the input to a number before checking for a blank change the message for spaces?",
+    "cases": [
+      {
+        "label": "Three spaces",
+        "answers": ["Missing reading", "Valid zero"],
+        "step": "After `trim()`, the first box gives `\"\"` and the second gives `\"0\"`. The first stops at the empty-text check. The second reaches the numeric check."
+      },
+      {
+        "label": "−1",
+        "answers": ["Out of range", "Valid zero"],
+        "prompt": "Select **Ohms**. Try `-1` for the first reading and `0` for the second. Predict how the checker will classify each entry.",
+        "solution": "Both entries contain digits. The first becomes −1, which fails the nonnegative range check and gives `Use a finite, nonnegative number.` The second is exactly zero and gives `0 ohms`."
+      },
+      {
+        "label": "0 with spaces",
+        "answers": ["Valid zero", "Valid zero"],
+        "prompt": "Select **Ohms**. Put a space on either side of `0` in the first reading. Use just `0` for the second run. Will the checker treat them differently?",
+        "solution": "Trimming the first entry removes the two spaces and leaves `0`. Trimming the second leaves the same character. Both convert to zero, pass the range check, and display `0 ohms`."
+      }
+    ]
+  },
+  "5": {
+    "control": "Cost of the middle leg",
+    "fields": [
+      {
+        "label": "Completed legs",
+        "retry": "Follow the route in order. Count only completed moves. A blocked leg ends the loop before the counter increases."
+      },
+      {
+        "label": "Final charge",
+        "unit": "%",
+        "retry": "The first leg uses 8 points. For each later leg, update the gauge only if the proposed charge is at least 20%."
+      }
+    ],
+    "hint": "After the first stop, write down the gauge reading. Subtract the middle cost on a separate line. If that trip is blocked, can the rover reach the start of the last leg?",
+    "reflect": "Change the middle cost by two points. Why can this change whether the final leg even gets considered?",
+    "cases": [
+      {
+        "label": "19 points",
+        "answers": [1, 37],
+        "step": "Trace `45 − 8 = 37` and then `37 − 19 = 18`. The second calculation proposes a charge below 20%, so the parcel reaches only the first stop."
+      },
+      {
+        "label": "17 points",
+        "answers": [2, 20],
+        "prompt": "Start with 45% and keep 20% in reserve. Trace costs `[8, 17, 2]`. Where does the parcel stop, and how much charge is left?",
+        "solution": "The gauge goes from 45% to 37%, then to `37 − 17 = 20%`. That landing is allowed. The last leg would leave 18%, so the loop stops with **2 legs completed and 20% left**."
+      },
+      {
+        "label": "15 points",
+        "answers": [3, 20],
+        "prompt": "At 45% charge and a 20% reserve, trace `[8, 15, 2]`. Predict the last stop the parcel can reach and the final charge.",
+        "solution": "The accepted readings are `45 − 8 = 37%`, `37 − 15 = 22%`, and `22 − 2 = 20%`. All three meet the minimum. The route ends with **3 legs completed and 20% left**."
+      }
+    ]
+  },
+  "6": {
+    "control": "Route input",
+    "fields": [
+      {
+        "label": "Program response",
+        "options": ["Invalid route input", "1 leg, 40% left", "2 legs, 20% left", "Syntax error"],
+        "retry": "Read the third number as a count. Compare it with the number of costs that follow. Only a complete route reaches the planner."
+      },
+      {
+        "label": "Exit status",
+        "retry": "Look at the return values in `main`. A successful run returns 0. A rejected input returns 1, even when compilation succeeded."
+      }
+    ],
+    "hint": "Underline the starting charge and reserve. Circle the next number. Count the values to its right before subtracting any costs.",
+    "reflect": "Run the same compiled file with a different number of costs. Why can its exit status change without another build?",
+    "cases": [
+      {
+        "label": "50 20 2 10",
+        "answers": ["Invalid route input", 1],
+        "step": "Read `50` as the starting charge, `20` as the reserve, and `2` as the number of legs. The list after the count is just `[10]`, so the input check fails before planning starts."
+      },
+      {
+        "label": "50 20 1 10",
+        "answers": ["1 leg, 40% left", 0],
+        "prompt": "Use the same compiled Rover with `50 20 1 10`. Only the declared count has changed from the first case. Predict the program’s response and exit status.",
+        "solution": "The count promises one cost and the input supplies one. The move leaves `50 − 10 = 40%`, above the reserve. The program prints `Legs completed 1` and `Final charge 40%`. It exits with status `0`."
+      },
+      {
+        "label": "50 20 2 10 20",
+        "answers": ["2 legs, 20% left", 0],
+        "prompt": "Run your freshly compiled Rover with `50 20 2 10 20`. Predict the response and exit status now that the second cost is present.",
+        "solution": "Two costs follow the count of two. The charge falls to 40% and then to 20%. Equality is allowed. The program prints `Legs completed 2` and `Final charge 20%`. It exits with status `0`."
+      }
+    ]
+  },
+  "7": {
+    "control": "Final position",
+    "fields": [
+      {
+        "label": "Number returned",
+        "signed": true,
+        "retry": "Subtract the starting position from the final position and divide by the elapsed seconds. Enter just the signed number."
+      },
+      {
+        "label": "Message from describe",
+        "options": ["-2 m/s", "-2.00 m/s", "0 m/s", "0.00 m/s", "2 m/s", "2.00 m/s"],
+        "retry": "Check the sign of your number and trace `toFixed(2)`. How many digits does the display keep after the decimal point?"
+      }
+    ],
+    "hint": "Read the arguments as two time and position pairs. The cart starts at 9 m and travels for 3 seconds. Work out the change in position before formatting anything.",
+    "reflect": "Move the endpoint from one side of 9 m to the other. Why does the sign change? Which result would you use in another calculation?",
+    "cases": [
+      {
+        "label": "3 m",
+        "answers": [-2, "-2.00 m/s"],
+        "step": "Divide the change in position by the change in time. Here `(3 − 9) ÷ (5 − 2) = −6 ÷ 3 = −2`."
+      },
+      {
+        "label": "9 m",
+        "answers": [0, "0.00 m/s"],
+        "prompt": "Keep the two times and change the final position to 9 m. Predict the return from `averageVelocity(2, 9, 5, 9)` and the message from `describe`.",
+        "solution": "The time interval is 3 s. Both positions are 9 m, so `(9 − 9) ÷ 3 = 0`. The function returns the number `0`. The display adds two decimal places and units to give `0.00 m/s`. The endpoints alone cannot tell us whether the cart moved in between."
+      },
+      {
+        "label": "15 m",
+        "answers": [2, "2.00 m/s"],
+        "prompt": "Call `averageVelocity(2, 9, 5, 15)`. What number comes back, and what will `describe` show your lab partner?",
+        "solution": "The change is `15 − 9 = 6 m` over `5 − 2 = 3 s`. Dividing gives the number `2`. Formatting that positive value produces the text `2.00 m/s`."
+      }
+    ]
+  },
+  "8": {
+    "control": "Row with an extra field",
+    "fields": [
+      {
+        "label": "File line number",
+        "retry": "Count the header as line 1 and move down one line per row. Look for a row with two commas, which separate three fields."
+      }
+    ],
+    "hint": "Read the header as the first line on the screen. Trace downward, checking for exactly two fields on each measurement line.",
+    "reflect": "Move the extra field to another row. Why is the reported file line always one more than the measurement number?",
+    "cases": [
+      {
+        "label": "Second measurement",
+        "sample": "t_s,x_m\n0,0\n1,2,7",
+        "answers": [3],
+        "step": "Count the header, then the row `0,0`, then the row `1,2,7`. That last row splits into `1`, `2`, and `7`."
+      },
+      {
+        "label": "First measurement",
+        "sample": "t_s,x_m\n0,0,7\n1,2",
+        "answers": [2],
+        "prompt": "Move the extra field to the first measurement. Which line will the reader flag when you open this file?",
+        "solution": "The first line is the correct header. The very next line, `0,0,7`, has three fields. The reader stops there with `Line 2: expected two fields.` It never needs to inspect the final row."
+      },
+      {
+        "label": "Third measurement",
+        "sample": "t_s,x_m\n0,0\n1,2\n3,6,7",
+        "answers": [4],
+        "prompt": "Start with the working two-measurement sample and append `3,6,7`. Predict the first line the reader will flag.",
+        "solution": "The header is line 1. Both original measurements pass on lines 2 and 3. The new row contains three fields, so the report is `Line 4: expected two fields.`"
+      }
+    ]
+  },
+  "9": {
+    "control": "Cart data",
+    "fields": [
+      {
+        "label": "Average velocity",
+        "signed": true,
+        "unit": "m/s",
+        "retry": "Subtract the first position from the last. Divide by the difference between the two clock readings, even when a middle row is present."
+      }
+    ],
+    "hint": "Each row starts with time in seconds, followed by position in metres. Which two times mark the beginning and end of this trip?",
+    "reflect": "Start with the original endpoints for each trial. Why does adding a middle reading leave the average alone while changing the final position changes it?",
+    "cases": [
+      {
+        "label": "Original endpoints",
+        "sample": "t_s,x_m\n10,7\n13,1",
+        "answers": [-2],
+        "step": "Use the two columns separately. The calculation is `(1 − 7) ÷ (13 − 10) = −6 ÷ 3`."
+      },
+      {
+        "label": "Add a reading at 11 s",
+        "sample": "t_s,x_m\n10,7\n11,6\n13,1",
+        "answers": [-2],
+        "prompt": "The team adds a reading of 6 m at 11 s. The gaps are now one second and two seconds. Predict the signed average velocity for the full trip.",
+        "solution": "The cart moves −1 m and then −5 m. The two intervals last `1 + 2 = 3 s`. The endpoints still give `(1 − 7) ÷ (13 − 10) = −2 m/s`. The program reports `Average velocity -2.00 m/s`. Counting two gaps as two seconds would give a different answer."
+      },
+      {
+        "label": "End at 10 m",
+        "sample": "t_s,x_m\n10,7\n13,10",
+        "answers": [1],
+        "prompt": "Return to the two original times. Change only the final position to 10 m. What signed average velocity will the program display?",
+        "solution": "The cart moves toward larger positions. The displacement is `10 − 7 = 3 m` and the interval is `13 − 10 = 3 s`. Dividing gives `Average velocity 1.00 m/s`."
+      }
+    ]
+  },
+  "10": {
+    "control": "Second force",
+    "fields": [
+      {
+        "label": "Net force",
+        "signed": true,
+        "unit": "N",
+        "retry": "Keep both signs as you add the forces. Sketch 4 N to the right, then move left by the size of the second force."
+      },
+      {
+        "label": "Net direction",
+        "options": ["Left", "Right", "Neither"],
+        "retry": "Match the sign of the sum to the arrow. Positive points right, negative points left, and a zero net force has no direction."
+      },
+      {
+        "label": "Balance",
+        "options": ["Balanced", "Unbalanced"],
+        "retry": "Look at the equality test. Only a sum of exactly zero is balanced in this version of the program."
+      }
+    ],
+    "hint": "Draw the arrows from the same starting point. Cancel equal lengths pointing in opposite directions, then look at what is left.",
+    "reflect": "Keep the rightward force fixed at 4 N. How can the net direction reverse while the program still says Unbalanced?",
+    "cases": [
+      {
+        "label": "−9 N",
+        "answers": [-5, "Left", "Unbalanced"],
+        "step": "Take right as positive. Adding the signed forces gives `4 + (−9) = −5 N`. The negative sign points left."
+      },
+      {
+        "label": "−4 N",
+        "answers": [0, "Neither", "Balanced"],
+        "prompt": "Enter `4,-4` in the cart tool. Predict the net force, the direction of the net force, and the balance message.",
+        "solution": "The signed sum is `4 + (−4) = 0 N`. The arrows cancel exactly. There is no net direction, and the report reads `Net 0 N` and `Balanced`."
+      },
+      {
+        "label": "−1 N",
+        "answers": [3, "Right", "Unbalanced"],
+        "prompt": "Enter `4,-1` in the cart tool. Which way does the net force point, how large is it, and what does the balance check report?",
+        "solution": "One newton of the 4 N rightward push is canceled by the leftward pull. The sum `4 + (−1) = 3 N` points right. The display reads `Net 3 N` and `Unbalanced`."
+      }
+    ]
+  },
+  "11": {
+    "control": "Second force reading",
+    "fields": [
+      {
+        "label": "First decision",
+        "options": ["Within tolerance", "Outside tolerance"],
+        "retry": "Compare the magnitude of −0.50 N with the tolerance. Look at whether the comparison includes equality."
+      },
+      {
+        "label": "Second decision",
+        "options": ["Within tolerance", "Outside tolerance"],
+        "retry": "Convert the second reading to hundredths. Drop the direction sign and compare the resulting count with 50."
+      }
+    ],
+    "hint": "Run the tool twice with one force per run. In each run, count hundredths of a newton away from zero. Check the `<=` sign before you decide.",
+    "reflect": "Compare −0.51 N and +0.51 N. Why does changing direction leave the decision alone while changing the magnitude by 0.01 N can reverse it?",
+    "cases": [
+      {
+        "label": "−0.51 N",
+        "answers": ["Within tolerance", "Outside tolerance"],
+        "step": "The tests on the two runs are `50 ≤ 50` and `51 ≤ 50`. The first is true and the second is false."
+      },
+      {
+        "label": "−0.49 N",
+        "answers": ["Within tolerance", "Within tolerance"],
+        "prompt": "Keep the tolerance at 0.50 N. Evaluate `-0.50` and then `-0.49` as two separate single-force runs. Predict the decision for each.",
+        "solution": "The first force is 50 hundredths from zero, exactly at the permitted limit. The second is 49 hundredths away, just inside it. Both runs report `Within tolerance`."
+      },
+      {
+        "label": "+0.51 N",
+        "answers": ["Within tolerance", "Outside tolerance"],
+        "prompt": "Use a 0.50 N tolerance. Try `-0.50` in one run and `+0.51` in a second run. Does changing direction affect the decision?",
+        "solution": "The first magnitude is 50 hundredths of a newton, which is allowed. The second is 51 hundredths, one beyond the limit. The first run gives `Within tolerance` and the second gives `Outside tolerance`. The sign determines direction, while the test uses magnitude."
+      }
+    ]
+  }
+}
