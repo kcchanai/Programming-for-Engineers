@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compile, troubleshoot, and document a Rover program · ECE 160</title>
+<meta name="description" content="Compile Python, repair the build, and repeat independent route tests">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 06 <span> / </span> Weeks 7–8 <span> / </span> 90–115 min</p><h1>Compile, troubleshoot, and document a Rover program</h1><div class="tools"><a class="button small" href="#62-build-a-known-working-version">Start the Python build</a><a href="../Chapter%20PDFs/ECE160-06-compile-debug-and-document.pdf">Chapter PDF</a><a href="../labs/ECE160-06-examples.zip" download>Chapter files (ZIP)</a><a href="06-compile-debug-and-document.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#61-follow-one-route-from-paper-to-a-program">6.1 Follow one route from paper to a program</a></li><li><a href="#62-build-a-known-working-version">6.2 Build a known working version</a></li><li><a href="#63-cause-and-repair-a-compiler-error">6.3 Cause and repair a compiler error</a></li><li><a href="#64-a-successful-build-can-still-give-a-wrong-answer">6.4 A successful build can still give a wrong answer</a></li><li><a href="#65-practice-and-feedback">6.5 Practice and feedback</a></li><li><a href="#66-individual-build-record-and-transfer">6.6 Individual build record and transfer</a></li><li><a href="#67-recap-and-notebook-practice">6.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#61-follow-one-route-from-paper-to-a-program">6.1 Follow one route from paper to a program</a></li><li><a href="#62-build-a-known-working-version">6.2 Build a known working version</a></li><li><a href="#63-cause-and-repair-a-compiler-error">6.3 Cause and repair a compiler error</a></li><li><a href="#64-a-successful-build-can-still-give-a-wrong-answer">6.4 A successful build can still give a wrong answer</a></li><li><a href="#65-practice-and-feedback">6.5 Practice and feedback</a></li><li><a href="#66-individual-build-record-and-transfer">6.6 Individual build record and transfer</a></li><li><a href="#67-recap-and-notebook-practice">6.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> This is the Python lab. You already know its engineering question from the browser Rover. Can the cart take the next leg and still keep its reserve? The new part is how you build and run the program. Keep two windows open. In the <strong>editor</strong> you save the program. In the <strong>terminal</strong> you type a command, press Enter, and read the reply. Open the Python 3 (CPython) setup directions for your device in Lamakū.</p>
+<p><strong>By the end.</strong> You’ll be able to compile the saved Python instructions into a runnable bytecode file, use a compiler message to repair one error, and use a route test to find a different error. You’ll document the repair so someone can repeat it. This is the required compile-and-debug lab (O4). The route also practises algorithm design (O1). Chapter 7 returns to browser JavaScript.</p>
+<h2 id="61-follow-one-route-from-paper-to-a-program">6.1 Follow one route from paper to a program</h2>
+<p>A rover starts at 50% charge. It must keep 20% in reserve. Its next trip costs 30 percentage points. The dispatcher says, “Take a leg if it will leave <strong>at least</strong> the reserve. Stop at the first leg you cannot take.” Before using a computer, write down whether the rover moves, what its gauge will read, and which words decide a tie.</p>
+<p>Two classmates hand over the same rover screen capture. One can also give you the source, Python version, build command, and route that produced it. Imagine taking the next shift at the equipment desk. Which handoff lets you check a change to the reserve rule yourself?</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">In your editor or terminal</th>
+<th scope="col">What you have afterward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Edit and save</strong> <code>rover.py</code>.</td>
+<td><strong>Source</strong>, the Python instructions you can read and change.</td>
+</tr>
+<tr>
+<td><strong>Compile</strong> the saved file with CPython.</td>
+<td><strong>Bytecode</strong> in <code>rover.pyc</code>, instructions for the Python interpreter. A syntax error can stop this step.</td>
+</tr>
+<tr>
+<td><strong>Run</strong> the compiled file with a route.</td>
+<td><strong>Output</strong>, the trips completed and charge remaining. Compare these with your paper prediction.</td>
+</tr>
+</tbody>
+</table>
+</div><p>CPython is the Python implementation used in this lab. It normally handles compilation for you when you run a script. Here you give a separate build command so you can see whether the source compiled, locate the file it produced, and then test that particular build. The same Python installation can read the bytecode it wrote. <a href="https://docs.python.org/3/glossary.html#term-bytecode">Python glossary on bytecode</a></p>
+<h2 id="62-build-a-known-working-version">6.2 Build a known working version</h2>
+<p>Create a practice folder. Save the <a href="../labs/rover.py">Rover starter</a> there as <code>rover.py</code>, or copy the entire source block below into a plain-text file with that name. Both contain the same program. Open your course terminal. It keeps track of one folder at a time. Type <code>pwd</code> and press Enter to see which folder it is using. Type <code>ls</code> to list the files there. Both commands work in PowerShell and Bash.</p>
+<p>If <code>rover.py</code> is elsewhere, type <code>cd</code> (change folder), a space, and the path to your practice folder in quotation marks. For example, if the terminal is in <code>ECE160</code> and the file is in a folder named <code>rover-lab</code> inside it, enter <code>cd "rover-lab"</code>. Type <code>ls</code> again. Seeing the exact name <code>rover.py</code> is your check that you are ready to build. Enter these commands in the terminal window. Keep the editor open for the Python source below.</p>
+<p>For your first reading, find just <code>def plan_route</code>. This function makes the route decision you know. Read <code>for cost in costs:</code> as “for each cost on the route.” The colon and indented lines group the steps that go together. Point to the <code>break</code> that stops the trip and the two lines that update charge and count when the leg fits. You can run the supplied input reader and test runner before learning how to write one yourself.</p>
+<pre><code class="language-python"># Campus Rover · ECE 160 · MIT License (see ../LICENSE-CODE.txt)
+import re
+import sys
+
+
+def plan_route(charge, reserve, costs):
+    completed = 0
+    for cost in costs:
+        projected = charge - cost
+        # A leg may end at the reserve. A rejected leg consumes no charge.
+        if projected &lt; reserve:
+            break
+        charge = projected
+        completed += 1
+    return completed, charge
+
+
+def read_route(text):
+    fields = text.split()
+    if not 4 &lt;= len(fields) &lt;= 11:
+        return None
+    # Each space-separated field must be one whole number, with an optional sign.
+    if any(re.fullmatch(r"[+-]?[0-9]+", field) is None for field in fields):
+        return None
+    try:
+        charge, reserve, count, *costs = map(int, fields)
+    except ValueError:
+        return None
+    if not 0 &lt;= reserve &lt;= charge &lt;= 100 or count != len(costs):
+        return None
+    if any(cost &lt; 1 or cost &gt; 100 for cost in costs):
+        return None
+    return charge, reserve, costs
+
+
+def main():
+    route = read_route(sys.stdin.read())
+    if route is None:
+        print("Invalid route input", file=sys.stderr)
+        return 1
+    completed, charge = plan_route(*route)
+    print(f"Legs completed {completed}")
+    print(f"Final charge {charge}%")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+<p>The supplied <code>read_route</code> handles the typing details for you. Read <code>50 20 1 30</code> as <strong>starting charge, reserve, number of legs, then one cost per leg</strong>. Use spaces between whole numbers. Start at 0–100%, set the reserve between zero and the start, and supply 1–8 costs of 1–100 percentage points each. If the reader rejects the input, <code>main</code> prints <code>Invalid route input</code>. For valid input, <code>main</code> calls the planner and prints its two answers. The braces inside <code>f"Final charge {charge}%"</code> put the final value into a label, much like inserting a value into a JavaScript template string.</p>
+<p>Enter these three commands <strong>one at a time</strong> in the terminal. If your course setup uses <code>python3</code> or <code>py -3</code>, substitute that command for <code>python</code> in <strong>every</strong> build and run. The first command should report Python 3. Run the third line only after the second succeeds.</p>
+<pre><code class="language-sh">python --version
+python -m compileall -b -f rover.py
+echo "50 20 1 30" | python rover.pyc
+</code></pre>
+<p>The middle command asks Python’s <code>compileall</code> tool to build the program. The <code>-b</code> option puts <code>rover.pyc</code> beside <code>rover.py</code>. The <code>-f</code> option asks for a fresh build. Look for the compile message and any errors, then use <code>ls</code> to find the new file. In the last command, the vertical bar passes the text from <code>echo</code> into the compiled program. If you typed only <code>python rover.pyc</code> and the terminal is waiting, press Ctrl+C to return to the prompt. Then enter the whole line, starting with <code>echo</code>. <a href="https://docs.python.org/3/library/compileall.html#command-line-use">Python’s compileall command-line options</a></p>
+<p>Expected output from the <strong>run</strong> follows.</p>
+<pre><code class="language-text">Legs completed 1
+Final charge 20%
+</code></pre>
+<p>Trace the decision. Fifty minus 30 is 20, exactly the reserve. The rover can take one trip and the gauge shows 20%. If you see those two lines, you’ve completed a full build and run. This is a good place to pause. Save your command and output. When you come back, run the same route once before trying the deliberate error in 6.3.</p>
+<h2 id="63-cause-and-repair-a-compiler-error">6.3 Cause and repair a compiler error</h2>
+<p>Keep a working copy of the starter. In your practice file, remove the colon from <code>for cost in costs:</code> and save. Run <code>python -m compileall -b -f rover.py</code> again. <strong>A compiler error is the result you are looking for in this step.</strong> Stop at the build. Copy the error message and the source line it points to into your lab notes. On recent CPython versions the message ends with</p>
+<pre><code class="language-text">SyntaxError: expected ':'
+</code></pre>
+<p>A <strong>diagnostic</strong> is the compiler’s report about a problem. Read the filename and line number, then compare the displayed line with the loop above. Python expected the colon that begins the loop body. Restore it, save, and run the build command again. After a successful compile, repeat the run for <code>50 20 1 30</code> and record the actual result. Compiler wording and line numbers can vary by version and by where you saved your edits.</p>
+<p>If the terminal says <code>Can't list 'rover.py'</code>, use <code>pwd</code> and <code>ls</code> to check the folder and filename. If it cannot find <code>python</code>, check the launcher in your Lamakū setup directions. If you’re still stuck on setup, you can ask in Course Questions or by private UH email. Share the command, the message, and which step you reached. You can omit your username and the private parts of the file path. While you wait, you can still trace the route on paper.</p>
+<p>After a failed build, an older <code>rover.pyc</code> can remain in the folder. Save the repair and confirm a successful fresh build before trusting another run.</p>
+<h2 id="64-a-successful-build-can-still-give-a-wrong-answer">6.4 A successful build can still give a wrong answer</h2>
+<p>With the colon restored, change only <code>if projected &lt; reserve:</code> to <code>if projected &lt;= reserve:</code>. Predict the outcome for a leg that lands exactly on the reserve. Save the edit, compile again, and run the compiled file on <code>50 20 1 30</code>. The build succeeds. The faulty run produces:</p>
+<pre><code class="language-text">Legs completed 0
+Final charge 50%
+</code></pre>
+<p>Both comparisons are valid Python. Only one matches the dispatcher’s rule. With <code>&lt;=</code> the program sees that 20 equals 20 and takes the <code>break</code> before storing the charge. That is a <strong>logic defect</strong>. The boundary test supplies the evidence for the repair. Restore <code>&lt;</code>, save, recompile, and rerun the equality test. Expect one leg and 20%. Then try a route where you must stop in the middle.</p>
+<pre><code class="language-sh">echo "40 20 3 5 30 1" | python rover.pyc
+</code></pre>
+<p>Expected output follows.</p>
+<pre><code class="language-text">Legs completed 1
+Final charge 35%
+</code></pre>
+<p>Trace it aloud. After the five-point leg the gauge reads 35%. Spending another 30 points would leave 5%, below the 20% reserve. The rover stops with 35% still on its gauge. It never attempts the last one-point leg. In your source comment, explain why the assignment to <code>charge</code> comes <strong>after</strong> the stop test.</p>
+<figure><a href="../figures/06-build-and-test-failures.svg"><img src="../figures/06-build-and-test-failures.png" alt="CPython compiles rover.py to rover.pyc. A missing loop colon stops the build. After a successful build, the equality test gives one leg at 20% with the correct rule and zero legs at 50% with the faulty rule." loading="lazy" decoding="async"></a><figcaption><strong>Figure 6.1. Finding a failure in the build or the run.</strong> Follow the path for a missing colon to the compiler message. Follow the successful build to the two reserve comparisons. Each branch uses the same input, so the first difference in output points back to the stop decision.</figcaption>
+</figure>
+<p><strong>Repeat your route tests.</strong> A <strong>test runner</strong> sends inputs to the compiled program and compares the output with answers you worked out separately. Open the supplied <code>check_rover.py</code> beside <code>rover.py</code> in the chapter examples, or save the following code with that name. Start at the list called <code>cases</code>. Read a row as “route to send, completed legs I expect, final charge I expect.” Trace one row on paper. Those two expected numbers come from the dispatch rule.</p>
+<pre><code class="language-python"># Campus Rover regression checks · MIT License (see ../LICENSE-CODE.txt)
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    compiled = Path(__file__).with_name("rover.pyc")
+    if not compiled.is_file():
+        print("Build rover.pyc successfully before running these checks.")
+        return 1
+
+    # Route text, expected completed legs, expected charge in percent.
+    cases = [
+        ("50 20 3 5 4 1", 3, 40),
+        ("30 20 1 10", 1, 20),
+        ("40 20 3 5 30 1", 1, 35),
+    ]
+    passed = True
+    for route, legs, charge in cases:
+        expected = [f"Legs completed {legs}", f"Final charge {charge}%"]
+        run = subprocess.run(
+            [sys.executable, str(compiled)], input=route + "\n",
+            text=True, capture_output=True,
+        )
+        observed = run.stdout.splitlines()
+        if run.returncode == 0 and observed == expected:
+            print("PASS", route)
+        else:
+            passed = False
+            print("FAIL", route)
+            print("  Expected", expected)
+            print("  Observed", observed, "exit", run.returncode)
+            if run.stderr:
+                print(run.stderr.strip())
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+<ol>
+<li>In one practice folder, keep <code>rover.py</code> and <code>check_rover.py</code> side by side. Save the working route rule and run <code>python -m compileall -b -f rover.py</code>. After that succeeds, run <code>python check_rover.py</code> using the same Python. Look for three lines starting with <code>PASS</code>.</li>
+<li>In this practice folder, try the <code>&lt;=</code> change from the start of 6.4, save, and rebuild. Run the checks again. The equality row should say <code>FAIL</code>. Read its <strong>Expected</strong> and <strong>Observed</strong> lines side by side. That difference tells you which decision to revisit.</li>
+<li>Restore <code>&lt;</code>, save, rebuild, and rerun the checks. Add one row for a route you chose, with the two numbers you predicted by hand. A <code>PASS</code> tells you about that particular route.</li>
+</ol>
+<h2 id="65-practice-and-feedback">6.5 Practice and feedback</h2>
+<p><strong>Self-check.</strong> With a successful fresh build from section 6.3, replace the route in the run command with <code>50 20 2 10</code>. Before running the compiled file, identify what the <code>2</code> promises and look for that many costs.</p>
+<p><strong>Check your result.</strong> The input promises two costs and supplies one. The compiled program prints <code>Invalid route input</code> as an error message and exits with status 1, a signal that it couldn’t finish that run. Use the same build with the complete route <code>50 20 1 30</code>. One leg finishes at 20%. You changed the data and the same build ran successfully. What does that tell you about where to look for the first problem?</p>
+<h2 id="66-individual-build-record-and-transfer">6.6 Individual build record and transfer</h2>
+<p><strong>Week 7.</strong> Submit your commented <code>rover.py</code> and a short build and test record privately in Lamakū. Use what you collected in 6.2–6.4. Record the Python version, build and run commands, syntax message and repair. For the wrong and repaired comparisons, put the input, your prediction, and the actual output beside one another. Include an earlier route you reran. Imagine your instructor starting with the source in an empty folder. Could they build it and see the results you describe?</p>
+<p><strong>Independent practice for week 8.</strong> A teammate proposes testing the <em>current</em> charge before each leg. In a fresh practice copy change <code>if projected &lt; reserve:</code> to <code>if charge &lt; reserve:</code>. Invent a route where those two questions give different answers. Predict both outputs on paper, compile the altered file, run it, and identify the first wrong decision. Repair the rule and add a comment in your own words. Recompile and record what happens with your new route and a previous test. For the individual checkpoint use the instructor’s fresh case and independent-work directions.</p>
+<h2 id="67-recap-and-notebook-practice">6.7 Recap and notebook practice</h2>
+<p>The <strong>source</strong> is the file you edit. <strong>Compilation</strong> translates it to bytecode for CPython. A <strong>syntax diagnostic</strong> tells you where the compiler could not read the program. A <strong>boundary test</strong> checks behavior where a decision changes. A <strong>regression test</strong> reruns an earlier case after a repair to check that it still passes.</p>
+<p>Practise on paper or in your editor with 6.5. Predict, try it, use a hint if needed, then check and explain. For optional notebook practice, select this chapter as the only source. Ask the tutor to give one question, wait for your attempt, and offer a smaller step or a new challenge based on your answer. Label its advice <strong>Suggestion</strong>. Mark a claim <strong>Verified</strong> after checking the cited passage or running the code yourself. Practice is ungraded.</p>
+<ul>
+<li><strong>Recall or flashcard.</strong> Use section 6.1 to ask which file I edit, which one the build produces, and which one I run. Start with one of those questions.</li>
+<li><strong>Trace with a tutor.</strong> Use section 6.4 to change one cost. Wait for me to predict the first decision and the stored charge before showing feedback.</li>
+<li><strong>Debug.</strong> Use 6.3–6.4 to give me one failing build or test. Wait for me to choose the next command and explain what its result would establish.</li>
+</ul>
+<p>You can complete the lab with the chapter, an editor, a terminal, and the worked build and test inputs. If the assignment permits it, Gemini Canvas is optional for a hint or a draft. Keep your own prediction, saved source, and actual Python build and run results. The course submission and instructor feedback belong in Lamakū.</p>
+<p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
+<nav class="adjacent" aria-label="Neighboring chapters"><a href="05-loops-and-stop-rules.html"><small>Previous · Chapter 05</small>Loops and the first leg a rover cannot take</a><a href="07-functions-and-known-answers.html"><small>Next · Chapter 07</small>Functions and known answers</a></nav></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

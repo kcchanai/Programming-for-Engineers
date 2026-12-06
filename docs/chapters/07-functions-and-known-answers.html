@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and known answers · ECE 160</title>
+<meta name="description" content="Give the calculation and the display separate jobs">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 07 <span> / </span> Week 9 <span> / </span> 55–75 min</p><h1>Functions and known answers</h1><div class="tools"><a class="button small" href="../examples/07/velocity.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-07-functions-and-known-answers.pdf">Chapter PDF</a><a href="../labs/ECE160-07-examples.zip" download>Chapter files (ZIP)</a><a href="07-functions-and-known-answers.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#71-put-a-motion-calculation-in-one-place">7.1 Put a motion calculation in one place</a></li><li><a href="#72-specify-the-contract-before-implementing-it">7.2 Specify the contract before implementing it</a></li><li><a href="#73-run-the-calculation-and-its-caller">7.3 Run the calculation and its caller</a></li><li><a href="#74-predict-the-direction-then-try-a-defect">7.4 Predict the direction, then try a defect</a></li><li><a href="#75-practice-and-feedback">7.5 Practice and feedback</a></li><li><a href="#76-motion-lab-connection-and-independent-demonstration">7.6 Motion lab connection and independent demonstration</a></li><li><a href="#77-recap-and-notebook-practice">7.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#71-put-a-motion-calculation-in-one-place">7.1 Put a motion calculation in one place</a></li><li><a href="#72-specify-the-contract-before-implementing-it">7.2 Specify the contract before implementing it</a></li><li><a href="#73-run-the-calculation-and-its-caller">7.3 Run the calculation and its caller</a></li><li><a href="#74-predict-the-direction-then-try-a-defect">7.4 Predict the direction, then try a defect</a></li><li><a href="#75-practice-and-feedback">7.5 Practice and feedback</a></li><li><a href="#76-motion-lab-connection-and-independent-demonstration">7.6 Motion lab connection and independent demonstration</a></li><li><a href="#77-recap-and-notebook-practice">7.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> We’re back in browser JavaScript. Sketch a track and mark 1 m and 7 m. A cart going from the first mark to the second changes position by 6 m. You’ll turn that idea into a calculation you can reuse.</p>
+<p><strong>By the end.</strong> You’ll be able to give a function one job, follow the values it receives and returns, and check its result by hand. This develops O1 (design an algorithm) and O2 (express a mathematical solution in code).</p>
+<h2 id="71-put-a-motion-calculation-in-one-place">7.1 Put a motion calculation in one place</h2>
+<p>A volunteer marks positions on a straight track and watches a cart roll past. The checkout table needs a label telling a person which way it moved. A graph needs a number. Choose right as positive. A negative result then means the cart ended to the left of where it started. What should the calculation give both users?</p>
+<p>At 0 s the cart is at the 1 m mark. At 2 s it is at the 7 m mark. Subtract the starting position from the ending position to get the <strong>displacement</strong>, 7 − 1 = +6 m. Subtract the clock readings to get <strong>elapsed time</strong>, 2 − 0 = 2 s. The <strong>average velocity</strong> is +6 m divided by 2 s, or +3 m/s. A table, a graph, and a second lab partner could all use the same calculation.</p>
+<p>The <strong>function</strong> <code>averageVelocity</code> gives a reusable name to that calculation. Think of four labeled blanks on a lab sheet. Start time, start position, end time, and end position are its <strong>parameters</strong>.</p>
+<p>Fill the blanks with 0, 1, 2 and 7. Those numbers are the <strong>arguments</strong>. The line asking the function to use them is the <strong>caller</strong>. That <strong>call</strong> sends four numbers in and gets one <strong>return value</strong>, the number 3. Figure 7.1 traces the trip.</p>
+<h2 id="72-specify-the-contract-before-implementing-it">7.2 Specify the contract before implementing it</h2>
+<p>A function’s <strong>contract</strong> tells you what goes in and what comes back. Give four finite lab readings in the order above, in seconds and metres. With increasing time you get a signed number in m/s. With equal or decreasing times you get <code>null</code>, meaning no interval velocity is available.</p>
+<p>A <strong>known answer</strong> is one you can work out independently. A trip from 1 m to 7 m in 2 s gives +3 m/s. A cart that stays at 4 m for 2 s gives 0 m/s. Both are numbers the graph can use.</p>
+<p>Two observations of 4 m can also fit a cart that went out and came back. Its average velocity would still be zero. If we know it travelled 1 m out and 1 m back in those 2 s, its average <em>speed</em> was 2 m divided by 2 s, or 1 m/s. <a href="https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity">OpenStax, displacement and average velocity</a> · <a href="https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed">OpenStax, speed</a></p>
+<p>Equal clock readings give zero elapsed time, so you cannot divide to get a velocity. If you’re unsure whether to expect <code>0</code> or <code>null</code>, check what the clock did first.</p>
+<p><strong>Give one function a job you can check.</strong> Ask a partner or an optional coding assistant for one change. “Work on the display only. Try fictional readings in seconds and metres. Show the signed velocity and its unit. Ask me before changing what the calculation returns.” Working alone, cover the display lines in section 7.3 and sketch them yourself. Predict one number by hand, then check what travels from the calculation to the screen.</p>
+<h2 id="73-run-the-calculation-and-its-caller">7.3 Run the calculation and its caller</h2>
+<p>Save this file as <code>velocity.html</code> in a plain-text editor and open it in a browser. The two calls at the bottom are two experiments using the same function.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Cart interval velocity&lt;/title&gt;
+&lt;main&gt;
+&lt;h1&gt;Cart interval velocity&lt;/h1&gt;
+&lt;pre id="report"&gt;&lt;/pre&gt;
+&lt;/main&gt;
+&lt;script&gt;
+function averageVelocity(startTime, startPosition, endTime, endPosition) {
+  const elapsed = endTime - startTime;
+  if (elapsed &lt;= 0) return null;
+  const displacement = endPosition - startPosition;
+  return displacement / elapsed;
+}
+
+function describe(value) {
+  if (value === null) return "Time must increase.";
+  return value.toFixed(2) + " m/s";
+}
+
+const outward = averageVelocity(0, 1, 2, 7);
+const paused = averageVelocity(1, 4, 3, 4);
+document.getElementById("report").textContent =
+  "Outward " + describe(outward) + "\nPaused " + describe(paused);
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">Outward 3.00 m/s
+Paused 0.00 m/s
+</code></pre>
+<figure><a href="../figures/07-function-return-and-display.svg"><img src="../figures/07-function-return-and-display.png" alt="Observations at 0 s, 1 m and 2 s, 7 m enter averageVelocity. The number 3 returns to outward. The separate describe function formats it as the text 3.00 m/s." loading="lazy" decoding="async"></a><figcaption><strong>Figure 7.1. From four arguments to a number and a readout.</strong> Follow <code>averageVelocity(0, 1, 2, 7)</code> to the number stored in <code>outward</code>, then follow <code>describe(outward)</code> to the displayed text. Which of those two values would you use in another calculation?</figcaption>
+</figure>
+<p>Follow the first call. The calculation returns the number 3 to <code>outward</code>. Then <code>describe(outward)</code> adds decimal places and a unit, returning the text <code>"3.00 m/s"</code> for the screen. Figure 7.1 shows where the number becomes text.</p>
+<p>Suppose the cart keeps moving at +3 m/s for 4 s. Predict the change in position. In a practice copy, put this line above <code>&lt;/script&gt;</code>.</p>
+<pre><code class="language-js">document.getElementById("report").textContent += "\nNext 4 s: " + (outward * 4) + " m";
+</code></pre>
+<p>Save and reload. Look for <code>Next 4 s: 12 m</code>. Keep the original two-line version for the next activity.</p>
+<h2 id="74-predict-the-direction-then-try-a-defect">7.4 Predict the direction, then try a defect</h2>
+<p>In the first call, change the positions while keeping the times. The new call is <code>averageVelocity(0, 7, 2, 1)</code>. Leave the second call alone. Mark 7 m and 1 m on your track. Which way does an arrow from the first mark to the second point? Predict the sign before you save and reload. Compare the display with these two lines.</p>
+<pre><code class="language-text">Outward -3.00 m/s
+Paused 0.00 m/s
+</code></pre>
+<p>The old label “Outward” now describes the wrong trip. Change it to “Return” and explain why the calculated sign was already correct. A test checks meaning as well as a displayed number.</p>
+<p>Try a proposed display shortcut in a copy. Change <code>if (value === null)</code> to <code>if (!value)</code>. Both zero and <code>null</code> trigger the new check. Predict which original line changes. The stationary trip now gets a time error, even though two seconds passed. Restore the explicit comparison, then rerun the two trips and try equal timestamps. The calculation returned zero correctly. Which function misunderstood it?</p>
+<h2 id="75-practice-and-feedback">7.5 Practice and feedback</h2>
+<p><strong>Self-check.</strong> A cart moves from 9 m at 2 s to 3 m at 5 s. Predict the number returned by <code>averageVelocity(2, 9, 5, 3)</code> and what your lab partner will see after <code>describe</code> formats it. Try the call in the example in section 7.3.</p>
+<p><strong>Check your result.</strong> Displacement is −6 m and elapsed time is 3 s. The function returns the number −2. The message reads <code>-2.00 m/s</code>. The sign gives the direction of motion. Section 7.2 shows why another calculation can reuse the returned number before it is formatted for a reader.</p>
+<h2 id="76-motion-lab-connection-and-independent-demonstration">7.6 Motion lab connection and independent demonstration</h2>
+<p>Save a practice copy. The <strong>body</strong> of <code>averageVelocity</code> is the set of instructions between its braces. Keep the opening line, the closing brace, and everything outside the function. Cover the worked body and write your own instructions there from the contract in 7.2.</p>
+<p>Choose a trip that starts after zero seconds and ends at a smaller position. Predict the signed value and run your copy. If the sign surprises you, label the four numbers with their roles before changing your arithmetic. Then try equal times. Point to the line that chooses the return value and the separate line that adds the unit for the reader.</p>
+<p>Keep the contract beside your code. The motion-data explorer will reuse this calculation. If an assistant suggests combining the calculation and display, try passing that result to another calculation. Does the next caller receive the number it needs?</p>
+<h2 id="77-recap-and-notebook-practice">7.7 Recap and notebook practice</h2>
+<p>The contract tells the caller what goes in and what comes back. Parameters name the roles. Arguments fill them for one trip. A numeric answer can feed a graph, a display, or another calculation.</p>
+<p>Practise on paper or in your editor with 7.5. Predict, try it, use a hint if needed, then check and explain. For optional notebook practice, select this chapter as the only source. Ask the tutor to give one question, wait for your attempt, and offer a smaller step or a new challenge based on your answer. Label its advice <strong>Suggestion</strong>. Mark a claim <strong>Verified</strong> after checking the cited passage or running the code yourself. Practice is ungraded.</p>
+<ul>
+<li><strong>Recall or flashcard.</strong> Use 7.1 to ask for the difference between a parameter and an argument in the cart example.</li>
+<li><strong>Trace with a tutor.</strong> Give me a case from 7.2 with different positions. Ask first for displacement and wait.</li>
+<li><strong>Debug.</strong> Use 7.2 and 7.4 to ask me which function should handle a stationary cart and what belongs in its display.</li>
+</ul>
+<p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
+<nav class="adjacent" aria-label="Neighboring chapters"><a href="06-compile-debug-and-document.html"><small>Previous · Chapter 06</small>Compile, troubleshoot, and document a Rover program</a><a href="08-lists-and-data-files.html"><small>Next · Chapter 08</small>From a data file to a list of measurements</a></nav></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="367" viewBox="0 0 560 367" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Which voltage does the meter read?</title>
+<desc id="desc">A 9 V source feeds an upper 2 kΩ and a lower 1000 Ω resistor in series. The positive meter lead touches their midpoint and the common lead touches 0 V.</desc>
+<rect x="0" y="0" width="560" height="367" rx="0" fill="#FAFAF6" stroke="none" stroke-width="1.5"/>
+<path d="M72,141 V64 H224 V81" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72,175 V284 H224 V262" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45,141 L99,141" fill="none" stroke="#18323B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M57,153 L87,153" fill="none" stroke="#18323B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45,164 L99,164" fill="none" stroke="#18323B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M57,176 L87,176" fill="none" stroke="#18323B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="129" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">+</text>
+<text x="27" y="192" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">−</text>
+<text x="42" y="222" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">9 V</text>
+<path d="M224,81 l0,7 -11,5 22,8 -22,8 22,8 -22,8 22,8 -11,5 v7" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224,198 l0,7 -11,5 22,8 -22,8 22,8 -22,8 22,8 -11,5 v7" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224,145 L224,198" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224,262 L224,303" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205,303 L243,303" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211,311 L237,311" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218,319 L230,319" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="239" y="47" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#465E67">Supply</text>
+<text x="207" y="108" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="end" fill="#18323B">2 kΩ</text>
+<text x="203" y="237" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="21" text-anchor="end" fill="#18323B">1000 Ω</text>
+<text x="210" y="181" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="20" text-anchor="end" fill="#006962">Midpoint</text>
+<path d="M224,174 H319 V128 H368" fill="none" stroke="#006962" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224,284 H337 V219 H368" fill="none" stroke="#36546B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<circle cx="224" cy="174" r="5.5" fill="#006962" stroke="none" stroke-width="2"/>
+<circle cx="224" cy="284" r="5" fill="#18323B" stroke="none" stroke-width="2"/>
+<text x="224" y="352" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#18323B">0 V reference</text>
+<rect x="368" y="85" width="165" height="165" rx="14" fill="#E3F1EB" stroke="#18323B" stroke-width="2.4"/>
+<text x="450" y="69" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">Voltmeter</text>
+<rect x="397" y="105" width="122" height="50" rx="5" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="505" y="139" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="end" fill="#465E67">V</text>
+<circle cx="368" cy="128" r="5" fill="#006962" stroke="none" stroke-width="2"/>
+<circle cx="368" cy="219" r="5" fill="#36546B" stroke="none" stroke-width="2"/>
+<text x="377" y="137" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start" fill="#006962">+</text>
+<text x="383" y="226" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#36546B">−  COM</text>
+<circle cx="453" cy="188" r="16" fill="#FFFFFF" stroke="#18323B" stroke-width="2"/>
+<path d="M453,188 L461,178" fill="none" stroke="#18323B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

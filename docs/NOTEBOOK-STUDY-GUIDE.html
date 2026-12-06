@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Notebook setup and study guide · ECE 160</title>
+<meta name="description" content="Gemini Notebook setup and study guide for ECE 160 at Kapiʻolani Community College.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="index.html#table-of-contents">Chapters</a><a href="getting-started.html">Study guide</a><a href="labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap guide"><a class="back" href="index.html#table-of-contents">← All chapters</a><p class="eyebrow">ECE 160 <span> / </span> Notebook practice</p><h1>Gemini Notebook setup and study guide</h1><article class="prose"><p>ECE 160 · Edition 0.6.1 · Use one chapter at a time</p>
+<p>Read the chapter first and try one example. If you want another way to practise, use its notebook. The chapter’s paper-and-editor route covers the same skills. Generated questions, flashcards, quizzes, and scores are ungraded.</p>
+<h2 id="open-one-chapter-and-choose-your-practice">Open one chapter and choose your practice</h2>
+<p>Download the assigned chapter PDF from the <a href="index.html#table-of-contents">weekly contents</a>. The course format is one PDF per Gemini Notebook. Use the matching chapter notebook link from Lamakū when it is available. In Studio, choose an available <strong>Easy</strong>, <strong>Medium</strong>, or <strong>Hard</strong> quiz. Easy checks one idea, Medium practices the kind of reasoning used in the labs and individual checkpoints, and Hard is an optional transfer or debugging challenge. The labels describe the questions. Choose the kind of practice you want today and move between levels as you learn. If your preferred level is unavailable, use the chapter’s self-check or ask notebook chat for one question at that level. All quizzes are ungraded.</p>
+<p>If a quiz stays on its loading screen, choose <strong>Open in new tab</strong> in the quiz viewer. On the instructor account, the separate player showed the question, hint, answer feedback, and Next control. Each chapter also supports the practice loop without a notebook.</p>
+<p>For offline practice, open the PDF’s self-check in the fifth numbered section. Cover the worked result, predict what will happen, and test your reasoning on paper or with the example program. The numbered sections also let you look up the basis for a Studio answer.</p>
+<h2 id="practice-one-decision-at-a-time">Practice one decision at a time</h2>
+<p><strong>Predict → try → hint if needed → verify → explain.</strong> Write a prediction before running anything. Try it in the editor, on paper, or in the terminal. If you are stuck, ask for one hint and try the step again. Open any cited passage, check the assumptions and units, or run the exact input yourself. Finish with a sentence explaining why the result followed. A confident answer or an attached citation can still be wrong.</p>
+<p>Paste this once, then add a prompt from the end of your chapter:</p>
+<blockquote>
+<p>Use only the selected chapter and name its numbered section. Ask one question at a time and wait for my attempt. Ask before revealing a solution. If I miss a step, give one hint and let me retry on a simpler case. If I explain it accurately, change one input or constraint. Label unconfirmed ideas <strong>Suggestion</strong>. Use <strong>Verified</strong> only for a claim I have checked against the actual passage or a run I performed. If the chapter lacks the information, say so. Ask me to explain the result before moving on.</p>
+</blockquote>
+<p>You can ask for a smaller step in your own words. For the Rover lesson, try “I can find <code>charge</code>, but I lose track on the second leg. Give me one leg cost. Wait while I tell you what the gauge says before and after.” On paper, cover the next row of the trace and ask yourself exactly the same question.</p>
+<p>Suppose a tutor says the midpoint voltage must be 6 V in chapter 03’s unequal case. Predict the lower resistor’s share of the total. Open 3.2 to check which resistor lies below the midpoint. Run 3.4 with 9 V, 2 kΩ above, and 1000 Ω below. The midpoint is 3 V. A 6 V answer describes the other voltage drop. Keep the reason for the correction in your own words. <a href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Google’s guide to source citations</a></p>
+<p>For a design conversation, try “Act as my lab partner. Give me a short request with one unresolved detail. Wait for me to ask a clarifying question. Then let me choose the rule and predict an input that could show it is wrong.” For a code review, supply only a fictional case and the short change. Ask the tutor to wait for your acceptance decision and to cite the chapter section it used. You can use the two proposed behaviors in the chapter as the two sides of the conversation on paper.</p>
+<h2 id="adjust-a-quiz-or-flashcards">Adjust a quiz or flashcards</h2>
+<p>In a notebook you can edit, use the flashcard or quiz option in Studio if it is available. Choose a small set, a section, a topic, and a difficulty. For an early attempt, request one value to trace. Next, request a boundary or a change of units. For a harder attempt, request a defect and design a test that distinguishes it. Use chat when you want the next question to depend on your answer. Answer cards before revealing the back. Check a disputed item against a cited passage or an actual run and correct or discard it. <a href="https://support.google.com/gemininotebook/answer/16958963?hl=en">Google's flashcard and quiz guide</a></p>
+<p>When the instructor posts a new edition, replace the earlier PDF with the revised chapter PDF, select that source for chat, and check the edition printed under the chapter title. Regenerate any cards or quizzes you want to use with the revision. Old generated cards can still reflect the earlier file. <a href="https://support.google.com/gemininotebook/answer/16215270?hl=en">Google's source guide</a></p>
+<p>For the Python Rover, import chapter 06 and ask for one hint tied to section 6.3 or 6.4. Keep your first prediction. Verify a syntax claim by compiling, or a route claim by running the freshly built <code>rover.pyc</code>. Record your own output. If you use Gemini Canvas for optional drafting when allowed, save the source and do the same build and tests in the course Python environment.</p>
+<h2 id="study-without-ai">Study without AI</h2>
+<p>Open the same chapter and cover its worked result. Predict one output, try it on paper or in the program, and use the printed hint if needed. Compare your result with the example. If they differ, start with the first value that changed and explain what happened there. For another try, change one input. Then move to the chapter’s independent task.</p>
+<p>If you need another explanation, name the chapter and section and share the input, your prediction, and what appeared. If you’re stuck before the first run, naming the step where you lost your place is enough. Use Lamakū Course Questions or private UH email for help. Lamakū Assignments holds the work your instructor asks you to submit.</p>
+<p><a href="index.html">Return to the book</a></p>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="OUTCOME-MAP.html">Learning outcomes</a><a href="NOTEBOOK-STUDY-GUIDE.html" aria-current="page">Notebook practice</a><a href="LICENSE.html">License and reuse</a><a href="ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

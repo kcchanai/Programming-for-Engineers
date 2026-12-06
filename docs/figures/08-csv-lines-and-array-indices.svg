@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="439" viewBox="0 0 560 439" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">How file lines become array entries</title>
+<desc id="desc">The CSV header supplies names. File lines 2 and 3 map to array entries zero and one. In the damaged file, line 3 has an empty position. Validation stops before appending it.</desc>
+<rect x="0" y="0" width="560" height="439" rx="0" fill="#FAFAF6" stroke="none" stroke-width="1.5"/>
+<text x="25" y="34" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">CSV file</text>
+<text x="279" y="34" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start" fill="#18323B">Parsed measurements</text>
+<rect x="23" y="47" width="177" height="61" rx="8" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="35" y="70" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Line 1</text>
+<text x="35" y="95" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">t_s,x_m</text>
+<path d="M205,78 L248.0,78.0" fill="none" stroke="#465E67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M258.00,78.00 L248.00,83.30 L248.00,72.70 Z" fill="#465E67" stroke="#465E67" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="76" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="21" text-anchor="start" fill="#18323B">Column names</text>
+<text x="276" y="99" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Header only</text>
+<rect x="23" y="123" width="177" height="61" rx="8" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="35" y="146" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Line 2</text>
+<text x="35" y="171" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">0,0</text>
+<path d="M205,153 L248.0,153.0" fill="none" stroke="#006962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M258.00,153.00 L248.00,158.30 L248.00,147.70 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="265" y="123" width="271" height="61" rx="8" fill="#E3F1EB" stroke="#006962" stroke-width="1.5"/>
+<text x="278" y="148" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="22" text-anchor="start" fill="#18323B">rows[0]</text>
+<text x="278" y="172" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start" fill="#18323B">time 0 s  ·  position 0 m</text>
+<rect x="23" y="201" width="177" height="61" rx="8" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="35" y="224" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Line 3</text>
+<text x="35" y="249" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">1,2</text>
+<path d="M205,231 L248.0,231.0" fill="none" stroke="#006962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M258.00,231.00 L248.00,236.30 L248.00,225.70 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="265" y="201" width="271" height="61" rx="8" fill="#E3F1EB" stroke="#006962" stroke-width="1.5"/>
+<text x="278" y="226" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="22" text-anchor="start" fill="#18323B">rows[1]</text>
+<text x="278" y="250" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="18" text-anchor="start" fill="#18323B">time 1 s  ·  position 2 m</text>
+<path d="M24,283 L536,283" fill="none" stroke="#ADBFBD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="314" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="start" fill="#18323B">If the last field is missing</text>
+<rect x="23" y="329" width="177" height="61" rx="8" fill="#FBEBE1" stroke="#943F28" stroke-width="1.5"/>
+<text x="35" y="352" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Line 3</text>
+<text x="35" y="377" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">1,</text>
+<path d="M205,359 L249,359" fill="none" stroke="#943F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M251,347 L251,371" fill="none" stroke="#943F28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="271" y="352" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#943F28">Stop before appending</text>
+<text x="271" y="379" font-family="Consolas, 'Courier New', monospace" font-weight="400" font-size="18" text-anchor="start" fill="#18323B">Line 3: missing value.</text>
+<text x="24" y="420" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="19" text-anchor="start" fill="#465E67">A blank position needs a correction in the file.</text>
+</svg>

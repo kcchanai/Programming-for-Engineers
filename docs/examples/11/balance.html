@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Force balance with tolerance</title>
+<style>pre { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
+<main>
+<h1>Force balance with tolerance</h1>
+<label for="forces">Signed forces in N, separated by commas (up to two decimal places)</label>
+<input id="forces" value="8,-3,-5.5">
+<label for="tol">Permitted magnitude in N (up to two decimal places)</label>
+<input id="tol" value="0.5">
+<button id="run" type="button">Evaluate</button>
+<pre id="report" role="status">Ready.</pre>
+</main>
+<script>
+// Convert the written digits directly to hundredths of a newton.
+function readTicks(raw) {
+  const token = raw.trim();
+  if (!/^[+-]?(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(token)) return null;
+  const [whole, fraction = ""] = token.split(".");
+  const ticks = Number(whole + fraction.padEnd(2, "0"));
+  if (!Number.isSafeInteger(ticks)) return null;
+  return ticks;
+}
+
+function formatNewtons(ticks) {
+  const digits = String(Math.abs(ticks)).padStart(3, "0");
+  const sign = ticks < 0 ? "-" : "";
+  const whole = sign + digits.slice(0, -2);
+  const fraction = digits.slice(-2).replace(/0+$/, "");
+  if (fraction === "") return whole;
+  return whole + "." + fraction;
+}
+
+function evaluateBalance(rawForces, rawTolerance) {
+  const tolerance = readTicks(rawTolerance);
+  if (tolerance === null || tolerance < 0) {
+    return "Enter a nonnegative tolerance in N with up to two decimal places, within the safe range.";
+  }
+  let net = 0;
+  for (const part of rawForces.split(",")) {
+    const force = readTicks(part);
+    if (force === null) return "Use a force in N with up to two decimal places, within the safe range.";
+    net += force;
+    if (!Number.isSafeInteger(net)) return "Net force is too large.";
+  }
+  let status = "Outside tolerance";
+  // Net and tolerance are in ticks. Both endpoints belong to the band.
+  if (Math.abs(net) <= tolerance) status = "Within tolerance";
+  return "Net " + formatNewtons(net) + " N\n" + status;
+}
+document.getElementById("run").onclick = function () {
+  const forces = document.getElementById("forces").value;
+  const tolerance = document.getElementById("tol").value;
+  const report = document.getElementById("report");
+  report.textContent = evaluateBalance(forces, tolerance);
+};
+</script>
+</html>

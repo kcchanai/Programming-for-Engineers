@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting battery charge</title>
+<main>
+<h1>Starting battery charge</h1>
+<label for="reading">Gauge reading in percent</label>
+<input id="reading" value="60">
+<button id="show" type="button">Show charge</button>
+<p id="report" role="status">Waiting for a reading.</p>
+</main>
+<script>
+const field = document.getElementById("reading");
+const report = document.getElementById("report");
+
+document.getElementById("show").addEventListener("click", function () {
+  const reading = field.value;
+  report.textContent = "Starting charge " + reading + "%";
+});
+</script>
+</html>

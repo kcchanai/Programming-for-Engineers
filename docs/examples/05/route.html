@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordered rover route</title>
+<main>
+<h1>Ordered rover route</h1>
+<pre id="report"></pre>
+</main>
+<script>
+const start = 50;
+const reserve = 20;
+const costs = [10, 25, 1];
+let charge = start;
+let completed = 0;
+
+for (const cost of costs) {
+  const candidate = charge - cost;
+  // Later legs are unreachable once a leg would break the reserve.
+  if (candidate < reserve) break;
+  charge = candidate;
+  completed = completed + 1;
+}
+document.getElementById("report").textContent =
+  "Legs completed " + completed + "\nFinal charge " + charge + "%";
+</script>
+</html>

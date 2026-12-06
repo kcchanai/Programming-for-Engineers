@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="355" viewBox="0 0 560 355" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Three pulls on a cart</title>
+<desc id="desc">Three arrows share a horizontal reference. An 8 N pull points right, and 3 N and 5 N pulls point left. Their lengths represent their magnitudes.</desc>
+<rect x="0" y="0" width="560" height="355" rx="0" fill="#FAFAF6" stroke="none" stroke-width="1.5"/>
+<path d="M343,41 L507.0,41.0" fill="none" stroke="#465E67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518.00,41.00 L507.00,46.83 L507.00,35.17 Z" fill="#465E67" stroke="#465E67" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="430" y="31" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#465E67">Positive direction</text>
+<path d="M268,66 L268,238" fill="none" stroke="#ADBFBD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M268,88 L452.0,88.0" fill="none" stroke="#006962" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468.00,88.00 L452.00,96.48 L452.00,79.52 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="268" cy="88" r="4" fill="#18323B" stroke="none" stroke-width="2"/>
+<text x="368.0" y="76" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#18323B">8 N</text>
+<path d="M268,145 L209.0,145.0" fill="none" stroke="#36546B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193.00,145.00 L209.00,136.52 L209.00,153.48 Z" fill="#36546B" stroke="#36546B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="268" cy="145" r="4" fill="#18323B" stroke="none" stroke-width="2"/>
+<text x="230.5" y="133" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#18323B">3 N</text>
+<path d="M268,202 L159.0,202.0" fill="none" stroke="#36546B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143.00,202.00 L159.00,193.52 L159.00,210.48 Z" fill="#36546B" stroke="#36546B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="268" cy="202" r="4" fill="#18323B" stroke="none" stroke-width="2"/>
+<text x="205.5" y="190" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#18323B">5 N</text>
+<g transform="translate(268 257) scale(1.16)">
+<path d="M-83,34 L83,34" fill="none" stroke="#465E67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-63,-15 Q-62,-21 -55,-21 H42 L61,-11 V8 H-63 Z" fill="#E3F1EB" stroke="#18323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-56" y="3" width="111" height="7" rx="0" fill="#006962" stroke="none" stroke-width="1.5"/>
+<circle cx="-41" cy="17" r="15" fill="#18323B" stroke="none" stroke-width="2"/>
+<circle cx="-41" cy="17" r="7" fill="#FAFAF6" stroke="none" stroke-width="2"/>
+<circle cx="-41" cy="17" r="3" fill="#006962" stroke="none" stroke-width="2"/>
+<circle cx="38" cy="17" r="15" fill="#18323B" stroke="none" stroke-width="2"/>
+<circle cx="38" cy="17" r="7" fill="#FAFAF6" stroke="none" stroke-width="2"/>
+<circle cx="38" cy="17" r="3" fill="#006962" stroke="none" stroke-width="2"/>
+</g>
+<text x="280" y="333" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#465E67">All three forces act along the track.</text>
+</svg>

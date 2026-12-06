@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attributions and source notes · ECE 160</title>
+<meta name="description" content="Attributions and source notes for ECE 160 at Kapiʻolani Community College.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="index.html#table-of-contents">Chapters</a><a href="getting-started.html">Study guide</a><a href="labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap guide"><a class="back" href="index.html#table-of-contents">← All chapters</a><p class="eyebrow">ECE 160 <span> / </span> Source notes</p><h1>Attributions and source notes</h1><article class="prose"><p>ECE 160 · Programming for Engineers · Edition 0.6.1</p>
+<p>The chapters, worked programs, self-checks, synthetic measurements, hand calculations, bundled browser companions, and Python Rover starter and test runner were prepared for this edition. Attribute original material by title and edition. The <a href="LICENSE.html">license file</a> describes how to credit adaptations. No named personal attribution is requested.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">Use in this book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ECE 160 Programming for Engineers</em>, revised Fall 2027 syllabus, opening student learning outcomes and draft calendar</td>
+<td>The <a href="OUTCOME-MAP.html">outcome map</a> reproduces the four course outcomes. The calendar informs the suggested week groupings. Grading, exams, and presentation arrangements belong to the course assignment materials.</td>
+</tr>
+<tr>
+<td><em>ECE 160 Redesigned Syllabus Ideas</em> and the Fall 2027 app-engineering redesign notes</td>
+<td>Informed independent predictions, tested revisions, units work, the motion explorer, and the capstone handoff. The revised syllabus and approved textbook plan establish the primary-reading role and real compiler lab.</td>
+</tr>
+<tr>
+<td><em>ECE160-Pilot01-Campus-Rover-Lab.html</em>, <em>ECE160-Pilot01-Campus-Rover-Memo-Template.html</em>, and pilot instructor readout, November 2026</td>
+<td>Supplied the minimum-reserve rule, ordered stop, comparison of strict and inclusive decisions, and expected/actual memo structure. The <a href="labs/campus-rover.html">practice lab</a> and <a href="labs/campus-rover-memo.html">blank memo</a> are new implementations. The original pilot and instructor answer file are not part of the distributed book.</td>
+</tr>
+<tr>
+<td>HTML-first authoring, optional field-guide, and performance-assessment briefs</td>
+<td>Informed portable memos, an accessible quick-start, chapter-citation practice, and private individual explanations.</td>
+</tr>
+</tbody>
+</table>
+</div><p>The current Fall 2027 syllabus specifies a minimum charge reserve for Campus Rover. It uses browser JavaScript for the main sequence and requires a Python 3 (CPython) compile-and-debug lab. An earlier Markdown export described a load limit and left the tools open. The current syllabus and the instructor’s selections govern those details here.</p>
+<p>The battery simulation uses costs measured in percentage points. The maximum-payload example is a separate transfer exercise. The divider, motion, and force examples use stated idealized models and synthetic figures created for this edition.</p>
+<h2 id="chapter-illustrations">Chapter illustrations</h2>
+<p>The eleven figures were first issued with edition 0.1 and are available as a PNG and a scalable SVG. Edition 0.4 revised Figure 6.1 to follow the Python source through bytecode compilation and the reserve test. Credit a reused figure by figure number and title, chapter, book title, and edition. The <a href="LICENSE.html">educational content license</a> covers the figures.</p>
+<p>Figures 2.1 and 5.1 share a rover illustration made with the built-in OpenAI image-generation tool. The route diagrams, battery calculations, and labels were composed separately. The following prompt describes the artwork.</p>
+<blockquote>
+<p>Create an original side-view illustration of a small campus delivery rover parked and facing right. Compact teal body, light cream cargo lid, two visible rubber wheels, clean dark ink contours. Use a simple engineering field-guide style legible at thumbnail size. Isolate the complete vehicle on a transparent background. Omit lettering, logos, scenery and shadows.</p>
+</blockquote>
+<h2 id="engineering-and-language-references">Engineering and language references</h2>
+<ul>
+<li>The divider uses an ideal, unloaded series circuit and Ohm’s law. <a href="https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel">OpenStax, series resistors</a></li>
+<li>The motion and cart examples use one-dimensional displacement, interval average velocity, average speed over a trip, and the force component along the track. <a href="https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity">OpenStax, displacement and average velocity</a> · <a href="https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed">OpenStax, speed</a> · <a href="https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law">OpenStax, Newton’s second law</a></li>
+<li>JavaScript’s number representation and safe-integer range inform the capstone’s exact comparison of whole hundredths of a newton. <a href="https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-number-type">ECMAScript Number type</a> · <a href="https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-number.issafeinteger">Safe integers</a></li>
+</ul>
+<h2 id="tool-and-license-references">Tool and license references</h2>
+<ul>
+<li>Google's documentation describes supported source types, chapter selection, and how to find cited passages. <a href="https://support.google.com/gemininotebook/answer/16215270?hl=en">Import sources</a> · <a href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Use source-based chat</a></li>
+<li>Google's study-aid documentation describes flashcards, quizzes, and available difficulty controls. <a href="https://support.google.com/gemininotebook/answer/16958963?hl=en">Generate flashcards or quizzes</a></li>
+<li>UH documents student account eligibility and guidance for handling data. <a href="https://www.hawaii.edu/google/notebook/index.html">Notebook at UH</a></li>
+<li>The Python documentation explains CPython bytecode and the build options used to write a fresh <code>.pyc</code> beside its source. <a href="https://docs.python.org/3/glossary.html#term-bytecode">Python glossary on bytecode</a> · <a href="https://docs.python.org/3/library/compileall.html#command-line-use">compileall options</a></li>
+<li>Creative Commons provides the open text license. The Open Source Initiative provides the standard software license. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://opensource.org/license/mit">MIT License</a></li>
+</ul>
+<section><h2 id="website-typefaces">Website typefaces</h2><p>The website uses DM Sans and DM Serif Text. Their local font files are distributed under the SIL Open Font License. <a href="assets/type/dmsans-OFL.txt">DM Sans notice</a> · <a href="assets/type/dmseriftext-OFL.txt">DM Serif Text notice</a>.</p></section></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="OUTCOME-MAP.html">Learning outcomes</a><a href="NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="LICENSE.html">License and reuse</a><a href="ATTRIBUTIONS.html" aria-current="page">Attributions</a></nav></div></footer>
+</body></html>

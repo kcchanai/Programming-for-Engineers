@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-axis force check</title>
+<style>pre { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
+<main>
+<h1>One-axis force check</h1>
+<label for="forces">Signed whole-number forces in N, separated by commas
+</label>
+<input id="forces" value="8,-3,-5">
+<button id="check" type="button">Check forces</button>
+<pre id="answer" role="status">Ready.</pre>
+</main>
+<script>
+function checkForces(text) {
+  const parts = text.split(",");
+  let net = 0;
+  for (const part of parts) {
+    const token = part.trim();
+    if (token === "") return "Enter a value for each force.";
+    if (!/^[+-]?\d+$/.test(token)) return "Use whole-number forces in N.";
+    const force = Number(token);
+    if (!Number.isSafeInteger(force)) return "Force exceeds the safe integer range.";
+    net += force;
+    if (!Number.isSafeInteger(net)) {
+      return "Total exceeds the exact integer range.";
+    }
+  }
+  let decision = "Unbalanced";
+  if (net === 0) decision = "Balanced";
+  return "Net " + net + " N\n" + decision;
+}
+document.getElementById("check").onclick = function () {
+  const text = document.getElementById("forces").value;
+  document.getElementById("answer").textContent = checkForces(text);
+};
+</script>
+</html>

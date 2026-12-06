@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a formula into a program · ECE 160</title>
+<meta name="description" content="Verify divider tests and check which voltage the meter measures">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 03 <span> / </span> Week 3 <span> / </span> 70–90 min</p><h1>Turning a formula into a program</h1><div class="tools"><a class="button small" href="../examples/03/divider.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-03-formulas-types-and-units.pdf">Chapter PDF</a><a href="../labs/ECE160-03-examples.zip" download>Chapter files (ZIP)</a><a href="03-formulas-types-and-units.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#31-where-is-the-output-voltage-measured">3.1 Where is the output voltage measured?</a></li><li><a href="#32-do-the-arithmetic-before-writing-code">3.2 Do the arithmetic before writing code</a></li><li><a href="#33-run-the-divider">3.3 Run the divider</a></li><li><a href="#34-predict-a-change-and-find-a-plausible-error">3.4 Predict a change and find a plausible error</a></li><li><a href="#35-practice-and-feedback">3.5 Practice and feedback</a></li><li><a href="#36-lab-connection-and-independent-demonstration">3.6 Lab connection and independent demonstration</a></li><li><a href="#37-recap-and-notebook-practice">3.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#31-where-is-the-output-voltage-measured">3.1 Where is the output voltage measured?</a></li><li><a href="#32-do-the-arithmetic-before-writing-code">3.2 Do the arithmetic before writing code</a></li><li><a href="#33-run-the-divider">3.3 Run the divider</a></li><li><a href="#34-predict-a-change-and-find-a-plausible-error">3.4 Predict a change and find a plausible error</a></li><li><a href="#35-practice-and-feedback">3.5 Practice and feedback</a></li><li><a href="#36-lab-connection-and-independent-demonstration">3.6 Lab connection and independent demonstration</a></li><li><a href="#37-recap-and-notebook-practice">3.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> You can do this circuit problem with the drawing, paper, and a browser. The few electrical ideas you need appear in 3.1. If you’re new to formulas, begin by following the two meter leads in the picture. You’ll do the arithmetic once before you put it into code.</p>
+<p><strong>By the end.</strong> You’ll be able to turn a meter question into a formula, put it into JavaScript, and check the answer with the drawing and a hand calculation. This builds O1 (design an algorithm) and O2 (translate mathematics into steps a computer can follow).</p>
+<h2 id="31-where-is-the-output-voltage-measured">3.1 Where is the output voltage measured?</h2>
+<p>Imagine labeling a sensor board for a student showcase. A volunteer asks, “What should the meter read between these two points?” A <strong>resistor</strong> limits electric current, the flow of charge. Resistance is measured in <strong>ohms</strong>, written Ω. A label of 1 kilohm (1 kΩ) means 1000 Ω. A <strong>voltmeter</strong> tells you the voltage between two points. The unit is a volt, written V. Its two wires, called <em>leads</em>, each touch one of those points.</p>
+<p>Follow the path from the supply through the upper resistor and then through the lower resistor to the point marked 0 V. The place where the resistors meet is the <strong>midpoint</strong>. Touch the positive lead there and the common lead at 0 V. The two leads span the lower resistor. “Midpoint” names that connection. With equal resistors its voltage is halfway to the supply.</p>
+<figure><a href="../figures/03-voltage-divider-and-probes.svg"><img src="../figures/03-voltage-divider-and-probes.png" alt="A 9 V source feeds an upper 2 kΩ and a lower 1000 Ω resistor in series. The positive meter lead touches their midpoint and the common lead touches 0 V." loading="lazy" decoding="async"></a><figcaption><strong>Figure 3.1. Which voltage does the meter read?</strong> Predict the reading on the blank meter. Trace the path between its two probes to choose the resistance that belongs on top of the fraction, the numerator. Then decide where the probes would go to measure a positive 6 V. Check both voltage drops in section 3.2.</figcaption>
+</figure>
+<p>Picture the two resistors connected end to end in one path. That arrangement is called <strong>in series</strong>, and the same current flows through both. Our model assumes a steady positive supply, two positive resistances, and a meter that draws no current. Under these assumptions, the lower resistor gets the same share of the voltage as its share of the total resistance.</p>
+<p>In words, output voltage = supply voltage × lower resistance ÷ (upper resistance + lower resistance). Start by asking what share of the total resistance lies below the midpoint. Write both resistances in ohms before adding. Ohms divided by ohms gives a fraction with no unit. Multiplying the supply voltage by that fraction gives a voltage between zero and the positive supply.</p>
+<h2 id="32-do-the-arithmetic-before-writing-code">3.2 Do the arithmetic before writing code</h2>
+<p>For a 10 V supply, an upper resistor of 1 kΩ, and a lower resistor of 1000 Ω, convert the upper value to 1000 Ω. The lower fraction is 1000 divided by 2000, or one half. Half of 10 V is <strong>5 V</strong>.</p>
+<p>For the 9 V supply in the drawing, keep all the resistance labels in ohms on one line. The upper resistor is 2 kΩ, or 2000 Ω. Add the lower 1000 Ω to get 3000 Ω in all. The part between the meter leads is 1000 of those 3000 Ω, or one third. One third of 9 V is <strong>3 V</strong>. If you predicted 6 V, keep that number. It is the drop across the upper resistor. Move the leads on the drawing to show which question your 6 V answered.</p>
+<p>There is another way to check. Ohm’s law gives current = voltage ÷ resistance. Here 9 V ÷ 3000 Ω = 0.003 amperes (A). Multiply that current by each resistance to find its voltage drop. The drops are 6 V above and 3 V below, which add to 9 V. To measure a positive 6 V, put the positive lead on the supply end and the common lead on the midpoint. <a href="https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel">OpenStax, resistors in series</a></p>
+<p>Follow what happens to the upper resistor’s label on its way into the program. Each step answers a different question.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Result for the upper resistor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What would the partner write for the upper resistance in kΩ?</td>
+<td>The text <code>"2"</code></td>
+</tr>
+<tr>
+<td>What number do those characters represent?</td>
+<td><code>Number("2")</code> gives the number 2, still measured in kΩ</td>
+</tr>
+<tr>
+<td>What resistance can we add to 1000 Ω?</td>
+<td><code>2 * 1000</code> gives 2000 Ω</td>
+</tr>
+</tbody>
+</table>
+</div><p>JavaScript uses <code>*</code> for multiplication and <code>/</code> for division. The line that computes <code>lowerFraction</code> divides lower ohms by total ohms. The next line multiplies the supply by that share. You have already run those two steps on paper.</p>
+<h2 id="33-run-the-divider">3.3 Run the divider</h2>
+<p>Save the complete block as <code>divider.html</code> in a plain-text editor and open it in a browser. The three quoted values near the top are the readings someone might type into a form. Start with them as printed. In later runs, change just those values, using a positive supply and two positive resistances. Section 3.5 tries an input outside the model so you can see what the program does.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Ideal voltage divider&lt;/title&gt;
+&lt;main&gt;
+&lt;h1&gt;Ideal voltage divider&lt;/h1&gt;
+&lt;pre id="answer"&gt;&lt;/pre&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const supplyText = "10";
+const upperKohmsText = "1";
+const lowerOhmsText = "1000";
+
+const supplyVolts = Number(supplyText);
+const upperOhms = Number(upperKohmsText) * 1000;
+const lowerOhms = Number(lowerOhmsText);
+const totalOhms = upperOhms + lowerOhms;
+const lowerFraction = lowerOhms / totalOhms;
+const midpointVolts = supplyVolts * lowerFraction;
+
+document.getElementById("answer").textContent =
+  "Total resistance " + totalOhms + " ohms\n" +
+  "Midpoint voltage " + midpointVolts.toFixed(2) + " V";
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Expected output under the heading:</p>
+<pre><code class="language-text">Total resistance 2000 ohms
+Midpoint voltage 5.00 V
+</code></pre>
+<p><code>Number(...)</code> converts numeric text to a number. A <strong>type</strong> tells the language what operations mean for a value. For example, <code>"2" + "3"</code> joins text to give <code>"23"</code>, while <code>2 + 3</code> adds numbers to give 5. <code>toFixed(2)</code> formats the final number for display with two decimal places. Keep numerical values unrounded during the calculation. The display precision alone tells us nothing about instrument accuracy.</p>
+<h2 id="34-predict-a-change-and-find-a-plausible-error">3.4 Predict a change and find a plausible error</h2>
+<p>Before editing, trace the unequal case in 3.2 into four boxes on paper: upper ohms, lower ohms, total ohms, output volts. Change the three input strings to <code>"9"</code>, <code>"2"</code>, and <code>"1000"</code>, save and reload. The expected output is:</p>
+<pre><code class="language-text">Total resistance 3000 ohms
+Midpoint voltage 3.00 V
+</code></pre>
+<p>In a copy, change only the numerator of <code>lowerFraction</code> from <code>lowerOhms</code> to <code>upperOhms</code>. Predict both runs, then try them. The equal-resistor test still gives 5.00 V. The unequal one now gives 6.00 V. Restore the numerator and rerun both. Explain why the first test was too symmetrical to reveal the defect.</p>
+<p>If your answer surprises you, let the browser show a value from the middle of the calculation. In a practice copy with the 9 V supply and the 2 kΩ upper resistor, insert the following line immediately above <code>&lt;/script&gt;</code>.</p>
+<pre><code class="language-js">document.getElementById("answer").textContent += "\nUpper resistor " + upperOhms + " ohms";
+</code></pre>
+<p>Here <code>+=</code> appends text to the existing report, and <code>\n</code> starts a new line. Save and reload. The last line should read <code>Upper resistor 2000 ohms</code>. If it shows 2 ohms, check where the code converts kilohms to ohms. If it shows 2000, you can move on to the lower resistor’s share. Remove the temporary display once you have located the step you wanted to check.</p>
+<p><strong>Check the calculation and the measurement.</strong> Keep the 9 V supply. Predict what happens if you double <em>both</em> resistors. First enter 2 kΩ above and 1000 Ω below by editing the three input strings in section 3.3. Next enter 4 kΩ and 2000 Ω. Record your predictions on paper before opening the page. The lower fraction goes from 1000/3000 to 2000/6000, still one third. Expect 3.00 V at the midpoint on both runs. Save those two input sets and their expected voltage so you can repeat the check after an edit.</p>
+<p>A program using the upper resistor in the numerator would also give an unchanged voltage when both resistors double. Checking the <em>value</em> against 3 V catches that error. This is <strong>verification</strong>. You ask whether the calculation follows the rule. <strong>Model validation</strong> asks whether the rule describes the situation we care about. Ask your partner where both meter leads touch and whether another device draws appreciable current from the midpoint. The ideal divider here assumes negligible current into the meter and no other load. A correct program can answer the wrong measurement question.</p>
+<h2 id="35-practice-and-feedback">3.5 Practice and feedback</h2>
+<p><strong>Self-check.</strong> Start with the original 10 V supply and 1 kΩ upper resistor in section 3.3. Change only the lower resistor’s text to <code>"0"</code>. Predict the reading, reload, and decide whether you would use the result to approve the sensor board.</p>
+<p><strong>Check your result.</strong> The display reads <code>Total resistance 1000 ohms</code> and <code>Midpoint voltage 0.00 V</code>. The arithmetic uses a zero lower fraction. The model in section 3.1 assumes two positive resistances. A result can follow from the code even when an input falls outside the model.</p>
+<h2 id="36-lab-connection-and-independent-demonstration">3.6 Lab connection and independent demonstration</h2>
+<p>First choose an unequal pair of resistors, predict the meter reading on paper, and run the forward calculator. Keep the input, units, hand result, and observed output together. The forward question starts with the two resistors and finds a voltage. Your partner’s next question starts with a desired voltage and asks which resistor to pick.</p>
+<p><strong>Independent design task.</strong> Your lab partner has a supply and an upper resistor and wants to choose the lower resistor for a target voltage. Try the question on paper first. Write the target between zero and the supply, mark the lower resistance as the unknown, and give it the unit Ω.</p>
+<p>Now solve for that unknown. If rearranging the formula feels rusty, begin with <code>target × (upper + lower) = supply × lower</code>. Multiply out the left side. Look for the two terms containing <code>lower</code> and bring them to the same side. You can check the result with the known circuit below.</p>
+<p>In a fresh copy of the page, keep the heading and output area. Inside <code>&lt;script&gt;</code>, name the supply voltage, the target voltage, and the upper resistance. Write your own steps to compute and display the lower resistance in ohms.</p>
+<p>Try the 9 V supply, 3 V target, and 2000 Ω upper resistor. Section 3.2 gives you an independent check on the required lower resistor. Choose a second target, predict your answer, and put the resistance your code returns back into the forward calculator. Explain why a target equal to the supply falls outside this model. Save your equation, runnable source, and both checks.</p>
+<h2 id="37-recap-and-notebook-practice">3.7 Recap and notebook practice</h2>
+<p>A model states its physical assumptions. Unit conversion gives comparable quantities. Type conversion makes the intended computation possible. A known answer comes from a calculation you can justify independently of the program.</p>
+<p>Practise on paper or in your editor with 3.5. Predict, try it, use a hint if needed, then check and explain. For optional notebook practice, select this chapter as the only source. Ask the tutor to give one question, wait for your attempt, and offer a smaller step or a new challenge based on your answer. Label its advice <strong>Suggestion</strong>. Mark a claim <strong>Verified</strong> after checking the cited passage or running the code yourself. Practice is ungraded.</p>
+<ul>
+<li><strong>Recall or flashcard.</strong> Use 3.1 to ask which resistance determines the numerator and why.</li>
+<li><strong>Trace with a tutor.</strong> From 3.2, give me a new unequal pair and wait for the converted values before asking for the voltage.</li>
+<li><strong>Debug.</strong> Use 3.4 to let me distinguish a wrong numerator from a change in measurement setup. Ask which evidence would settle my choice.</li>
+</ul>
+<p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
+<nav class="adjacent" aria-label="Neighboring chapters"><a href="02-tracing-rover-state.html"><small>Previous · Chapter 02</small>Tracing a Campus Rover route</a><a href="04-decisions-and-input-checks.html"><small>Next · Chapter 04</small>Decisions and input checks</a></nav></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

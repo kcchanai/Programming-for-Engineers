@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart interval velocity</title>
+<main>
+<h1>Cart interval velocity</h1>
+<pre id="report"></pre>
+</main>
+<script>
+function averageVelocity(startTime, startPosition, endTime, endPosition) {
+  const elapsed = endTime - startTime;
+  if (elapsed <= 0) return null;
+  const displacement = endPosition - startPosition;
+  return displacement / elapsed;
+}
+
+function describe(value) {
+  if (value === null) return "Time must increase.";
+  return value.toFixed(2) + " m/s";
+}
+
+const outward = averageVelocity(0, 1, 2, 7);
+const paused = averageVelocity(1, 4, 3, 4);
+document.getElementById("report").textContent =
+  "Outward " + describe(outward) + "\nPaused " + describe(paused);
+</script>
+</html>

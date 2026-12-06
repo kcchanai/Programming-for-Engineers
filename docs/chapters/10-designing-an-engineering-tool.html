@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing and building a small engineering tool · ECE 160</title>
+<meta name="description" content="Clarify a user decision and build one tested path">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 10 <span> / </span> Weeks 13–14 <span> / </span> 55–75 min</p><h1>Designing and building a small engineering tool</h1><div class="tools"><a class="button small" href="../examples/10/force-check.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-10-designing-an-engineering-tool.pdf">Chapter PDF</a><a href="../labs/ECE160-10-examples.zip" download>Chapter files (ZIP)</a><a href="10-designing-an-engineering-tool.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#101-from-make-a-statics-app-to-a-testable-question">10.1 From “make a statics app” to a testable question</a></li><li><a href="#102-write-the-brief-and-choose-the-smallest-build">10.2 Write the brief and choose the smallest build</a></li><li><a href="#103-run-an-end-to-end-version">10.3 Run an end-to-end version</a></li><li><a href="#104-ask-which-tests-would-reveal-lost-direction">10.4 Ask which tests would reveal lost direction</a></li><li><a href="#105-practice-and-feedback">10.5 Practice and feedback</a></li><li><a href="#106-capstone-proposal-and-first-build">10.6 Capstone proposal and first build</a></li><li><a href="#107-recap-and-notebook-practice">10.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#101-from-make-a-statics-app-to-a-testable-question">10.1 From “make a statics app” to a testable question</a></li><li><a href="#102-write-the-brief-and-choose-the-smallest-build">10.2 Write the brief and choose the smallest build</a></li><li><a href="#103-run-an-end-to-end-version">10.3 Run an end-to-end version</a></li><li><a href="#104-ask-which-tests-would-reveal-lost-direction">10.4 Ask which tests would reveal lost direction</a></li><li><a href="#105-practice-and-feedback">10.5 Practice and feedback</a></li><li><a href="#106-capstone-proposal-and-first-build">10.6 Capstone proposal and first build</a></li><li><a href="#107-recap-and-notebook-practice">10.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> This chapter begins your <strong>capstone</strong>, the final project where you bring together things you’ve already tried. You’ll start with one person and one question. The class example uses a cart. You can also build from a familiar problem such as checking a route or working with measurements.</p>
+<p><strong>By the end.</strong> You’ll be able to turn someone’s request into a small tool that runs, then show the person a test that answers their question. This draws on O1 (design an algorithm), O2 (translate the mathematics), and O3 (write, test, and debug).</p>
+<h2 id="101-from-make-a-statics-app-to-a-testable-question">10.1 From “make a statics app” to a testable question</h2>
+<p>Someone at the lab table asks for a “statics app.” <strong>Statics</strong> studies forces in balance on objects at rest. That request could lead to a big project, so ask which decision the person needs to make. “Three people pull on a cart along one straight track. Do the pulls cancel?” is small enough to answer here. A <strong>force</strong> is a push or pull measured in newtons (N). Choose right as positive and left as negative. Add the pulls with their signs to get the <strong>net force</strong> along the track.</p>
+<p>Choose who would use a small tool during a campus event. A cart team might need to check signed pulls. A checkout helper might need to tell a borrower whether a set of trips fits a battery reserve. Write the one decision that person has to make. It will give you a way to decide which feature to build first.</p>
+<figure><a href="../figures/10-signed-forces-on-a-cart.svg"><img src="../figures/10-signed-forces-on-a-cart.png" alt="Three arrows share a horizontal reference. An 8 N pull points right, and 3 N and 5 N pulls point left. Their lengths represent their magnitudes." loading="lazy" decoding="async"></a><figcaption><strong>Figure 10.1. Three pulls on a cart.</strong> Each arrow represents a pull along the same horizontal axis. Choose right as positive and write the signed inputs before adding. If the 5 N leftward pull becomes 4 N, which way will the net force point? Check both cases in section 10.2.</figcaption>
+</figure>
+<p>Read the arrows as <code>+8, -3, -5</code> newtons. After the first two pulls, 5 N remains to the right. The last leftward pull brings the total to 0 N. What would someone watching the cart see? Assume these are all the horizontal forces and the track is in a stationary lab. A cart at rest can stay at rest. A cart already rolling steadily can keep rolling. As long as those forces keep cancelling, the cart’s horizontal velocity stays the same. To judge whether those pulls might turn the cart, we’d also need to know where they act. <a href="https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law">OpenStax, Newton’s second law</a></p>
+<p>Ask the partner what they would need to see on screen to trust the tool. “When I enter the three pulls, show their signed total in newtons and tell me whether they balance.” That is a <strong>requirement</strong>. An <strong>acceptance test</strong> makes the request concrete. Give the program <code>8,-3,-5</code> and check for a net of 0 N and the word <code>Balanced</code>. Someone who has never seen the code can perform that test.</p>
+<h2 id="102-write-the-brief-and-choose-the-smallest-build">10.2 Write the brief and choose the smallest build</h2>
+<p>This version accepts whole numbers of newtons, separated by commas. The sign records which way each force points. Type a rightward pull as <code>8</code> or <code>+8</code> and a leftward pull as <code>-3</code>. An empty entry leaves a force unknown. A fraction such as <code>2.5</code> is outside this first version’s input rules. Predict the result for each row before reading its expected observation.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Input in N</th>
+<th scope="col">Expected observation</th>
+<th scope="col">Reason for choosing it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8,-3,-5</code></td>
+<td>0 N, balanced</td>
+<td>Contains opposing directions</td>
+</tr>
+<tr>
+<td><code>8,-3,-4</code></td>
+<td>+1 N, unbalanced</td>
+<td>A one-unit difference changes the decision</td>
+</tr>
+<tr>
+<td><code>8,,-5</code></td>
+<td>A missing-value message</td>
+<td>The program should report the missing field and withhold a net result</td>
+</tr>
+</tbody>
+</table>
+</div><p>For a first version, follow one input all the way to one useful answer. Here that means taking a list of pulls, adding them with their signs, and telling the person at the track what the net force is. A plain text result gives you something to test before you spend time on the screen design.</p>
+<p><strong>Write the design brief before requesting a build.</strong> Your lab partner says, “Tell me when these pulls are close enough.” If you work alone, use that sentence as the interview. What decision will the person make from the screen? What does “close enough” mean for this instrument? What would they expect exactly at the limit? Two reasonable drafts could label any nonzero net as unbalanced or allow the instrument’s stated tolerance. Choose an input where they would disagree. Write its expected label and the assumption behind it before you look at either implementation.</p>
+<p>The first build in this chapter uses exact balance with whole newtons. A possible tolerance revision is reserved for the handoff. For your own project, name the one behavior you want first, the input and units it needs, and the output you can check. If you delegate the screen, keep the mathematical rule and test expectations in your own notes. Ask for clarification if a suggested change would alter the accepted inputs or the engineering decision.</p>
+<h2 id="103-run-an-end-to-end-version">10.3 Run an end-to-end version</h2>
+<p>Save this block as <code>force-check.html</code> and open it in a browser. Activate <strong>Check forces</strong> with the default entry. Edit the field to run the other two cases.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;One-axis force check&lt;/title&gt;
+&lt;style&gt;pre { white-space: pre-wrap; overflow-wrap: anywhere; }&lt;/style&gt;
+&lt;main&gt;
+&lt;h1&gt;One-axis force check&lt;/h1&gt;
+&lt;label for="forces"&gt;Signed whole-number forces in N, separated by commas
+&lt;/label&gt;
+&lt;input id="forces" value="8,-3,-5"&gt;
+&lt;button id="check" type="button"&gt;Check forces&lt;/button&gt;
+&lt;pre id="answer" role="status"&gt;Ready.&lt;/pre&gt;
+&lt;/main&gt;
+&lt;script&gt;
+function checkForces(text) {
+  const parts = text.split(",");
+  let net = 0;
+  for (const part of parts) {
+    const token = part.trim();
+    if (token === "") return "Enter a value for each force.";
+    if (!/^[+-]?\d+$/.test(token)) return "Use whole-number forces in N.";
+    const force = Number(token);
+    if (!Number.isSafeInteger(force)) return "Force exceeds the safe integer range.";
+    net += force;
+    if (!Number.isSafeInteger(net)) {
+      return "Total exceeds the exact integer range.";
+    }
+  }
+  let decision = "Unbalanced";
+  if (net === 0) decision = "Balanced";
+  return "Net " + net + " N\n" + decision;
+}
+document.getElementById("check").onclick = function () {
+  const text = document.getElementById("forces").value;
+  document.getElementById("answer").textContent = checkForces(text);
+};
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Expected result for the default case:</p>
+<pre><code class="language-text">Net 0 N
+Balanced
+</code></pre>
+<p>With <code>8,-3,-4</code> the expected result is:</p>
+<pre><code class="language-text">Net 1 N
+Unbalanced
+</code></pre>
+<p>The running total has a name, an <strong>accumulator</strong>. <code>net += force</code> means <code>net = net + force</code>. Cover the rightmost column and work one line at a time.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Force read</th>
+<th scope="col"><code>net</code> before</th>
+<th scope="col"><code>net</code> after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+8 N</td>
+<td>0 N</td>
+<td>+8 N</td>
+</tr>
+<tr>
+<td>−3 N</td>
+<td>+8 N</td>
+<td>+5 N</td>
+</tr>
+<tr>
+<td>−5 N</td>
+<td>+5 N</td>
+<td>0 N</td>
+</tr>
+</tbody>
+</table>
+</div><p>The Rover’s counter added one for every completed leg. This accumulator adds the actual signed pull on each pass. The decision at the bottom uses the final total.</p>
+<p>On a first reading, follow one signed number into <code>net += force</code>. When you want to inspect the input checks, try <code>-3</code>, then <code>2.5</code>. The first has a sign and whole digits. The second contains a decimal point, which this version reports. Checking the written text first also handles very long decimals. For example, <code>2.0000000000000001</code> can round to 2 during conversion. <code>Number.isSafeInteger</code> checks that JavaScript can distinguish each whole input and each running total from its neighbors.</p>
+<h2 id="104-ask-which-tests-would-reveal-lost-direction">10.4 Ask which tests would reveal lost direction</h2>
+<p>In a practice copy, change <code>net += force;</code> to <code>net += Math.abs(force);</code>. The absolute value gives the magnitude of each force. Predict what happens for <code>2,3</code> and for the balanced default case before running either.</p>
+<p>The first gives a net of 5 N with either implementation. For the default, the changed calculation gives 8 + 3 + 5 = 16 N and reports unbalanced. The failing mixed-direction case locates the first wrong step at the first leftward force. Restore the signed addition and rerun both cases. Explain why a set of tests containing only positive forces would miss this defect.</p>
+<h2 id="105-practice-and-feedback">10.5 Practice and feedback</h2>
+<p><strong>Self-check.</strong> Try the force entry <code>4,-9</code> in section 10.3. Before running it, sketch an arrow for each force. Predict the net force, its direction, and the message a teammate should see.</p>
+<p><strong>Check your result.</strong> The report reads <code>Net -5 N</code> and <code>Unbalanced</code>. Four newtons to the right cancel four of the nine newtons to the left. The remaining five point left. Explain why checking the word <em>Unbalanced</em> alone would miss a program that dropped the sign.</p>
+<h2 id="106-capstone-proposal-and-first-build">10.6 Capstone proposal and first build</h2>
+<p>Start your own project by picturing one person who needs an answer. A circuits partner might ask, “Which resistor gives me the target voltage?” A lab partner with cart readings might ask, “What was its average velocity?” Pick one question you can check on paper. A useful first sentence is “Given [input and unit], my tool tells [person] the [result] they need to make [decision].” State what you assume, work one answer by hand, and choose one boundary or invalid input. Use synthetic or approved practice data.</p>
+<p><strong>Week 13.</strong> Write the person’s question and one test they could check by hand. If choosing a topic has you stuck, start with a person from an earlier chapter and change one decision they need to make.</p>
+<p><strong>Week 14.</strong> Submit a runnable first version and its tests in Lamakū Assignments. Ask for feedback on something you can point to. For example, “The display says <code>-1 N</code>. Would a first-time reader know which way the pull points?” Give your input, prediction, and actual result. For your individual demonstration, explain one requirement and change an input to show how your algorithm handles it. If AI drafted code, describe the decision you made after checking its output.</p>
+<h2 id="107-recap-and-notebook-practice">10.7 Recap and notebook practice</h2>
+<p>A specification connects a user need to observable behavior. An acceptance test contains an independently justified result. A signed sum keeps direction and an accumulator preserves the partial total while the program visits the inputs.</p>
+<p>Practise on paper or in your editor with 10.5. Predict, try it, use a hint if needed, then check and explain. For optional notebook practice, select this chapter as the only source. Ask the tutor to give one question, wait for your attempt, and offer a smaller step or a new challenge based on your answer. Label its advice <strong>Suggestion</strong>. Mark a claim <strong>Verified</strong> after checking the cited passage or running the code yourself. Practice is ungraded.</p>
+<ul>
+<li><strong>Recall or flashcard.</strong> Use 10.1 to ask what makes a requirement testable for this cart.</li>
+<li><strong>Trace with a tutor.</strong> From 10.3, give me three signed forces and ask for the accumulator after just the first two.</li>
+<li><strong>Debug.</strong> Use 10.2 and 10.4 to give me one ambiguous request. Wait for my clarifying question and distinguishing input before proposing code.</li>
+</ul>
+<p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
+<nav class="adjacent" aria-label="Neighboring chapters"><a href="09-investigating-motion-data.html"><small>Previous · Chapter 09</small>Investigating motion with unevenly spaced measurements</a><a href="11-revision-and-handoff.html"><small>Next · Chapter 11</small>Revising a tool and handing it to another person</a></nav></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

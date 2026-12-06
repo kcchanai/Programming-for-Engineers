@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="347" viewBox="0 0 560 347" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Two limits with opposite accepted sides</title>
+<desc id="desc">Number lines mark 19, 20, and 21. Projected charge of 20% or higher meets the minimum. Payload of 20 kg or lower meets the maximum. Both endpoints are filled.</desc>
+<rect x="0" y="0" width="560" height="347" rx="0" fill="#FAFAF6" stroke="none" stroke-width="1.5"/>
+<rect x="14" y="14" width="532" height="151" rx="12" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="30" y="46" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#18323B">Minimum battery reserve</text>
+<text x="30" y="74" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="19" text-anchor="start" fill="#465E67">Projected charge (%)</text>
+<path d="M53,102 L507,102" fill="none" stroke="#465E67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280,102 L493.0,102.0" fill="none" stroke="#006962" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M506.00,102.00 L493.00,108.89 L493.00,95.11 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M134,95 L134,109" fill="none" stroke="#18323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="140" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">19</text>
+<path d="M280,95 L280,109" fill="none" stroke="#18323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="140" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">20</text>
+<path d="M426,95 L426,109" fill="none" stroke="#18323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426" y="140" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">21</text>
+<circle cx="280" cy="102" r="7" fill="#006962" stroke="#18323B" stroke-width="1.4"/>
+<circle cx="134" cy="102" r="10" fill="#FFFFFF" stroke="#943F28" stroke-width="1.7"/>
+<path d="M130,98 L138,106" fill="none" stroke="#943F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130,106 L138,98" fill="none" stroke="#943F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="426" cy="102" r="7" fill="#006962" stroke="none" stroke-width="2"/>
+<text x="521" y="72" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="19" text-anchor="end" fill="#006962">Accepted →</text>
+<rect x="14" y="182" width="532" height="151" rx="12" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="30" y="214" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#18323B">Maximum payload</text>
+<text x="30" y="242" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="19" text-anchor="start" fill="#465E67">Load (kg)</text>
+<path d="M53,270 L507,270" fill="none" stroke="#465E67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280,270 L67.0,270.0" fill="none" stroke="#006962" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.00,270.00 L67.00,263.11 L67.00,276.89 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M134,263 L134,277" fill="none" stroke="#18323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="308" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">19</text>
+<path d="M280,263 L280,277" fill="none" stroke="#18323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="308" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">20</text>
+<path d="M426,263 L426,277" fill="none" stroke="#18323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426" y="308" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18323B">21</text>
+<circle cx="280" cy="270" r="7" fill="#006962" stroke="#18323B" stroke-width="1.4"/>
+<circle cx="426" cy="270" r="10" fill="#FFFFFF" stroke="#943F28" stroke-width="1.7"/>
+<path d="M422,266 L430,274" fill="none" stroke="#943F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M422,274 L430,266" fill="none" stroke="#943F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="134" cy="270" r="7" fill="#006962" stroke="none" stroke-width="2"/>
+<text x="521" y="240" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="19" text-anchor="end" fill="#006962">Accepted ←</text>
+</svg>

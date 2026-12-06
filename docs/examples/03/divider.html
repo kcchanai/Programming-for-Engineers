@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideal voltage divider</title>
+<main>
+<h1>Ideal voltage divider</h1>
+<pre id="answer"></pre>
+</main>
+<script>
+const supplyText = "10";
+const upperKohmsText = "1";
+const lowerOhmsText = "1000";
+
+const supplyVolts = Number(supplyText);
+const upperOhms = Number(upperKohmsText) * 1000;
+const lowerOhms = Number(lowerOhmsText);
+const totalOhms = upperOhms + lowerOhms;
+const lowerFraction = lowerOhms / totalOhms;
+const midpointVolts = supplyVolts * lowerFraction;
+
+document.getElementById("answer").textContent =
+  "Total resistance " + totalOhms + " ohms\n" +
+  "Midpoint voltage " + midpointVolts.toFixed(2) + " V";
+</script>
+</html>

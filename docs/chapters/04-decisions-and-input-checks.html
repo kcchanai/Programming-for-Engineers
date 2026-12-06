@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisions and input checks · ECE 160</title>
+<meta name="description" content="Review a proposed guard and restore a working version">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 04 <span> / </span> Weeks 4–5 <span> / </span> 85–110 min</p><h1>Decisions and input checks</h1><div class="tools"><a class="button small" href="../examples/04/resistance.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-04-decisions-and-input-checks.pdf">Chapter PDF</a><a href="../labs/ECE160-04-examples.zip" download>Chapter files (ZIP)</a><a href="04-decisions-and-input-checks.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#41-what-should-the-checker-accept">4.1 What should the checker accept?</a></li><li><a href="#42-why-one-passing-test-can-miss-a-problem">4.2 Why one passing test can miss a problem</a></li><li><a href="#43-run-a-guarded-conversion">4.3 Run a guarded conversion</a></li><li><a href="#44-test-exactly-at-a-boundary">4.4 Test exactly at a boundary</a></li><li><a href="#45-practice-and-feedback">4.5 Practice and feedback</a></li><li><a href="#46-checker-lab-and-independent-demonstration">4.6 Checker lab and independent demonstration</a></li><li><a href="#47-recap-and-notebook-practice">4.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#41-what-should-the-checker-accept">4.1 What should the checker accept?</a></li><li><a href="#42-why-one-passing-test-can-miss-a-problem">4.2 Why one passing test can miss a problem</a></li><li><a href="#43-run-a-guarded-conversion">4.3 Run a guarded conversion</a></li><li><a href="#44-test-exactly-at-a-boundary">4.4 Test exactly at a boundary</a></li><li><a href="#45-practice-and-feedback">4.5 Practice and feedback</a></li><li><a href="#46-checker-lab-and-independent-demonstration">4.6 Checker lab and independent demonstration</a></li><li><a href="#47-recap-and-notebook-practice">4.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> A box on a web page gives the program text. <code>Number("1.2")</code> turns those characters into the number 1.2. One kilohm equals 1000 ohms. In week 4 you’ll test a resistance checker. In week 5 you’ll use the same questions to check a battery limit.</p>
+<p><strong>By the end.</strong> You’ll be able to choose which inputs the checker should accept, write a guard that enforces your rule, and test the cases on its boundary. This develops O1 (design an algorithm) and O3 (investigate by writing, testing, and debugging).</p>
+<h2 id="41-what-should-the-checker-accept">4.1 What should the checker accept?</h2>
+<p>Two people share a meter at a parts table. One types <code>0</code> on the measurement sheet because the meter read zero. The other leaves a cell empty to finish later. Imagine you’re the next volunteer. Which entry can you use, and which part still needs measuring? The checker’s message should help you decide.</p>
+<p>Their checker needs two inputs, the reading and its unit. Ohms and kilohms measure resistance. Multiply kilohms by 1000 to get ohms. A reading in volts answers a different measurement question. For this exercise, zero is allowed and negative resistance entries get an error message.</p>
+<p>A <strong>condition</strong> is a question the program can answer true or false. For example, “Is the reading blank?” A <strong>guard</strong> asks that question before the calculation and can return an explanation straight away. Choosing what to do based on an answer is <strong>selection</strong>. Read the checker’s rules from top to bottom, stopping at the first row that fits.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Input condition</th>
+<th scope="col">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The value is empty or all spaces</td>
+<td>Request a value</td>
+</tr>
+<tr>
+<td>The value does not convert to a finite number, or is negative</td>
+<td>Request a finite, nonnegative number</td>
+</tr>
+<tr>
+<td>The unit is ohms</td>
+<td>Return the number in ohms</td>
+</tr>
+<tr>
+<td>The unit is kilohms</td>
+<td>Multiply by 1000. Return ohms for a finite result or report that the conversion is too large</td>
+</tr>
+<tr>
+<td>Any other unit</td>
+<td>Report an unsupported unit</td>
+</tr>
+</tbody>
+</table>
+</div><p>Here a <strong>finite</strong> reading is a number with a limited magnitude, such as 0 or 1.2. Converting <code>abc</code> produces <code>NaN</code>, short for “not a number.” The finite-number check catches that result and infinity. Use decimal measurements for your runs. The file reader later adds rules for how a number may be written.</p>
+<h2 id="42-why-one-passing-test-can-miss-a-problem">4.2 Why one passing test can miss a problem</h2>
+<p>Here’s a first set of instructions someone might write. “Read the number. If the unit is kilohms, multiply by 1000. Return the result in ohms.” They give the expected answer for 1.2 kilohms. Walk through those same words with a reading of 5 and the unit Volts. At which step could the checker notice the unit?</p>
+<p>Here are those instructions as a <strong>function</strong>, a named group of steps. When the button calls <code>convertResistance</code>, <code>raw</code> holds what the user typed and <code>unit</code> holds the menu choice. <code>return</code> sends one answer back to the button and ends that call. First read this short version on paper.</p>
+<pre><code class="language-js">function convertResistance(raw, unit) {
+  let ohms = Number(raw);
+  if (unit === "kohm") ohms = ohms * 1000;
+  return ohms + " ohms";
+}
+</code></pre>
+<p>Write down what you think the short function would report for a blank field, for a measured zero, and for 5 with Volts selected. First try the complete working page in 4.3. Then use <strong>Save As</strong> to make <code>resistance-draft.html</code>. In that copy, replace the function from the line starting <code>function convertResistance</code> through its closing brace with the short version above. Keep the button code below it. Open the draft and try your three predictions. Keep this draft for 4.6.</p>
+<h2 id="43-run-a-guarded-conversion">4.3 Run a guarded conversion</h2>
+<p>Save the whole block as <code>resistance.html</code> and open it in a browser. The box supplies the reading and the menu supplies the unit. Select <strong>Convert</strong> to see the result. As you read the function, start at its first <code>if</code> and look for the first <code>return</code> your inputs will reach.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Resistance unit checker&lt;/title&gt;
+&lt;style&gt;
+label, input, select, button { display: block; }
+input, select, button { font: inherit; min-height: 2rem; margin: 0.25rem 0 0.75rem; }
+&lt;/style&gt;
+&lt;main&gt;
+&lt;h1&gt;Resistance unit checker&lt;/h1&gt;
+&lt;label for="reading"&gt;Measured value&lt;/label&gt;
+&lt;input id="reading" value="1.2"&gt;
+&lt;label for="unit"&gt;Reported unit&lt;/label&gt;
+&lt;select id="unit"&gt;
+  &lt;option value="kohm"&gt;Kilohms&lt;/option&gt;
+  &lt;option value="ohm"&gt;Ohms&lt;/option&gt;
+  &lt;option value="V"&gt;Volts&lt;/option&gt;
+&lt;/select&gt;
+&lt;button id="convert" type="button"&gt;Convert&lt;/button&gt;
+&lt;p id="answer" role="status"&gt;Ready.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+function convertResistance(raw, unit) {
+  if (raw.trim() === "") return "Enter a resistance.";
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value &lt; 0) {
+    return "Use a finite, nonnegative number.";
+  }
+  if (unit !== "ohm" &amp;&amp; unit !== "kohm") {
+    return "Unsupported resistance unit.";
+  }
+  let ohms = value;
+  if (unit === "kohm") ohms = value * 1000;
+  if (!Number.isFinite(ohms)) return "Converted value is too large.";
+  return ohms + " ohms";
+}
+
+document.getElementById("convert").addEventListener("click", function () {
+  const raw = document.getElementById("reading").value;
+  const unit = document.getElementById("unit").value;
+  const answer = document.getElementById("answer");
+  answer.textContent = convertResistance(raw, unit);
+});
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Expected result for the supplied 1.2 kilohms:</p>
+<pre><code class="language-text">1200 ohms
+</code></pre>
+<p>Trace the first guard with a field containing three spaces. <code>trim()</code> removes spaces at the ends, leaving <code>""</code>, the empty string. <code>===</code> checks whether two values match in both type and value. Here the answer is true, so the function immediately returns <code>Enter a resistance.</code> With the typed character <code>0</code>, the first answer is false. Conversion produces the number zero and the function can continue.</p>
+<p>Read the unit guard aloud. <code>!==</code> means “is different from” and <code>&amp;&amp;</code> means “and.” With <code>V</code> selected, both “different from ohm” and “different from kohm” are true. With <code>ohm</code> selected, the first is false, so this guard lets the measurement through. In the number guard, <code>!</code> reverses a yes/no answer and <code>||</code> means “or.” A failed conversion or a negative value is enough to stop. Try 5 with Volts selected. The result should be:</p>
+<pre><code class="language-text">Unsupported resistance unit.
+</code></pre>
+<h2 id="44-test-exactly-at-a-boundary">4.4 Test exactly at a boundary</h2>
+<p>In the working page, select Ohms. Before running, predict the reports for −1, 0 and 1. Type the ordinary minus sign for −1. The checker rejects the negative number, gives <code>0 ohms</code> for zero, and gives <code>1 ohms</code> for one. Now read the comparison <code>value &lt; 0</code> as “below zero.” Your three results give you a baseline for the change you’ll try below.</p>
+<p>The comparison direction depends on the requirement. A rover's minimum reserve of 20% accepts projected charges of 20% and 21% and rejects 19%. A cart with a maximum payload of 20 kg accepts loads of 19 kg and 20 kg and rejects 21 kg. Equality works for both examples. Which side fails depends on what the limit protects.</p>
+<figure><a href="../figures/04-minimum-and-maximum.svg"><img src="../figures/04-minimum-and-maximum.png" alt="Number lines mark 19, 20, and 21. Projected charge of 20% or higher meets the minimum. Payload of 20 kg or lower meets the maximum. Both endpoints are filled." loading="lazy" decoding="async"></a><figcaption><strong>Figure 4.1. Two limits with opposite accepted sides.</strong> Test 19, 20, and 21 on each line. Both rules accept equality. Explain why 21 passes the reserve check and fails the payload check before you choose a comparison operator.</figcaption>
+</figure>
+<p>A blank input is a different kind of boundary. JavaScript converts an empty string to the number zero. If the program converts before checking for missing text, it can erase the distinction between an absent measurement and a genuine zero.</p>
+<p><strong>Try one change you can undo.</strong> Save the working page from 4.3 as <code>resistance-accepted.html</code>. Duplicate it as <code>resistance-trial.html</code>. A teammate suggests that requiring a positive reading would make the checker simpler. Compare the zero check within the numeric guard.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Accepted expression</th>
+<th scope="col">Proposed expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value &lt; 0</code></td>
+<td><code>value &lt;= 0</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>Before editing, write the outputs for 2 Ω, 0 Ω, and a blank reading. Change only this expression in the trial file. Run both files on the same three inputs. The trial rejects a measured zero. Our lab allows a zero reading, so restore the working expression by copying it from the accepted file, then rerun zero and the blank. A <strong>rollback</strong> restores a known working version. Opening the repaired file and repeating the failing input shows that the repair reached the copy you will use.</p>
+<p>If you delegate the edit, give the same instructions a partner would need. “In the trial file, review only the numeric guard in <code>convertResistance</code>. Use fictional readings 2, 0, and blank. Show the line you would change. Ask me before changing which readings we accept.” You can use the printed proposal above on your own.</p>
+<h2 id="45-practice-and-feedback">4.5 Practice and feedback</h2>
+<p><strong>Self-check.</strong> Imagine transcribing two meter readings. For the first, enter three spaces with Ohms selected. For the second, enter <code>0</code>. Predict both messages before running the checker in section 4.3.</p>
+<p><strong>Check your result.</strong> Spaces give <code>Enter a resistance.</code> The trim step leaves an empty string. Zero gives <code>0 ohms</code>. The character <code>0</code> records an actual value, and zero is in the allowed range. Explain what measurement would be lost if the program treated both entries as missing.</p>
+<h2 id="46-checker-lab-and-independent-demonstration">4.6 Checker lab and independent demonstration</h2>
+<p><strong>Week 4.</strong> Open the short draft from 4.2. Pick one failing case, write the result you wanted, and add a guard in your own words and code. Run that case again alongside one that already worked. A useful lab note reads “With ___, I expected ___ and saw ___. I changed ___, then tried ___ again.” Check the missing reading, real zero, and wrong unit across your runs.</p>
+<p><strong>Week 5.</strong> Take the same method to the browser Rover. Choose projected charges just below, exactly at, and just above its minimum reserve. Predict which legs the dispatcher will accept. Compare your three predictions with the displayed decisions. <a href="../labs/campus-rover.html">Campus Rover practice lab</a></p>
+<p>For your individual demonstration, explain a guard in ordinary language and identify the test that would fail if one comparison changed. If AI proposes a repair, predict its effect first, run your same cases, then say exactly which change you kept and why.</p>
+<h2 id="47-recap-and-notebook-practice">4.7 Recap and notebook practice</h2>
+<p>A guard protects a calculation by checking its inputs. A boundary test exercises the last allowed value and the neighboring cases. A valid zero and an absent measurement need different treatment.</p>
+<p>Practise on paper or in your editor with 4.5. Predict, try it, use a hint if needed, then check and explain. For optional notebook practice, select this chapter as the only source. Ask the tutor to give one question, wait for your attempt, and offer a smaller step or a new challenge based on your answer. Label its advice <strong>Suggestion</strong>. Mark a claim <strong>Verified</strong> after checking the cited passage or running the code yourself. Practice is ungraded.</p>
+<ul>
+<li><strong>Recall or flashcard.</strong> From 4.1 ask me for the difference between a missing value and zero. Wait for my example.</li>
+<li><strong>Trace with a tutor.</strong> Use the decision table in 4.1 to give me a single new input. Ask which guard, if any, finishes the call.</li>
+<li><strong>Debug.</strong> Using 4.4, give me one proposed change. Ask which stored case I would run and what would make me restore the accepted file.</li>
+</ul>
+<p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
+<nav class="adjacent" aria-label="Neighboring chapters"><a href="03-formulas-types-and-units.html"><small>Previous · Chapter 03</small>Turning a formula into a program</a><a href="05-loops-and-stop-rules.html"><small>Next · Chapter 05</small>Loops and the first leg a rover cannot take</a></nav></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

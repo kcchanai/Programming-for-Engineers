@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Rover verification memo · ECE 160</title>
+<style>
+body{font:1.08rem/1.55 system-ui,sans-serif;max-width:50rem;margin:auto;padding:1.25rem;color:#17252c;background:#fff}
+label{display:block;margin-top:1.1rem;font-weight:bold}textarea{width:100%;min-height:4rem;box-sizing:border-box;font:inherit}
+button{font:inherit;margin-top:1rem;padding:.45rem}:focus-visible{outline:3px solid #743000;outline-offset:2px}
+</style>
+</head>
+<body><nav aria-label="Book navigation"><a href="../index.html#table-of-contents">← All chapters</a> · <a href="../chapters/02-tracing-rover-state.html">Chapter 2 Rover reading</a></nav><main>
+<h1>Campus Rover verification memo</h1>
+<p>Use this memo with the <a href="campus-rover.html">practice lab</a>. Start with one route you tried. A sentence or two and the actual numbers give you a place to begin. Choose <strong>Save completed HTML</strong> to keep a copy, then open the saved file to check that your words are there before closing this page. This form keeps unsaved entries only while it is open. You can also use the headings in a plain-text file.</p>
+<form id="memo">
+<label for="purpose">Purpose and decision</label><p id="purpose-hint">Who needs the route report? What action will they take? Describe the rule and a route that would distinguish two possible decisions.</p>
+<textarea id="purpose" required aria-describedby="purpose-hint"></textarea>
+<label for="algorithm">Algorithm and stop condition</label><p id="algorithm-hint">Imagine giving your partner the instructions on paper. What numbers do they start with? What question do they ask on each leg? When do they change the charge and count, and what do they report at the end?</p>
+<textarea id="algorithm" required aria-describedby="algorithm-hint"></textarea>
+<label for="tests">Expected and actual results</label><p id="tests-hint">For each case, fill in one line in your own words. “With ___, I expected ___. I observed ___. It passed/failed because ___.” Include the first boundary failure, its retest, a normal route, a blocked middle leg, an invalid input, and your own test.</p>
+<textarea id="tests" required aria-describedby="tests-hint"></textarea>
+<label for="revision">First difference, repair, and repeated test</label><p id="revision-hint">Find the first leg where your prediction and the report differed. Give both values. Which line did you change or restore? Run that case and one earlier case again. If your original worked, label the practice fault you tried.</p>
+<textarea id="revision" required aria-describedby="revision-hint"></textarea>
+<label for="limits">Model limitation and next check</label><p id="limits-hint">What does this route leave out about a real trip, such as the slope of a path? What could you measure to learn more?</p>
+<textarea id="limits" required aria-describedby="limits-hint"></textarea>
+<label for="assistance">Assistance and independent verification</label><p id="assistance-hint">If you used AI, record the suggestion, your own prediction and run, and what you accepted or changed. Otherwise enter “No AI used.”</p>
+<textarea id="assistance" required aria-describedby="assistance-hint"></textarea>
+<button type="submit">Save completed HTML</button><p id="status" role="status">Ready.</p>
+</form>
+<noscript><p>Copy the headings into a plain-text document and save your responses there.</p></noscript>
+<footer><p>ECE 160 · Edition 0.6.1. Original text uses <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="../LICENSE-CODE.txt">MIT License</a>.</p></footer>
+</main>
+<script>
+function completedMemo(fields) {
+  const doc = document.implementation.createHTMLDocument("Campus Rover verification memo");
+  doc.documentElement.lang = "en";
+  const encoding = doc.createElement("meta");
+  encoding.setAttribute("charset", "utf-8");
+  doc.head.prepend(encoding);
+  const viewport = doc.createElement("meta");
+  viewport.name = "viewport";
+  viewport.content = "width=device-width, initial-scale=1";
+  doc.head.append(viewport);
+  const style = doc.createElement("style");
+  style.textContent = "body{font:1.08rem/1.55 system-ui;max-width:50rem;margin:auto;padding:1.25rem}p{white-space:pre-wrap;overflow-wrap:anywhere}";
+  doc.head.append(style);
+  const main = doc.createElement("main");
+  doc.body.append(main);
+  const title = doc.createElement("h1");
+  title.textContent = doc.title;
+  main.append(title);
+  for (const item of fields) {
+    const heading = doc.createElement("h2");
+    heading.textContent = item.labels[0].textContent;
+    const paragraph = doc.createElement("p");
+    paragraph.textContent = item.value.trim();
+    main.append(heading, paragraph);
+  }
+  return "<!doctype html>\n" + doc.documentElement.outerHTML;
+}
+document.getElementById("memo").addEventListener("submit", event => {
+  event.preventDefault();
+  const fields = Array.from(event.currentTarget.querySelectorAll("textarea"));
+  const blank = fields.find(item => item.value.trim() === "");
+  const status = document.getElementById("status");
+  if (blank) {
+    status.textContent = "Complete each section before saving.";
+    blank.focus();
+    return;
+  }
+  const file = new Blob([completedMemo(fields)], {type: "text/html;charset=utf-8"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "rover-verification-memo.html";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+  status.textContent = "Download requested. Reopen the saved memo to check your evidence.";
+});
+</script></body></html>

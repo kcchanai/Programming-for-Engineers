@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion interval explorer</title>
+<style>
+label, textarea { display: block; margin-bottom: 0.4rem; }
+textarea, button { font: inherit; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<main>
+<h1>Motion interval explorer</h1>
+<label for="data">Measurements in seconds and metres</label>
+<textarea id="data" rows="5" cols="28">t_s,x_m
+0,0
+1,2
+3,6</textarea>
+<button type="button" id="analyze">Analyze</button>
+<pre id="report" role="status">Ready.</pre>
+</main>
+<script>
+function readSamples(text) {
+  const lines = text.trimEnd().split(/\r?\n/);
+  if (lines[0].trim() !== "t_s,x_m") throw Error("Expected header t_s,x_m.");
+  if (lines.length === 1) throw Error("No measurements.");
+  const rows = [];
+  const decimal = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+  for (let i = 1; i < lines.length; i += 1) {
+    const fields = lines[i].split(",").map(field => field.trim());
+    const label = "Line " + (i + 1);
+    if (fields.length !== 2) throw Error(label + ": expected two fields.");
+    if (fields.includes("")) throw Error(label + ": missing value.");
+    const time = Number(fields[0]);
+    const position = Number(fields[1]);
+    if (!Number.isFinite(time) || !Number.isFinite(position)) {
+      throw Error(label + ": use finite numbers.");
+    }
+    if (!fields.every(field => decimal.test(field))) {
+      throw Error(label + ": use decimal notation.");
+    }
+    rows.push({time: time, position: position});
+  }
+  return rows;
+}
+function summarize(text) {
+  let rows;
+  try {
+    rows = readSamples(text);
+  } catch (problem) {
+    return problem.message;
+  }
+  if (rows.length < 2) return "Need at least two observations.";
+  for (let i = 1; i < rows.length; i += 1) {
+    if (rows[i].time <= rows[i - 1].time) {
+      return "Time must increase on line " + (i + 2) + ".";
+    }
+  }
+
+  const first = rows[0];
+  const last = rows[rows.length - 1];
+  const elapsed = last.time - first.time;
+  const displacement = last.position - first.position;
+  const velocity = displacement / elapsed;
+  if (!Number.isFinite(elapsed) || !Number.isFinite(displacement) ||
+      !Number.isFinite(velocity)) {
+    return "Interval calculation exceeds the numeric range.";
+  }
+
+  const display = ["Time (s) | Position (m)"];
+  for (const row of rows) display.push(row.time + " | " + row.position);
+  display.push("Elapsed " + elapsed + " s; displacement " +
+    displacement + " m");
+  display.push("Average velocity " + velocity.toFixed(2) + " m/s");
+  return display.join("\n");
+}
+document.getElementById("analyze").onclick = function () {
+  const text = document.getElementById("data").value;
+  document.getElementById("report").textContent = summarize(text);
+};
+</script>
+</html>

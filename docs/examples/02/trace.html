@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rover route trace</title>
+<main>
+<h1>Rover route trace</h1>
+<pre id="log"></pre>
+</main>
+<script>
+const start = 60;
+const reserve = 20;
+const costs = [10, 15];
+let charge = start;
+let completed = 0;
+const lines = [];
+
+for (const cost of costs) {
+  const projected = charge - cost;
+  if (projected < reserve) {
+    lines.push("Stop at " + charge + "%; projected " + projected + "%");
+    break;
+  }
+  charge = projected;
+  completed = completed + 1;
+  lines.push("Take leg " + completed + "; charge " + charge + "%");
+}
+lines.push("Completed " + completed + "; remaining " + charge + "%");
+document.getElementById("log").textContent = lines.join("\n");
+</script>
+</html>

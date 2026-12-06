@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revising a tool and handing it to another person · ECE 160</title>
+<meta name="description" content="Review the changed lines and justify accepting or restoring a version">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 11 <span> / </span> Weeks 15–16 <span> / </span> 75–95 min</p><h1>Revising a tool and handing it to another person</h1><div class="tools"><a class="button small" href="../examples/11/balance.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-11-revision-and-handoff.pdf">Chapter PDF</a><a href="../labs/ECE160-11-examples.zip" download>Chapter files (ZIP)</a><a href="11-revision-and-handoff.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</a></li><li><a href="#112-choose-tests-before-revising">11.2 Choose tests before revising</a></li><li><a href="#113-run-and-inspect-the-revision">11.3 Run and inspect the revision</a></li><li><a href="#114-write-a-quick-start-that-someone-can-use">11.4 Write a quick-start that someone can use</a></li><li><a href="#115-practice-and-feedback">11.5 Practice and feedback</a></li><li><a href="#116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</a></li><li><a href="#117-recap-and-notebook-practice">11.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</a></li><li><a href="#112-choose-tests-before-revising">11.2 Choose tests before revising</a></li><li><a href="#113-run-and-inspect-the-revision">11.3 Run and inspect the revision</a></li><li><a href="#114-write-a-quick-start-that-someone-can-use">11.4 Write a quick-start that someone can use</a></li><li><a href="#115-practice-and-feedback">11.5 Practice and feedback</a></li><li><a href="#116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</a></li><li><a href="#117-recap-and-notebook-practice">11.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> When you work on your own project, bring your first version and your instructor’s feedback. The cart example below supplies its own starting point. In the worked example, positive and negative forces point in opposite directions. In your own project you’ll choose one change, then repeat an earlier test to see if a result you relied on still works. That repeated check is a <strong>regression test</strong>.</p>
+<p><strong>By the end.</strong> You’ll be able to use feedback to improve one behavior, test it and an earlier case, and hand someone files they can run on their own. Your investigation and revision provide evidence for O3 (write, test, and debug).</p>
+<h2 id="111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</h2>
+<p>A lab partner tries two opposing pulls and sees a small net force left on the screen. “Is that close enough to zero for our test?” You need two details before you can answer.</p>
+<p>Imagine taking over at a campus demo. Someone leaves a tool, a quick-start, and one test result. You need to decide how close a reading must be to zero and whether the instrument can record a difference that small. Here are the two ideas you’ll use.</p>
+<ul>
+<li><strong>Resolution</strong> is the smallest step the instrument records. For this worked example, that step is 0.01 N. Both <code>0.3</code> N and <code>0.30</code> N mean 30 of those steps.</li>
+<li><strong>Tolerance</strong> is how far the net force may be from zero and still pass <em>this test</em>. The user chooses it. With a tolerance of 0.5 N, a net of either +0.5 N or −0.5 N is allowed. A net of −0.75 N is too far from zero.</li>
+</ul>
+<p>Picture zero at the center of a number line. How far must you travel to get back to zero from −0.5? Half a newton. The answer is also half a newton from +0.5. That distance is the <strong>magnitude</strong>, which the program gets using absolute value. First add the forces with their signs, then find the magnitude of the total. Compare it with the tolerance. A filled dot at each end of the band in Figure 11.1 means equality passes.</p>
+<h2 id="112-choose-tests-before-revising">11.2 Choose tests before revising</h2>
+<p>The partner’s pulls are +8 N, −3 N, and −5.5 N. Cover the decisions in the table. After the first two pulls the net is +5 N. The last pull takes it past zero to −0.5 N. With the forces held fixed, what will change when the partner narrows the allowed tolerance from 0.5 N to 0.25 N? Also keep an old case handy. The pulls +8, −3, and −5 N sum to zero and should pass even with a tolerance of zero.</p>
+<figure><a href="../figures/11-net-force-tolerance-bands.svg"><img src="../figures/11-net-force-tolerance-bands.png" alt="With a net force of −0.5 N, the test point falls on the closed endpoint of the ±0.5 N band and outside the narrower ±0.25 N band. The axes share a scale." loading="lazy" decoding="async"></a><figcaption><strong>Figure 11.1. One net force under two tolerances.</strong> The pulls of +8, −3, and −5.5 N give the same net on both lines. Follow −0.5 N from one band to the other. Which acceptance decision changes? Use −0.75 N to check the outside of the wider band.</figcaption>
+</figure>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Behavior to preserve or change</th>
+<th scope="col">Test</th>
+<th scope="col">Expected decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Previously balanced</td>
+<td>Net 0 N, tolerance 0 N</td>
+<td>Within tolerance</td>
+</tr>
+<tr>
+<td>Negative boundary</td>
+<td>Net −0.5 N, tolerance 0.5 N</td>
+<td>Within tolerance</td>
+</tr>
+<tr>
+<td>Positive boundary</td>
+<td>Net +0.5 N, tolerance 0.5 N</td>
+<td>Within tolerance</td>
+</tr>
+<tr>
+<td>Outside the chosen band</td>
+<td>Net −0.75 N, tolerance 0.5 N</td>
+<td>Outside tolerance</td>
+</tr>
+<tr>
+<td>Invalid request</td>
+<td>Negative tolerance</td>
+<td>Explain the input error</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="113-run-and-inspect-the-revision">11.3 Run and inspect the revision</h2>
+<p>On paper, 0.10 N and 0.20 N add to 0.30 N. That should pass a tolerance of 0.30 N. If you try ordinary <code>0.1 + 0.2</code> in JavaScript, you get <code>0.30000000000000004</code>. The computer stores many decimals as approximations in its binary number system. Your arithmetic on paper still holds. For this instrument we can choose a way to store the readings that makes the boundary behave as the user expects. <a href="https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-number-type">ECMAScript number representation</a></p>
+<p>Think of adding 10 cents and 20 cents as whole counts of a penny. You can do the same with this instrument’s smallest unit. Call one hundredth of a newton a <strong>tick</strong>. Read 0.10 N as 10 ticks and 0.20 N as 20 ticks. The sum is exactly 30 ticks. A tolerance of 0.30 N is also 30 ticks, so the boundary passes. The screen can still give the result in newtons.</p>
+<p>Save the full source as <code>balance.html</code> and open it in a browser. Enter forces and a tolerance in newtons and activate <strong>Evaluate</strong>. Use decimal notation with up to two digits after the point, such as <code>-5.50</code>. A finer reading such as <code>0.005</code> gets an input message because this model records hundredths.</p>
+<p>For your first reading of the code, start at <code>evaluateBalance</code>. Find where <code>readTicks(part)</code> converts one signed reading and <code>net += force</code> adds it to the total. Then look for <code>Math.abs(net) &lt;= tolerance</code>, the question that decides whether the total is close enough to zero. The two smaller functions handle converting the written digits and formatting the final answer. You can test the decision before working through those helpers.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Force balance with tolerance&lt;/title&gt;
+&lt;style&gt;pre { white-space: pre-wrap; overflow-wrap: anywhere; }&lt;/style&gt;
+&lt;main&gt;
+&lt;h1&gt;Force balance with tolerance&lt;/h1&gt;
+&lt;label for="forces"&gt;Signed forces in N, separated by commas (up to two decimal places)&lt;/label&gt;
+&lt;input id="forces" value="8,-3,-5.5"&gt;
+&lt;label for="tol"&gt;Permitted magnitude in N (up to two decimal places)&lt;/label&gt;
+&lt;input id="tol" value="0.5"&gt;
+&lt;button id="run" type="button"&gt;Evaluate&lt;/button&gt;
+&lt;pre id="report" role="status"&gt;Ready.&lt;/pre&gt;
+&lt;/main&gt;
+&lt;script&gt;
+// Convert the written digits directly to hundredths of a newton.
+function readTicks(raw) {
+  const token = raw.trim();
+  if (!/^[+-]?(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(token)) return null;
+  const [whole, fraction = ""] = token.split(".");
+  const ticks = Number(whole + fraction.padEnd(2, "0"));
+  if (!Number.isSafeInteger(ticks)) return null;
+  return ticks;
+}
+
+function formatNewtons(ticks) {
+  const digits = String(Math.abs(ticks)).padStart(3, "0");
+  const sign = ticks &lt; 0 ? "-" : "";
+  const whole = sign + digits.slice(0, -2);
+  const fraction = digits.slice(-2).replace(/0+$/, "");
+  if (fraction === "") return whole;
+  return whole + "." + fraction;
+}
+
+function evaluateBalance(rawForces, rawTolerance) {
+  const tolerance = readTicks(rawTolerance);
+  if (tolerance === null || tolerance &lt; 0) {
+    return "Enter a nonnegative tolerance in N with up to two decimal places, within the safe range.";
+  }
+  let net = 0;
+  for (const part of rawForces.split(",")) {
+    const force = readTicks(part);
+    if (force === null) return "Use a force in N with up to two decimal places, within the safe range.";
+    net += force;
+    if (!Number.isSafeInteger(net)) return "Net force is too large.";
+  }
+  let status = "Outside tolerance";
+  // Net and tolerance are in ticks. Both endpoints belong to the band.
+  if (Math.abs(net) &lt;= tolerance) status = "Within tolerance";
+  return "Net " + formatNewtons(net) + " N\n" + status;
+}
+document.getElementById("run").onclick = function () {
+  const forces = document.getElementById("forces").value;
+  const tolerance = document.getElementById("tol").value;
+  const report = document.getElementById("report");
+  report.textContent = evaluateBalance(forces, tolerance);
+};
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Follow the default entries through the program. <code>readTicks</code> splits the text <code>"-5.5"</code> into <code>"-5"</code> and <code>"5"</code>. It pads the fractional part to <code>"50"</code>, joins the digits, and converts <code>"-550"</code> to the signed number −550. One newton contains 100 ticks, so −550 ticks means −5.50 N.</p>
+<p>The running sum goes from 0 to +800, then to +500, then to −50 ticks. At tolerance 0.5 N, the decision compares 50 with 50 and accepts equality. Finally <code>formatNewtons</code> expresses −50 ticks as <code>-0.5</code> for the report. That line still tells the partner which way the net force points.</p>
+<p>Expected output with the default entries:</p>
+<pre><code class="language-text">Net -0.5 N
+Within tolerance
+</code></pre>
+<p>Change the tolerance alone to 0.25. Predict which line should change, then run.</p>
+<pre><code class="language-text">Net -0.5 N
+Outside tolerance
+</code></pre>
+<p>Try the nearest readings on either side of the positive endpoint. Keep the tolerance at <code>0.50</code> N and enter <code>0.49</code>, <code>0.50</code>, and <code>0.51</code> as three separate single-force runs. Predict which one first falls outside. Run them and explain the answer using ticks.</p>
+<p>A teammate proposes replacing <code>Math.abs(net) &lt;= tolerance</code> with <code>net &lt;= tolerance</code>. Predict what that line would do with −0.75 N at a tolerance of 0.50 N. Keep your prediction for the trial below.</p>
+<p><strong>Review a proposed release.</strong> Save two copies of the working page, <code>balance-accepted.html</code> and <code>balance-trial.html</code>. In both, put this test panel just above <code>&lt;/script&gt;</code>. It prints one result per case when the page opens. Each row holds two inputs and your expected message. The <code>\n</code> starts its second line. Add one new row with a result you predicted yourself.</p>
+<pre><code class="language-js">const cases = [
+  ["8,-3,-5", "0.50", "Net 0 N\nWithin tolerance"],
+  ["-0.50", "0.50", "Net -0.5 N\nWithin tolerance"],
+  ["-0.75", "0.50", "Net -0.75 N\nOutside tolerance"],
+];
+const checks = document.createElement("pre");
+document.body.append(checks);
+for (const [forces, tolerance, expected] of cases) {
+  const observed = evaluateBalance(forces, tolerance);
+  const result = observed === expected ? "PASS" : "FAIL";
+  checks.textContent += result + " " + forces + "\n";
+  if (observed !== expected) {
+    checks.textContent += "Expected " + expected + "\nGot " + observed + "\n";
+  }
+}
+</code></pre>
+<p>Check that the three supplied cases say <code>PASS</code>. Make the proposed one-line change in the trial file and refresh. Both positive and negative forces still add correctly. Compare the two files on −0.75 N. The trial compares −75 with +50 and reports <code>Within tolerance</code>. The failing row tells the author why the change needs repair. Restore the accepted line and rerun the cases. Which file would you hand off, and which result supports your choice?</p>
+<h2 id="114-write-a-quick-start-that-someone-can-use">11.4 Write a quick-start that someone can use</h2>
+<p>A <strong>handoff</strong> lets the next person reproduce a result after you’ve gone home. Give them the filename, what opens it, the inputs and units, the action to take, and the output to expect. Add one limit of the model. For compiled work, give the compiler version and build command too.</p>
+<p>Here is a complete short HTML quick-start for the example above. Save it beside <code>balance.html</code> as <code>quick-start.html</code>. Open it and follow its instructions from a fresh browser tab.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Run the force balance example&lt;/title&gt;
+&lt;main&gt;
+&lt;h1&gt;Run the force balance example&lt;/h1&gt;
+&lt;p&gt;Open &lt;a href="balance.html"&gt;the force balance tool&lt;/a&gt; in a browser.&lt;/p&gt;
+&lt;p&gt;Positive force points right. Enter 8,-3,-5.5 in newtons and a permitted
+magnitude of 0.5 N. Activate Evaluate.&lt;/p&gt;
+&lt;p&gt;Expect a net of -0.5 N and the message “Within tolerance.”&lt;/p&gt;
+&lt;p&gt;This checks pushes and pulls along one line. Predicting whether the cart turns would also require knowing where each force acts.&lt;/p&gt;
+&lt;/main&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Put <code>balance.html</code> and <code>quick-start.html</code> in a fresh folder. Open the quick-start first and follow its link. You can try this alone or invite someone else. If the link fails, check both filenames and their folder. A <strong>release note</strong> tells the next reader what changed. For example, “The tool now accepts 0.01 N steps. A net of −0.5 N passes at 0.5 N tolerance, and the old zero-net case still passes.”</p>
+<h2 id="115-practice-and-feedback">11.5 Practice and feedback</h2>
+<p><strong>Self-check.</strong> A teammate wants to check the edge of a 0.50 N tolerance band. Set the tolerance to <code>0.50</code> and enter a single force of <code>-0.50</code> N. Predict the decision and select <strong>Evaluate</strong>. Repeat with <code>-0.51</code> N. Which measurement first falls outside?</p>
+<p><strong>Check your result.</strong> The first run gives <code>Within tolerance</code>, the second <code>Outside tolerance</code>. Their magnitudes are 50 and 51 hundredths of a newton. The boundary includes exactly 50. Give the teammate both inputs and both expected decisions so they can reproduce the distinction.</p>
+<h2 id="116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</h2>
+<p><strong>Week 15.</strong> Read the feedback on your first version. Choose one comment you can turn into a test. For example, if a reader says “I can’t tell which way the net force points,” write the input they tried and the words you want them to see. If you’re unsure what a comment means, ask your instructor about that one result. Keep a working copy, revise your tool, rerun the changed case and an earlier one, and write a quick-start with a known answer.</p>
+<p><strong>Week 16.</strong> In Lamakū, hand in the saved source, your expected and observed test results, the quick-start, and your own explanation. Check the assignment for the presentation format. If a restricted portfolio is offered, use a non-identifying excerpt.</p>
+<p>For your individual explanation, start with an unfamiliar input. Predict the result, run it, and point to the step that decided it. Then explain which feedback led you to change something and one question your tests leave open. You can practise with the sentence “I chose ___ because I observed ___.” If AI helped, include what it suggested, what you checked, and what you decided.</p>
+<h2 id="117-recap-and-notebook-practice">11.7 Recap and notebook practice</h2>
+<p>A tolerance sets an allowed distance from a target. A regression test checks earlier work after an edit. In week 1 you asked what “60” meant to another person. Now you can give someone a labeled result, evidence for trusting it, and a way to check it themselves.</p>
+<p>Practise on paper or in your editor with 11.5. Predict, try it, use a hint if needed, then check and explain. For optional notebook practice, select this chapter as the only source. Ask the tutor to give one question, wait for your attempt, and offer a smaller step or a new challenge based on your answer. Label its advice <strong>Suggestion</strong>. Mark a claim <strong>Verified</strong> after checking the cited passage or running the code yourself. Practice is ungraded.</p>
+<ul>
+<li><strong>Recall or flashcard.</strong> Using 11.1, ask what units the tolerance must use and why equality matters.</li>
+<li><strong>Trace with a tutor.</strong> Choose a net force just inside or outside the band in 11.2 and wait for my predicted decision.</li>
+<li><strong>Debug.</strong> Use 11.3 to give me a one-line revision. Wait for my test and my choice to accept, request a repair or restore the earlier file.</li>
+</ul>
+<p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
+<nav class="adjacent" aria-label="Neighboring chapters"><a href="10-designing-an-engineering-tool.html"><small>Previous · Chapter 10</small>Designing and building a small engineering tool</a><a href="../index.html#table-of-contents"><small>Book navigation</small>All chapters</a></nav></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="419" viewBox="0 0 560 419" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">From four arguments to a number and a readout</title>
+<desc id="desc">Observations at 0 s, 1 m and 2 s, 7 m enter averageVelocity. The number 3 returns to outward. The separate describe function formats it as the text 3.00 m/s.</desc>
+<rect x="0" y="0" width="560" height="419" rx="0" fill="#FAFAF6" stroke="none" stroke-width="1.5"/>
+<text x="25" y="35" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">Observations</text>
+<rect x="25" y="49" width="244" height="72" rx="9" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="40" y="76" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#465E67">Start</text>
+<text x="40" y="104" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#18323B">0 s  ·  1 m</text>
+<rect x="291" y="49" width="244" height="72" rx="9" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="306" y="76" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#465E67">End</text>
+<text x="306" y="104" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#18323B">2 s  ·  7 m</text>
+<path d="M147,122 V136 H413 V122" fill="none" stroke="#465E67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280,136 L280.0,150.0" fill="none" stroke="#465E67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280.00,158.00 L275.76,150.00 L284.24,150.00 Z" fill="#465E67" stroke="#465E67" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="161" width="510" height="89" rx="10" fill="#E3F1EB" stroke="#006962" stroke-width="1.5"/>
+<text x="40" y="193" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">averageVelocity(0, 1, 2, 7)</text>
+<text x="40" y="227" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="23" text-anchor="start" fill="#006962">(7 − 1) m  ÷  (2 − 0) s</text>
+<path d="M280,252 L280.0,271.0" fill="none" stroke="#006962" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280.00,280.00 L275.23,271.00 L284.77,271.00 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="295" y="274" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">returns</text>
+<rect x="25" y="283" width="510" height="45" rx="8" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="39" y="313" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">outward = 3</text>
+<text x="519" y="313" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="19" text-anchor="end" fill="#465E67">number</text>
+<path d="M280,330 L280.0,344.0" fill="none" stroke="#006962" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280.00,352.00 L275.76,344.00 L284.24,344.00 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="355" width="510" height="49" rx="8" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="39" y="387" font-family="Consolas, 'Courier New', monospace" font-weight="400" font-size="21" text-anchor="start" fill="#18323B">describe(outward)</text>
+<path d="M247,380 L267.0,380.0" fill="none" stroke="#006962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M277.00,380.00 L267.00,385.30 L267.00,374.70 Z" fill="#006962" stroke="#006962" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292" y="387" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#006962">&quot;3.00 m/s&quot;</text>
+<text x="519" y="387" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="18" text-anchor="end" fill="#465E67">text</text>
+</svg>

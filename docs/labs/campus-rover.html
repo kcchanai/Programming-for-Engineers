@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Rover practice lab · ECE 160</title>
+<style>
+body{font:1.08rem/1.55 system-ui,sans-serif;max-width:53rem;margin:auto;padding:1.25rem;color:#17252c;background:#fff}
+label,small{display:block}label{margin-top:1rem;font-weight:bold}input,select,button{font:inherit;padding:.4rem;max-width:100%;box-sizing:border-box}
+button{margin-top:1rem}table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #556b76;padding:.35rem;text-align:left}
+:focus-visible{outline:3px solid #743000;outline-offset:2px}.scroll{overflow-x:auto}caption{text-align:left;font-weight:bold}
+.scroll:has(> table[hidden]){display:none}
+</style>
+</head>
+<body><nav aria-label="Book navigation"><a href="../index.html#table-of-contents">← All chapters</a> · <a href="../chapters/02-tracing-rover-state.html">Chapter 2 Rover reading</a></nav><main>
+<h1>Campus Rover practice lab</h1>
+<p>You are dispatching a rover between campus stops. Each trip to the next stop is one leg. The reserve is the charge the rover must keep. Before a leg, subtract its cost on scratch paper. If the result meets or exceeds the reserve, send the rover and record the new charge. Otherwise it stays at its current stop with the same charge.</p>
+<h2>Predict the next state</h2>
+<p>The boxes already hold a route. Leave them as they are for your first run. The rover starts at 60% and needs to keep 20%. The three legs cost 15, 25, and 5 percentage points. For the first leg, write two numbers, “if we go” and “on the gauge afterward.” Select <strong>Test route</strong> with rule A and compare the first row with your numbers. Then predict the next decision, switch to rule B and test again. Where do the two reports first disagree?</p>
+<form id="route">
+<label for="start">Starting charge (whole percent, 0–100)</label><input id="start" value="60" inputmode="numeric">
+<label for="reserve">Minimum reserve (whole percent, 0 to starting charge)</label><input id="reserve" value="20" inputmode="numeric">
+<label for="costs">Leg costs (percentage points)</label><input id="costs" value="15,25,5" aria-describedby="cost-help">
+<small id="cost-help">Supply 1 to 8 whole-number costs, each from 1 to 100, separated by commas.</small>
+<label for="mode">Rule to investigate</label><select id="mode"><option value="strict">A · Require charge above reserve</option><option value="inclusive">B · Allow charge at reserve</option></select>
+<div><button type="submit">Test route</button></div>
+</form>
+<p id="summary" role="status">Waiting for a run.</p>
+<div class="scroll" role="region" aria-labelledby="trace-title" tabindex="0"><table id="trace" hidden>
+<caption id="trace-title">Attempted legs in travel order</caption><thead><tr><th scope="col">Leg</th><th scope="col">Before (%)</th><th scope="col">Cost (points)</th><th scope="col">Projected (%)</th><th scope="col">Decision</th><th scope="col">Stored (%)</th></tr></thead>
+<tbody id="steps"></tbody></table></div>
+<noscript><p>Work on paper. Begin at the starting charge. Subtract the next cost on scratch paper. At or above reserve, record the new charge and count the leg. Below reserve, stop with the earlier stored charge.</p></noscript>
+<h2>Find the first decision that changes</h2>
+<p>Start with a leg that would end exactly at the reserve. Try both rules with that same input. Follow the chapter you are working on for the rest of the investigation. As you build your route loop, try a route that fits, one blocked in the middle, an invalid entry, and a route you invent. If your prediction differs, find the first row where the charge on your paper and the charge in the log take different paths.</p>
+<p>In the <a href="campus-rover-memo.html">verification memo</a>, record what you expected, what you saw, what you changed, and what happened when you tried again. Name one detail of a real trip the model leaves out. A plain-text note with the same information also works. Use made-up values and save your evidence privately.</p>
+<p>This browser activity prepares you for the required Python lab in week 7. Bring your equality prediction to that lab. Chapter 06 includes the Python starter and walks you through its first build in the terminal.</p>
+<footer><p>ECE 160 · Edition 0.6.1. Original text uses <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="../LICENSE-CODE.txt">MIT License</a>.</p></footer>
+</main>
+<script>
+const field = id => document.getElementById(id);
+function integer(text) {
+  if (!/^[0-9]{1,3}$/.test(text.trim())) return NaN;
+  return Number(text.trim());
+}
+function inspectRoute(start, reserve, costs, includeEquality) {
+  const observations = [];
+  let stored = start;
+  let completed = 0;
+  for (const cost of costs) {
+    const before = stored;
+    const projected = before - cost;
+    const take = includeEquality ? projected >= reserve : projected > reserve;
+    if (take) {
+      stored = projected;
+      completed += 1;
+    }
+    observations.push([observations.length + 1, before, cost, projected, take ? "Take" : "Stop", stored]);
+    if (!take) break;
+  }
+  return {observations, completed, stored};
+}
+field("route").addEventListener("submit", event => {
+  event.preventDefault();
+  const start = integer(field("start").value);
+  const reserve = integer(field("reserve").value);
+  const costs = field("costs").value.split(",").map(integer);
+  field("steps").replaceChildren();
+  field("trace").hidden = true;
+  if (!Number.isInteger(start) || start > 100 || !Number.isInteger(reserve) || reserve > start ||
+      costs.length > 8 || costs.some(cost => !Number.isInteger(cost) || cost < 1 || cost > 100)) {
+    field("summary").textContent = "Check the values. Charge must be 0–100, reserve 0–starting charge, and costs 1–8 whole numbers of 1–100 points.";
+    return;
+  }
+  const route = inspectRoute(start, reserve, costs, field("mode").value === "inclusive");
+  for (const step of route.observations) {
+    const row = field("steps").insertRow();
+    for (const value of step) row.insertCell().textContent = value;
+  }
+  field("trace").hidden = false;
+  field("summary").textContent = "Completed " + route.completed + " leg(s). Remaining " + route.stored + "%.";
+});
+</script></body></html>

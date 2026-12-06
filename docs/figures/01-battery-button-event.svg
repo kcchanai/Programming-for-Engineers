@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="374" viewBox="0 0 560 374" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Typing a value and activating Show charge</title>
+<desc id="desc">Three frames show the entry and the report. With 42 typed, the report still shows 60%. Activating Show charge changes the report to 42%.</desc>
+<rect x="0" y="0" width="560" height="374" rx="0" fill="#FAFAF6" stroke="none" stroke-width="1.5"/>
+<rect x="15" y="13" width="530" height="106" rx="12" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="31" y="44" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">After reporting 60</text>
+<text x="32" y="70" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Entry</text>
+<text x="164" y="70" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Displayed report</text>
+<rect x="31" y="77" width="86" height="32" rx="5" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="47" y="100" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">60</text>
+<text x="164" y="101" font-family="Consolas, 'Courier New', monospace" font-weight="400" font-size="23" text-anchor="start" fill="#18323B">Starting charge 60%</text>
+<rect x="15" y="131" width="530" height="106" rx="12" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="31" y="162" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">Type 42</text>
+<text x="32" y="188" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Entry</text>
+<text x="164" y="188" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Displayed report</text>
+<rect x="31" y="195" width="86" height="32" rx="5" fill="#FFFFFF" stroke="#006962" stroke-width="1.5"/>
+<text x="47" y="218" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">42</text>
+<path d="M76,200 L76,221" fill="none" stroke="#006962" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="219" font-family="Consolas, 'Courier New', monospace" font-weight="400" font-size="23" text-anchor="start" fill="#18323B">Starting charge 60%</text>
+<rect x="15" y="249" width="530" height="106" rx="12" fill="#E3F1EB" stroke="#006962" stroke-width="1.5"/>
+<text x="31" y="280" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#006962">Activate Show charge</text>
+<text x="32" y="306" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Entry</text>
+<text x="164" y="306" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#465E67">Displayed report</text>
+<rect x="31" y="313" width="86" height="32" rx="5" fill="#FFFFFF" stroke="#ADBFBD" stroke-width="1.5"/>
+<text x="47" y="336" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">42</text>
+<text x="164" y="337" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="23" text-anchor="start" fill="#18323B">Starting charge 42%</text>
+</svg>

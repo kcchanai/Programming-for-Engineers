@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion file reader</title>
+<main>
+<h1>Motion file reader</h1>
+<label for="file">Local motion CSV file</label>
+<input type="file" id="file" accept=".csv,text/csv">
+<button id="sample" type="button">Try sample</button>
+<pre id="report" role="status">Choose a file or try the sample.</pre>
+</main>
+<script>
+const report = document.getElementById("report");
+const picker = document.getElementById("file");
+function readSamples(text) {
+  const lines = text.trimEnd().split(/\r?\n/);
+  if (lines[0].trim() !== "t_s,x_m") throw Error("Expected header t_s,x_m.");
+  if (lines.length === 1) throw Error("No measurements.");
+  const rows = [];
+  const decimal = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+  for (let i = 1; i < lines.length; i += 1) {
+    const fields = lines[i].split(",").map(field => field.trim());
+    const label = "Line " + (i + 1);
+    if (fields.length !== 2) throw Error(label + ": expected two fields.");
+    if (fields.includes("")) throw Error(label + ": missing value.");
+    const time = Number(fields[0]);
+    const position = Number(fields[1]);
+    if (!Number.isFinite(time) || !Number.isFinite(position)) {
+      throw Error(label + ": use finite numbers.");
+    }
+    if (!fields.every(field => decimal.test(field))) {
+      throw Error(label + ": use decimal notation.");
+    }
+    rows.push({time: time, position: position});
+  }
+  return rows;
+}
+function show(text) {
+  try {
+    const rows = readSamples(text);
+    report.textContent = "Samples " + rows.length +
+      "\nFirst position " + rows[0].position + " m" +
+      "\nLast position " + rows[rows.length - 1].position + " m";
+  } catch (problem) {
+    report.textContent = problem.message;
+  }
+}
+document.getElementById("sample").onclick = function () {
+  picker.value = "";
+  show("t_s,x_m\n0,0\n1,2");
+};
+picker.onchange = async function () {
+  const file = picker.files[0];
+  if (!file) {
+    report.textContent = "Choose a file or try the sample.";
+    return;
+  }
+  report.textContent = "Reading selected file…";
+  try {
+    const text = await file.text();
+    if (picker.files[0] === file) show(text);
+  } catch (problem) {
+    if (picker.files[0] === file) report.textContent = "The file could not be read.";
+  }
+};
+</script>
+</html>

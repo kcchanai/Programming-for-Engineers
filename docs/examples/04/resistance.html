@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistance unit checker</title>
+<style>
+label, input, select, button { display: block; }
+input, select, button { font: inherit; min-height: 2rem; margin: 0.25rem 0 0.75rem; }
+</style>
+<main>
+<h1>Resistance unit checker</h1>
+<label for="reading">Measured value</label>
+<input id="reading" value="1.2">
+<label for="unit">Reported unit</label>
+<select id="unit">
+  <option value="kohm">Kilohms</option>
+  <option value="ohm">Ohms</option>
+  <option value="V">Volts</option>
+</select>
+<button id="convert" type="button">Convert</button>
+<p id="answer" role="status">Ready.</p>
+</main>
+<script>
+function convertResistance(raw, unit) {
+  if (raw.trim() === "") return "Enter a resistance.";
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0) {
+    return "Use a finite, nonnegative number.";
+  }
+  if (unit !== "ohm" && unit !== "kohm") {
+    return "Unsupported resistance unit.";
+  }
+  let ohms = value;
+  if (unit === "kohm") ohms = value * 1000;
+  if (!Number.isFinite(ohms)) return "Converted value is too large.";
+  return ohms + " ohms";
+}
+
+document.getElementById("convert").addEventListener("click", function () {
+  const raw = document.getElementById("reading").value;
+  const unit = document.getElementById("unit").value;
+  const answer = document.getElementById("answer");
+  answer.textContent = convertResistance(raw, unit);
+});
+</script>
+</html>

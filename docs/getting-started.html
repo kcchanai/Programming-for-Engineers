@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use the book · ECE 160</title>
+<meta name="description" content="How to use the book for ECE 160 at Kapiʻolani Community College.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="index.html#table-of-contents">Chapters</a><a href="getting-started.html" aria-current="page">Study guide</a><a href="labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap guide"><a class="back" href="index.html#table-of-contents">← All chapters</a><p class="eyebrow">ECE 160 <span> / </span> Study guide</p><h1>How to use the book</h1><article class="prose"><section><h2 id="start-here-in-week-1">Start here in week 1</h2>
+<ol>
+<li>Open this week’s <strong>module</strong> in Lamakū, the course site. A module groups the reading and activities for the week. The assignment there tells you what to turn in and when it is due.</li>
+<li>Open <a href="chapters/01-source-to-first-run.html">chapter 01 online</a> or <a href="Chapter%20PDFs/ECE160-01-source-to-first-run.pdf">download its PDF</a> and make your first prediction in section 1.1. Make a folder you can find again, such as <code>ECE160</code>, and save <code>battery.html</code> there as you follow section 1.2. Your first milestone is seeing the report change from <code>Starting charge 60%</code> to <code>Starting charge 42%</code> in section 1.3.</li>
+<li>Try the <a href="chapters/01-source-to-first-run.html#15-practice-and-feedback">battery self-check</a>. Predict the display before pressing the button. A prediction that differs from the screen gives you a specific step to investigate. A <strong>lab</strong> is a hands-on investigation. A <strong>checkpoint</strong> asks you to show what you can do individually. The self-check and any notebook practice are ungraded. Lamakū Assignments tells you which work to submit.</li>
+</ol>
+<p>You can split the reading across sittings. If you pause, save the file and write one sentence for next time, for example “<code>battery.html</code> shows 60%. Next I’ll open section 1.3 and try 42.” If you come back feeling lost, reopen that file and reproduce the last result you recognized. The study times are estimates for planning your week.</p>
+</section><section><h2 id="study-a-chapter">Study a chapter</h2>
+<p>Begin with the person in the example. What are they giving the program, and what question should its output answer? Write one prediction before scrolling to the expected output. Run the example. If something differs, follow a single value from the input to the first place where your paper result and the program part company.</p>
+<p>A full page of code can be a lot to take in. Follow the named lines just above the example on your first pass. Save the <strong>whole</strong> program so the browser or Python has everything it needs. Change one input and see whether your prediction matches. In each chapter, section 5 after the chapter number (for example, 2.5) gives you a self-check. The next section connects it to the lab or project.</p>
+<p><strong>Asking for help is part of lab work.</strong> You can ask when you’re stuck opening a file as well as when a calculation surprises you. In Lamakū, look for your instructor’s worked example each instructional Monday. Use the optional Course Questions topic or send private UH email. For example, you might write, “I’m in 1.3. I entered 42 and pressed Show charge. It still says 60%. What should I check first?” If you’re unsure how to start, name the instruction or word you want someone to walk through. Submit assigned work through Lamakū Assignments, where your instructor can respond to your reasoning.</p>
+<p>Start a lab by asking who will use the output and what they will decide. Work out one answer before a person or coding assistant drafts a change. Save your working copy and try the proposed change on fictional inputs in a second copy. By the capstone, you choose the tests, explain which version to keep, and name a claim your measurements cannot settle. Each chapter supplies a runnable example and a proposal you can investigate on your own.</p>
+</section><section><h2 id="run-an-example">Run an example</h2>
+<p>The <a href="labs/ECE160-example-files.zip">example files for all chapters</a> give you the programs already typed. A ZIP file bundles files together. Save it to a folder you can find and choose the extract or unzip option on your device, then open the chapter’s files from that folder. Each PDF also carries a ZIP in its attachments panel. If your PDF viewer hides attachments, use the complete example printed in the chapter or the download linked here.</p>
+<p>To make a browser program yourself, copy the whole HTML example from its first line through <code>&lt;/html&gt;</code>. Save it in a plain-text file using the suggested <code>.html</code> name and UTF-8 encoding, and open the saved file in a browser. The JavaScript is already inside. After an edit, save in the editor and reload the file in the browser. The tiny datasets and examples run locally.</p>
+<p>Each PDF contains its figure, caption, and the values you need for the problem. Use the chapter bookmarks to jump between the worked example, self-check, and independent task. In Markdown, selecting the figure opens a scalable drawing. Keep the <code>figures/</code> folder beside <code>chapters/</code> for offline Markdown reading.</p>
+<p>On a small screen, use a reader with word wrap, or turn on word wrap in a plain-text editor. A long source line can then occupy two display lines and still copy as one. For the wide Rover trace tables, the paragraph immediately below the table walks through the same route in reading order.</p>
+<p>For the required week 7 lab, save the supplied Python source and open a terminal in its folder. With Python 3 (CPython), run <code>python -m compileall -b -f rover.py</code> to write <code>rover.pyc</code>. After the build succeeds, run that compiled file on your predicted route. The chapter walks through a failed compile, a separate route error, and the week 8 individual checkpoint. See the <a href="labs/rover.py">Rover starter</a> and <a href="chapters/06-compile-debug-and-document.html">chapter 06 instructions</a>.</p>
+</section><section><h2 id="study-and-lab-materials">Study and lab materials</h2>
+<ul>
+<li><a href="NOTEBOOK-STUDY-GUIDE.html">Notebook setup and study guide</a> gives a one-question-at-a-time practice method and an equivalent paper-and-editor route. Generated practice is ungraded.</li>
+<li><a href="labs/campus-rover.html">Campus Rover browser practice</a> and <a href="labs/campus-rover-memo.html">blank verification memo</a> are original, local companions to chapters 02, 04, and 05. Download the two HTML files together, then open the lab in a browser. The completed memo can be saved as HTML. Plain text with the same evidence also works.</li>
+<li><a href="OUTCOME-MAP.html">Learning-outcome map</a> identifies the evidence for each required course outcome.</li>
+<li><a href="LICENSE.html">License scope</a>, <a href="LICENSE-CODE.txt">software license</a>, and <a href="ATTRIBUTIONS.html">attributions</a> travel with redistributions.</li>
+</ul>
+</section><section><h2 id="using-course-tools">Using course tools</h2>
+<p>A browser, a text editor, Python 3 (CPython), and these files support the no-AI route. Gemini Canvas is optional for app drafts or hints when an assignment allows it. Save runnable source outside the chat. The Python lab requires your own build, diagnostic, and test results. A restricted Google Site may be offered for a portfolio excerpt. Submit official work and receive feedback privately in Lamakū. Use synthetic data with AI, keep private course information in approved systems, and follow each assignment's individual-work directions.</p>
+<p>The Campus Rover uses a <strong>minimum battery reserve</strong>. Chapter 04 compares that rule with a <strong>maximum payload</strong> to show how the direction of a comparison follows from the engineering requirement.</p>
+</section></article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="OUTCOME-MAP.html">Learning outcomes</a><a href="NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="LICENSE.html">License and reuse</a><a href="ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>
