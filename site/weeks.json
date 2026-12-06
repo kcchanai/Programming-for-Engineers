@@ -1,0 +1,257 @@
+[
+  {
+    "week": 1,
+    "chapter": 1,
+    "sections": [
+      1,
+      2,
+      3
+    ],
+    "title": "Make a label someone can use",
+    "goal": "A classmate borrows a cable for a campus event. Can they tell what the number 2.5 means when they open your page?",
+    "analyze": "Open the battery example. Find the box, the button and the line below it. Type 42. Predict the message before you press **Show charge**.",
+    "evaluate": "Compare the screen before and after you press the button. Which line reads the box, and which line writes the result? If it still says 60%, look for a number typed directly into the message.",
+    "create": "Ask the borrower which unit they need. Working alone, choose the unit yourself. Make `length.html` from a copy of the downloaded battery page. Use the labels in 1.6, write the output line yourself and try 2.5 and a second value.",
+    "hint": "Leave the browser open beside the editor. Save the file in the editor and refresh the same file in the browser. Check that its name ends in `.html`.",
+    "keep": "Save the page and both results. Write one sentence explaining how the borrower knows the unit. This first lab helps identify any setup steps you want to practice."
+  },
+  {
+    "week": 2,
+    "chapter": 2,
+    "sections": [
+      2,
+      3
+    ],
+    "title": "Which charge belongs in the dispatch log?",
+    "goal": "A rover that stays parked still has its battery charge. Trace the difference between a possible trip and a trip it actually takes.",
+    "analyze": "On paper start at 60% with a 20% reserve. The first two trips cost 15 and 25 points. Draw two columns headed “if we go” and “on the gauge.” Fill the first row before opening the practice lab.",
+    "evaluate": "Predict the second row. Run the default route under rule A, then repeat it under rule B. At the first disagreement, which rule lets the rover arrive with exactly its required reserve?",
+    "create": "Invent a route with an expensive second leg and a cheap third one. Give a classmate, or your future self, enough information to repeat it. Explain which legs were reachable.",
+    "hint": "After a rejected leg, look back at the last place the rover actually reached. Which move would have used the projected charge?",
+    "keep": "Record your predictions, both observed decisions and the stored charge. Save and reopen the Rover memo, or use its headings in a plain-text note."
+  },
+  {
+    "week": 3,
+    "chapter": 3,
+    "sections": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "title": "Choose a resistor for a target voltage",
+    "goal": "A lab partner wants a specific voltage at a sensor connection. Use the meter location and units to decide which number your program should calculate.",
+    "analyze": "Point to both meter leads in Figure 3.1. In a copy of the divider example use 9 V, 2 kΩ above the midpoint and 1000 Ω below. Write both resistances in ohms before predicting the voltage.",
+    "evaluate": "Compare your prediction with the result. If one person gets 6 V and another gets 3 V, trace which resistor each person measured across.",
+    "create": "Work backward from a target between zero and the supply. Solve for the lower resistance and implement your steps. Pick a second target and put each calculated resistance back into the forward calculation.",
+    "hint": "Begin with `target × (upper + lower) = supply × lower`. Put both terms containing the unknown on the same side. The downloaded code expects the upper value in kΩ and the lower one in Ω.",
+    "keep": "Keep the equation, the runnable calculation and both forward checks with units. Explain the limit on the target voltage."
+  },
+  {
+    "week": 4,
+    "chapter": 4,
+    "sections": [
+      1,
+      2,
+      3
+    ],
+    "title": "Catch a plausible wrong answer",
+    "goal": "A meter form accepts both measured values and units. Decide what it should tell a volunteer who left the box blank.",
+    "analyze": "Trace the short draft in 4.2 with 1.2 kilohms. In a practice copy of the full page, replace just the conversion function with that draft. Predict what a blank, a measured zero and an entry in volts will produce.",
+    "evaluate": "Run those three cases. Which ones produced a believable resistance from an unusable entry? Compare them with the guarded example. Locate the first instruction that needs the original text.",
+    "create": "Write a guard for one failure in your copy. Test the change on the failing input and a value that already worked. Check the other two cases before deciding what to keep.",
+    "hint": "A blank can become zero during conversion. Ask what information is still available before calling `Number`.",
+    "keep": "Keep the draft and revision, the three inputs, their units and the actual messages. Describe the smallest edit you would accept and why."
+  },
+  {
+    "week": 5,
+    "chapter": 4,
+    "sections": [
+      4,
+      6
+    ],
+    "title": "Test both sides of a limit",
+    "goal": "Dispatch says the rover may land exactly at its reserve. Build a test that would catch a programmer who interpreted the word “exactly” differently.",
+    "analyze": "Use a 50% start, 20% reserve and a single leg. Predict the decisions for costs of 31, 30 and 29 points, one run at a time. Write the projected charge beside each cost.",
+    "evaluate": "Try each cost in the Rover lab using both rules. Which input distinguishes them? For a stopped route, check the value still on the gauge.",
+    "create": "Choose a different starting charge and reserve. Design your own three tests just below, at and just above that reserve. Explain which comparison you would give the dispatcher.",
+    "hint": "Change only one cost between runs. A larger cost leaves less charge. Check the projected charge before comparing it with the minimum.",
+    "keep": "Save a short comparison of predicted and observed decisions. Circle the one row that would expose a change in the comparison sign."
+  },
+  {
+    "week": 6,
+    "chapter": 5,
+    "sections": [
+      2,
+      3,
+      4
+    ],
+    "title": "Stop at the first blocked leg",
+    "goal": "One leg costs more charge than the rover can spare. The next leg costs very little. Can the rover reach the start of that cheaper leg?",
+    "analyze": "Read a route like a line of connected stops. Trace 40% starting charge, a 20% reserve and costs of 5, 30 and 1. Mark the last stop reached and the first route decision that matters.",
+    "evaluate": "Compare stopping with skipping. Would a final count alone tell you where the trip went wrong? Test an empty list in your JavaScript copy. The browser practice lab accepts routes with at least one leg.",
+    "create": "Cover the worked loop. Write the plan in your own words and build the loop from it. Report the first blocked leg, counting from 1, or `none`. Test a normal route, an exact landing, a blocked middle leg and an empty array.",
+    "hint": "Run a route by hand before writing the loop. At which point should a leg count as completed? Update the stored charge and count together only after that decision.",
+    "keep": "Keep your plan, source and trace. In your memo show the first disagreement, your change or practice fault, a repeated test and one thing the battery model leaves out."
+  },
+  {
+    "week": 7,
+    "chapter": 6,
+    "sections": [
+      2,
+      3,
+      4
+    ],
+    "title": "Compile, repair and run the Python Rover",
+    "goal": "A successful build and a correct route answer two different questions. Collect evidence for both in your terminal.",
+    "analyze": "Extract the chapter ZIP. Open its `labs` folder and find `rover.py` and `check_rover.py` together. Follow 6.2 to build and run the working version. Predict the result for `50 20 1 30` before the run.",
+    "evaluate": "Remove the loop colon in a practice copy. Compile again and record the diagnostic. Restore the colon, save and rebuild successfully. Next try the comparison change in 6.4. Which problem appears only when you run the bytecode?",
+    "create": "Repair the comparison, comment the reason and recompile. Add a hand-predicted route to the test runner, then run it alongside the original cases. Explain what that new route tests.",
+    "hint": "Use `ls` to check your folder. After a compiler error, an older `rover.pyc` may still be present. Wait for a successful fresh build before running it. Follow 6.2 for the exact commands on your setup.",
+    "keep": "Submit your commented `rover.py` and build and test record in Lamakū. Include the Python version, commands, diagnostic and repair, plus predicted and observed results before and after the logic fix and an earlier test you reran."
+  },
+  {
+    "week": 8,
+    "chapter": 6,
+    "sections": [
+      2,
+      4,
+      6
+    ],
+    "title": "Prepare for the individual Rover checkpoint",
+    "goal": "Practice spotting a decision made with the wrong battery reading. Use the instructor’s fresh case and individual-work directions for the checkpoint.",
+    "analyze": "In a practice copy, compare `if projected < reserve:` with `if charge < reserve:`. Sketch the state of the rover just before it considers one more trip.",
+    "evaluate": "Invent a route where the current charge is enough to meet the reserve but taking the next leg would leave too little. Predict each version’s result. Compile and run each saved version. Which decision differs first?",
+    "create": "Repair and comment the rule in your own words. Recompile, run the fresh route and repeat an earlier test. Practice explaining your decision with the worked answer covered.",
+    "hint": "Give yourself two columns headed “before moving” and “after moving.” Ask which column the dispatcher’s promise is about.",
+    "keep": "For your own rehearsal, record your prediction, the changed line, the two compiled runs and the repeated check. Follow Lamakū for the individual checkpoint."
+  },
+  {
+    "week": 9,
+    "chapter": 7,
+    "sections": [
+      2,
+      3,
+      4
+    ],
+    "title": "Give a function one job",
+    "goal": "Two people need the same velocity. One wants a label on a screen and the other needs a number for a calculation.",
+    "analyze": "Label the four inputs in the example. For a cart at 7 m at 2 s and 1 m at 5 s, predict the sign first. Then calculate the change in position and the time between readings.",
+    "evaluate": "Compare a stationary cart over a real interval with two readings at the same time. Which case should return zero? Which one should flag an unusable time interval?",
+    "create": "Cover the worked function body and implement `averageVelocity` from its contract. Test the backward trip and both time cases. Find the separate line that adds the unit for the reader.",
+    "hint": "Put the first pair of readings in the first two argument positions. Check the end time before dividing. Ask what the caller can do with a number that it cannot do with a label.",
+    "keep": "Keep the contract, your function, predicted and observed returns, and a display example. Explain the difference between the value returned and the text shown."
+  },
+  {
+    "week": 10,
+    "chapter": 8,
+    "sections": [
+      1,
+      3,
+      4
+    ],
+    "title": "Keep a missing measurement visible",
+    "goal": "The cart log includes a zero and a gap. Decide whether each entry can support a calculation.",
+    "analyze": "Try the built-in sample and choose the downloaded `cart.csv` in the reader. Match the header, first measurement and last measurement with the file’s line numbers.",
+    "evaluate": "Predict the result for `missing.csv`. Open it and compare the line number with your prediction. Try a row containing a measured zero. How would silently filling every gap with zero change the story?",
+    "create": "Write or repair the row check in a copy. Test a measured zero, a missing value and an invalid entry you choose. Restore a damaged practice value only if you can find it in the original record. Rerun the good file.",
+    "hint": "File line 1 is the header. Count down from there to find a reported line. If the sample works and your file fails, compare the header and the commas first.",
+    "keep": "Keep your edited source and the three files or rows, their messages and the passing retest. For a genuine missing measurement, keep the gap and ask the person who collected it."
+  },
+  {
+    "week": 11,
+    "chapter": 9,
+    "sections": [
+      1,
+      2,
+      3
+    ],
+    "title": "Build a motion summary you can check",
+    "goal": "The cart sensor takes readings at different intervals. Make a display that another student can compare with the original data.",
+    "analyze": "Find the row at 3 s in the sample, then locate that observation on the graph. Identify the first and last positions. Use their times to calculate the elapsed seconds.",
+    "evaluate": "Write a prediction for the average velocity before pressing **Analyze**. Check the sign and unit against the two endpoint readings. Which part of the report would you inspect if the answer differed?",
+    "create": "Build your own summary from a familiar dataset. Label each quantity and unit. Change one input, predict what should move in the report, and test the new run.",
+    "hint": "A timestamp is a clock reading. Subtract the first timestamp from the last to get the elapsed time. You can count the gaps separately and compare them.",
+    "keep": "Save a working copy, a labeled table or plot and one input with its hand calculation and actual result. You’ll use this as a starting point next week."
+  },
+  {
+    "week": 12,
+    "chapter": 9,
+    "sections": [
+      3,
+      4,
+      6
+    ],
+    "title": "Challenge a claim with a second dataset",
+    "goal": "Does counting the gaps between measurements always give elapsed seconds? Choose a comparison that can settle the question.",
+    "analyze": "Choose a motion rule you can calculate by hand. Make one set of regularly spaced times and one with uneven spacing. Use the same motion rule for both sets of positions.",
+    "evaluate": "Predict both results. Compare elapsed seconds with the number of gaps, then test the two calculations in separate copies. Find the first difference. Try a repeated time and inspect the message.",
+    "create": "Repair the faulty calculation, rerun an earlier case and explain the limits of your claim. If your version already works, try the deliberate defect in 9.4 in a spare copy and label it as a practice fault.",
+    "hint": "Three measurements give two gaps. Try ending the trip at a time that makes the number of elapsed seconds different from two. Keep the units next to your numbers.",
+    "keep": "Use the Lamakū assignment to hand in runnable source, a labeled table or a labeled plot with a text description, and your interpretation. Identify a claim the data support and a question that needs more measurements."
+  },
+  {
+    "week": 13,
+    "chapter": 10,
+    "sections": [
+      1,
+      2,
+      6
+    ],
+    "title": "Choose one decision for your project",
+    "goal": "Start with a person and a decision. A small question you can check by hand gives you a place to begin.",
+    "analyze": "Think of someone from a previous chapter, a campus club or your workplace. What will they do with the answer? Identify the input, the unit and one assumption you need to ask about.",
+    "evaluate": "Work out a familiar case on paper. Choose a boundary or invalid entry. What exactly should the person see in each case, and which result would give them the wrong advice?",
+    "create": "Write a brief for your own tool. Try “Given ___ in ___, my tool tells ___ what they need to decide ___.” Sketch one route from input to answer and set aside features that can wait.",
+    "hint": "If choosing a topic is hard, change one decision from an earlier chapter. Could a lab partner start with a desired voltage and ask for a resistance?",
+    "keep": "Keep your proposal, assumptions, the two predicted results and the user’s decision. Use synthetic or approved data. Check Lamakū for the project directions."
+  },
+  {
+    "week": 14,
+    "chapter": 10,
+    "sections": [
+      2,
+      3,
+      4
+    ],
+    "title": "Test your first working version",
+    "goal": "Give the person using your tool one complete path from an input to a decision. Ask for feedback on a result they can see.",
+    "analyze": "Follow one input through your tool. Which instruction processes it, which makes a decision, and where does the answer appear? Use the force example if you need a model.",
+    "evaluate": "Run the ordinary case and boundary or invalid case you planned last week. Compare the values, signs, units and displayed messages with your predictions. Could a wrong rule pass one of those tests?",
+    "create": "Add one test aimed at that wrong rule. Save a runnable version. Ask a specific question about the result, such as “When the display says −1 N, can you tell which way the cart is pulled?”",
+    "hint": "If an assistant proposes several changes, keep a working copy and ask for one change at a time. Compare the edited lines and run the same cases before deciding what belongs in your version.",
+    "keep": "Submit the runnable first version and its tests in Lamakū Assignments. Include one result you want feedback on, the input and what you expected. Be ready to explain a requirement and change an input."
+  },
+  {
+    "week": 15,
+    "chapter": 11,
+    "sections": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "title": "Turn feedback into a test",
+    "goal": "Use one reader’s comment to improve a result without losing something your tool already does well.",
+    "analyze": "Read the feedback on your first version. Translate one comment into an input and an observable change. If a comment is unclear, ask about that specific result before editing.",
+    "evaluate": "Keep a working copy. Predict what the revised case should show and choose one earlier case that should still pass. Compare the two versions on both inputs.",
+    "create": "Make the smallest change that addresses the feedback. Accept it or restore the saved version using your results. Write a short HTML quick-start with the filenames, inputs, units, action, known answer and one limit.",
+    "hint": "If your tool uses a tolerance, test exactly at the edge and just outside it. If it handles direction, include a negative input. Pick a boundary that matters in your own project.",
+    "keep": "Keep the comment in your private course record, the version you chose, the before-and-after test and the earlier retest. Save your quick-start alongside your tool."
+  },
+  {
+    "week": 16,
+    "chapter": 11,
+    "sections": [
+      4,
+      6
+    ],
+    "title": "Hand off a tool someone else can run",
+    "goal": "Can another person reproduce your result from the files you give them? Rehearse the handoff from a fresh folder.",
+    "analyze": "Copy only the files the next person will receive into a new folder. Start with your quick-start, follow its link or commands and run its known example. Try this yourself or invite a reader.",
+    "evaluate": "Compare the actual output, sign and units with the instructions. Try an unfamiliar input. Predict first, then point to the step that decided the outcome. What remains unknown?",
+    "create": "Revise an unclear step and repeat the handoff. Explain one change prompted by feedback, one test that influenced your decision and one limitation. If you used AI, explain what you checked and what you chose.",
+    "hint": "A link that only works in your original folder may depend on a missing file or a path on your computer. Check spelling, capitalization and relative paths, then open the copy again.",
+    "keep": "Submit the saved source, expected and observed test results, quick-start and individual explanation through Lamakū. Use the assignment for the presentation format."
+  }
+]

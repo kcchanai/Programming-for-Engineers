@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 · Choose a resistor for a target voltage · ECE 160</title>
+<meta name="description" content="A lab partner wants a specific voltage at a sensor connection. Use the meter location and units to decide which number your program should calculate.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 3 <span> / </span> Chapter 3</p>
+<h1>Choose a resistor for a target voltage</h1><p class="purpose">A lab partner wants a specific voltage at a sensor connection. Use the meter location and units to decide which number your program should calculate.</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/03-formulas-types-and-units.html#31-where-is-the-output-voltage-measured">3.1 Where is the output voltage measured?</a></li><li><a href="../chapters/03-formulas-types-and-units.html#32-do-the-arithmetic-before-writing-code">3.2 Do the arithmetic before writing code</a></li><li><a href="../chapters/03-formulas-types-and-units.html#33-run-the-divider">3.3 Run the divider</a></li><li><a href="../chapters/03-formulas-types-and-units.html#34-predict-a-change-and-find-a-plausible-error">3.4 Predict a change and find a plausible error</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="../examples/03/divider.html">Open the example</a></li><li><a href="ECE160-03-examples.zip" download>Chapter 3 files (ZIP)</a></li><li><a href="../Chapter%20PDFs/ECE160-03-formulas-types-and-units.pdf">Chapter 3 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> Point to both meter leads in Figure 3.1. In a copy of the divider example use 9 V, 2 kΩ above the midpoint and 1000 Ω below. Write both resistances in ohms before predicting the voltage.</li><li><strong>Evaluate.</strong> Compare your prediction with the result. If one person gets 6 V and another gets 3 V, trace which resistor each person measured across.</li><li><strong>Create.</strong> Work backward from a target between zero and the supply. Solve for the lower resistance and implement your steps. Pick a second target and put each calculated resistance back into the forward calculation.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>Begin with <code>target × (upper + lower) = supply × lower</code>. Put both terms containing the unknown on the same side. The downloaded code expects the upper value in kΩ and the lower one in Ω.</p></details>
+<h2>Evidence to keep</h2><p>Keep the equation, the runnable calculation and both forward checks with units. Explain the limit on the target voltage.</p>
+<p><a href="../chapters/03-formulas-types-and-units.html#36-lab-connection-and-independent-demonstration">Full Chapter 3 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+<details class="extension"><summary>Try a circuit from ECE 211 · What if the sensor changes the reading?</summary>
+<p>In a practice copy of the divider program, set the supply to 12 V, the upper resistance to 6 kΩ and the lower resistance to 6000 Ω. Predict the midpoint voltage. Save and run your copy.</p>
+<p>Now connect a 3 kΩ sensor across the lower resistor on paper. The sensor gives current a second path. Together the two paths act like one resistance of (6 × 3) ÷ (6 + 3) = 2 kΩ. Keep the upper input at 6 kΩ and change only the lower input to 2000 Ω. Predict the new reading, then run the program again.</p>
+<figure><a href="../assets/divider-under-load.png"><img loading="lazy" width="2000" height="910" src="../assets/divider-under-load.png" alt="Two 6 kΩ resistors divide 12 V in half. A 3 kΩ sensor across the lower resistor reduces the midpoint from 6 V to 3 V."></a>
+<figcaption>At the same supply voltage, the midpoint changes from 6 V to 3 V. Which physical change did the new input represent? <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a> · <a href="https://kcchanai.github.io/Basic-Circuit-Analysis/labs/03-loaded-divider.html">ECE 211 divider lab</a></figcaption></figure></details>
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-02.html"><small>Previous · Week 2</small>Which charge belongs in the dispatch log?</a><a href="../labs/week-04.html"><small>Next · Week 4</small>Catch a plausible wrong answer</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

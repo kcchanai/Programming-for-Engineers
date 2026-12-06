@@ -1,0 +1,182 @@
+{
+  "First programs and decisions": [
+    [
+      "Inputs, outputs and algorithms",
+      "1.1"
+    ],
+    [
+      "Source code, HTML files and the editor",
+      "1.2"
+    ],
+    [
+      "Button clicks and changing a value",
+      "1.3"
+    ],
+    [
+      "A message that never changes",
+      "1.4"
+    ],
+    [
+      "Turning a request into an acceptance test",
+      "1.1"
+    ],
+    [
+      "State, assignment and hand tracing",
+      "2.2"
+    ],
+    [
+      "Arrays and ordered steps",
+      "2.3"
+    ],
+    [
+      "Meter leads and voltage references",
+      "3.1"
+    ],
+    [
+      "Converting kilohms to ohms",
+      "3.2"
+    ],
+    [
+      "Types, numbers and the divider formula",
+      "3.3"
+    ],
+    [
+      "Working backward from a target voltage",
+      "3.6"
+    ]
+  ],
+  "Checks, loops and debugging": [
+    [
+      "Blank text, zero and invalid units",
+      "4.1"
+    ],
+    [
+      "Guard conditions and early returns",
+      "4.3"
+    ],
+    [
+      "Boundary tests and rollback",
+      "4.4"
+    ],
+    [
+      "Loops and stop rules",
+      "5.2"
+    ],
+    [
+      "Stopping versus skipping",
+      "5.4"
+    ],
+    [
+      "Pseudocode and empty lists",
+      "5.6"
+    ],
+    [
+      "Source, bytecode and output",
+      "6.1"
+    ],
+    [
+      "Opening a terminal and compiling Python",
+      "6.2"
+    ],
+    [
+      "Syntax errors and stale bytecode",
+      "6.3"
+    ],
+    [
+      "Logic errors and repeatable tests",
+      "6.4"
+    ],
+    [
+      "Commenting and documenting a repair",
+      "6.6"
+    ]
+  ],
+  "Functions and measurements": [
+    [
+      "Displacement and signed velocity",
+      "7.1"
+    ],
+    [
+      "Function contracts and known answers",
+      "7.2"
+    ],
+    [
+      "Parameters, arguments and return values",
+      "7.3"
+    ],
+    [
+      "Zero velocity and invalid time",
+      "7.4"
+    ],
+    [
+      "CSV headers, rows and array indices",
+      "8.1"
+    ],
+    [
+      "Parsing and validation",
+      "8.2"
+    ],
+    [
+      "Choosing a local data file",
+      "8.3"
+    ],
+    [
+      "Missing data and error line numbers",
+      "8.4"
+    ],
+    [
+      "Timestamps and reading a graph",
+      "9.1"
+    ],
+    [
+      "Elapsed time and interval averages",
+      "9.3"
+    ],
+    [
+      "Speed, velocity and model validation",
+      "9.4"
+    ]
+  ],
+  "Design, feedback and handoff": [
+    [
+      "Signed forces and net force",
+      "10.1"
+    ],
+    [
+      "Requirements and a small first version",
+      "10.2"
+    ],
+    [
+      "Accumulating a running total",
+      "10.3"
+    ],
+    [
+      "Tests that expose a wrong sign",
+      "10.4"
+    ],
+    [
+      "Choosing a project and asking for feedback",
+      "10.6"
+    ],
+    [
+      "Resolution, magnitude and tolerance",
+      "11.1"
+    ],
+    [
+      "Regression tests and boundary cases",
+      "11.2"
+    ],
+    [
+      "Rounding, integer units and testing a proposed edit",
+      "11.3"
+    ],
+    [
+      "A quick-start another reader can run",
+      "11.4"
+    ],
+    [
+      "Revising from feedback and explaining a decision",
+      "11.6"
+    ]
+  ]
+}

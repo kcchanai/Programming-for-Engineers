@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 12 · Challenge a claim with a second dataset · ECE 160</title>
+<meta name="description" content="Does counting the gaps between measurements always give elapsed seconds? Choose a comparison that can settle the question.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 12 <span> / </span> Chapter 9</p>
+<h1>Challenge a claim with a second dataset</h1><p class="purpose">Does counting the gaps between measurements always give elapsed seconds? Choose a comparison that can settle the question.</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/09-investigating-motion-data.html#93-run-a-small-motion-explorer">9.3 Run a small motion explorer</a></li><li><a href="../chapters/09-investigating-motion-data.html#94-test-a-scientific-claim-and-debug-the-tool">9.4 Test a scientific claim and debug the tool</a></li><li><a href="../chapters/09-investigating-motion-data.html#96-applied-lab-and-independent-demonstration">9.6 Applied lab and independent demonstration</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="../examples/09/motion.html">Open the example</a></li><li><a href="ECE160-09-examples.zip" download>Chapter 9 files (ZIP)</a></li><li><a href="../Chapter%20PDFs/ECE160-09-investigating-motion-data.pdf">Chapter 9 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> Choose a motion rule you can calculate by hand. Make one set of regularly spaced times and one with uneven spacing. Use the same motion rule for both sets of positions.</li><li><strong>Evaluate.</strong> Predict both results. Compare elapsed seconds with the number of gaps, then test the two calculations in separate copies. Find the first difference. Try a repeated time and inspect the message.</li><li><strong>Create.</strong> Repair the faulty calculation, rerun an earlier case and explain the limits of your claim. If your version already works, try the deliberate defect in 9.4 in a spare copy and label it as a practice fault.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>Three measurements give two gaps. Try ending the trip at a time that makes the number of elapsed seconds different from two. Keep the units next to your numbers.</p></details>
+<h2>Evidence to keep</h2><p>Use the Lamakū assignment to hand in runnable source, a labeled table or a labeled plot with a text description, and your interpretation. Identify a claim the data support and a question that needs more measurements.</p>
+<p><a href="../chapters/09-investigating-motion-data.html#96-applied-lab-and-independent-demonstration">Full Chapter 9 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+<details class="extension"><summary>Try a timing example from ECE 211</summary>
+<p>A circuit starts charging at 1.00 milliseconds. A cursor reaches the target voltage at 3.20 milliseconds. A lab partner says the change took 3.20 milliseconds. Which two clock readings do you need?</p>
+<p>Subtracting the start gives 2.20 milliseconds of elapsed time. The same check works for a moving cart. Shift all its timestamps forward by one second. Predict what should happen to the reported velocity and try it. <a href="https://kcchanai.github.io/Basic-Circuit-Analysis/labs/report-guide.html#two-examples-of-report-evidence">ECE 211 timing example</a></p></details>
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-11.html"><small>Previous · Week 11</small>Build a motion summary you can check</a><a href="../labs/week-13.html"><small>Next · Week 13</small>Choose one decision for your project</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 · Catch a plausible wrong answer · ECE 160</title>
+<meta name="description" content="A meter form accepts both measured values and units. Decide what it should tell a volunteer who left the box blank.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 4 <span> / </span> Chapter 4</p>
+<h1>Catch a plausible wrong answer</h1><p class="purpose">A meter form accepts both measured values and units. Decide what it should tell a volunteer who left the box blank.</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/04-decisions-and-input-checks.html#41-what-should-the-checker-accept">4.1 What should the checker accept?</a></li><li><a href="../chapters/04-decisions-and-input-checks.html#42-why-one-passing-test-can-miss-a-problem">4.2 Why one passing test can miss a problem</a></li><li><a href="../chapters/04-decisions-and-input-checks.html#43-run-a-guarded-conversion">4.3 Run a guarded conversion</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="../examples/04/resistance.html">Compare the guarded example</a></li><li><a href="ECE160-04-examples.zip" download>Chapter 4 files (ZIP)</a></li><li><a href="../Chapter%20PDFs/ECE160-04-decisions-and-input-checks.pdf">Chapter 4 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> Trace the short draft in 4.2 with 1.2 kilohms. In a practice copy of the full page, replace just the conversion function with that draft. Predict what a blank, a measured zero and an entry in volts will produce.</li><li><strong>Evaluate.</strong> Run those three cases. Which ones produced a believable resistance from an unusable entry? Compare them with the guarded example. Locate the first instruction that needs the original text.</li><li><strong>Create.</strong> Write a guard for one failure in your copy. Test the change on the failing input and a value that already worked. Check the other two cases before deciding what to keep.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>A blank can become zero during conversion. Ask what information is still available before calling <code>Number</code>.</p></details>
+<h2>Evidence to keep</h2><p>Keep the draft and revision, the three inputs, their units and the actual messages. Describe the smallest edit you would accept and why.</p>
+<p><a href="../chapters/04-decisions-and-input-checks.html#46-checker-lab-and-independent-demonstration">Full Chapter 4 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-03.html"><small>Previous · Week 3</small>Choose a resistor for a target voltage</a><a href="../labs/week-05.html"><small>Next · Week 5</small>Test both sides of a limit</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

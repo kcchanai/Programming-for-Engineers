@@ -4,6 +4,14 @@ An open introductory programming textbook for ECE 160 at Kapiʻolani Community C
 
 The eleven chapters include browser JavaScript examples, a required Python Rover compile-and-debug lab, and separate chapter PDFs for offline reading and optional NotebookLM practice. [All example files](docs/labs/ECE160-example-files.zip) · [Learning outcomes](docs/OUTCOME-MAP.md)
 
+## Finding your work
+
+- [Weekly labs and projects](https://kcchanai.github.io/Programming-for-Engineers/labs/index.html) connect each of the 16 weeks to the reading, starter files, a test and evidence to keep.
+- [Lab notes](https://kcchanai.github.io/Programming-for-Engineers/labs/lab-notes.html) show how to record a surprising result and a Python repair. [Blank notes template](docs/labs/lab-notes.txt)
+- [Topic index](https://kcchanai.github.io/Programming-for-Engineers/topics.html) links directly to explanations in the chapters.
+
+For offline reading, download this repository as a ZIP, extract it and open `docs/index.html` in a browser. Keep the folders together so the examples and figures open from the book. Use Lamakū for current assignments and submissions.
+
 ## Maintaining the website
 
 GitHub Pages serves `main` from `/docs`. A plain web server can serve the same directory. The published HTML, figures, fonts, example archives, and PDFs travel together. Viewing the book requires no build step.
@@ -18,4 +26,6 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Open [the local preview](http://127.0.0.1:8000/). For a new course edition, first run `python tools/build_site.py --import-from "path/to/Open Textbook"`. This imports the eleven chapter masters and PDFs, the student guide material, figures, licenses, and example files. Review the changes under `docs/`, test the readers and downloads, then push the approved version to `main`.
 
-Original textbook material and figures use [CC BY 4.0](docs/LICENSE.md). Original code uses the [MIT License](docs/LICENSE-CODE.txt). The self-hosted DM Sans and DM Serif Text fonts come with their own notices in [the font directory](docs/assets/type/). [Attributions](docs/ATTRIBUTIONS.md)
+Edit the weekly activities in [weeks.json](site/weeks.json), concept links in [topics.json](site/topics.json) and lab advice in [lab-notes.md](site/lab-notes.md). The builder checks the week-to-chapter mapping, local files, section links and figure descriptions. Run it again after editing these sources and include the generated pages in the same commit.
+
+Original textbook material and figures use [CC BY 4.0](docs/LICENSE.md). Original code uses the [MIT License](docs/LICENSE-CODE.txt). The six-level learning diagram and loaded-divider figure come from ECE 211 under CC BY 4.0. [Website attributions and adaptations](https://kcchanai.github.io/Programming-for-Engineers/ATTRIBUTIONS.html#ece-211-materials) · [Textbook sources](docs/ATTRIBUTIONS.md) · [Font notices](docs/assets/type/)

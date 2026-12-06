@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab notes someone can check · ECE 160</title>
+<meta name="description" content="Lab notes someone can check for ECE 160 at Kapiʻolani Community College.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html">Weekly labs</a><a href="../labs/lab-notes.html" aria-current="page">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap guide"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">ECE 160 <span> / </span> Lab notes</p><h1>Lab notes someone can check</h1><article class="prose"><p>Imagine opening your project a week from now. Which file worked? What did you think would happen? A short note with the input and the result can get you back to that point. These are ways to organize your thinking. Check the current Lamakū assignment for what to submit and use Lamakū Assignments for private submissions.</p>
+<p><a href="lab-notes.txt" download="">Download a blank text template</a> · <a href="campus-rover-memo.html">Open the Rover memo</a> · <a href="index.html">Find your week</a></p>
+<h2 id="start-with-one-run">Start with one run</h2>
+<ol>
+<li><strong>Name a decision.</strong> Who will use the answer? What could go wrong if the program were off by one step or one unit?</li>
+<li><strong>Predict before running.</strong> Write the input, unit and answer you expect. A sketch or a row of hand arithmetic is enough. If you are unsure, underline the step you want to check.</li>
+<li><strong>Try it.</strong> Record the filename, what you pressed or typed, and the actual output. Label any value taken from the book as a reference. Only describe a run you performed as your own observation.</li>
+<li><strong>Investigate a difference.</strong> Find the first value where the program and your paper trace disagree. Change one thing in a copy. Run the same input again, then repeat a case that already worked.</li>
+<li><strong>Explain your decision.</strong> Try “I kept ___ because I observed ___.” Include one question the run leaves open. If the first result matched, try a nearby case that might expose a wrong rule.</li>
+</ol>
+<h2 id="two-examples-of-evidence">Two examples of evidence</h2>
+<h3 id="a-report-that-still-says-60">A report that still says 60%</h3>
+<p>A sample lab note might read, “I opened <code>battery.html</code>, pressed <strong>Show charge</strong> and saw 60%. I entered 42 and expected the note to change while I typed. It stayed at 60% until I pressed the button. I tried 37 and saw the same pattern. The browser reads the box when the button is pressed.”</p>
+<p>The first guess was useful. It led to a second test of <em>when</em> the browser reads the box. You can check both runs in the <a href="../examples/01/battery.html">battery example</a>.</p>
+<h3 id="a-build-that-succeeds-with-the-wrong-rule">A build that succeeds with the wrong rule</h3>
+<p>This is a worked example for practice. Use your own run and actual diagnostic for the Python lab. Start with 50% charge and a 20% reserve. The next leg costs 30 points. The dispatcher allows a landing exactly at reserve, so the hand prediction is one completed leg and 20% left.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="record-table">
+<thead>
+<tr>
+<th scope="col">Version of the stop test</th>
+<th scope="col">Observed example result</th>
+<th scope="col">Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="cell-heading" aria-hidden="true">Version of the stop test</span><code>projected &lt;= reserve</code></td>
+<td><span class="cell-heading" aria-hidden="true">Observed example result</span>0 legs, 50%</td>
+<td><span class="cell-heading" aria-hidden="true">Decision</span>Reject this change. It stops at equality.</td>
+</tr>
+<tr>
+<td><span class="cell-heading" aria-hidden="true">Version of the stop test</span><code>projected &lt; reserve</code></td>
+<td><span class="cell-heading" aria-hidden="true">Observed example result</span>1 leg, 20%</td>
+<td><span class="cell-heading" aria-hidden="true">Decision</span>Keep it for the boundary case.</td>
+</tr>
+<tr>
+<td><span class="cell-heading" aria-hidden="true">Version of the stop test</span>Restored rule with <code>40 20 3 5 30 1</code></td>
+<td><span class="cell-heading" aria-hidden="true">Observed example result</span>1 leg, 35%</td>
+<td><span class="cell-heading" aria-hidden="true">Decision</span>The earlier blocked route still stops in the right place.</td>
+</tr>
+</tbody>
+</table>
+</div><p>A successful compile establishes that Python could build the file. The route test checks what it does. Record your Python version, command, the actual error from the deliberate missing colon, the repair and the successful rebuild. Use the freshly compiled file for your tests. <a href="../chapters/06-compile-debug-and-document.html#62-build-a-known-working-version">Chapter 6 build and diagnostic</a></p>
+<h2 id="teach-yourself-an-unfamiliar-program">Teach yourself an unfamiliar program</h2>
+<p>Bloom’s revised taxonomy names six kinds of thinking. You can move between them. If designing a test feels difficult, return to a familiar input and follow one value. The weekly prompts emphasize <strong>analyzing</strong> how the parts work together, <strong>evaluating</strong> a claim against evidence and <strong>creating</strong> a test or solution of your own.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img src="../assets/blooms-taxonomy.png" alt="A six-level pyramid rises from Remember, Understand and Apply to Analyze, Evaluate and Create. A bracket highlights the last three. The list below gives a programming example at every level." loading="lazy" decoding="async"></a><figcaption><strong>Figure 1. Six ways to approach a programming problem.</strong> Select the illustration to enlarge it. The examples below follow the pyramid from its base to its tip. <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption>
+</figure>
+<h3 id="six-levels-in-the-rover-lab">Six levels in the Rover lab</h3>
+<ul>
+<li><strong>Remember.</strong> Recall the meaning of the reserve.</li>
+<li><strong>Understand.</strong> Describe what “at least 20%” means for the driver.</li>
+<li><strong>Apply.</strong> Subtract a leg cost from the charge on the gauge.</li>
+<li><strong>Analyze.</strong> Find the first row where the two dispatch rules make different decisions.</li>
+<li><strong>Evaluate.</strong> Use the dispatcher’s wording and a measured run to justify keeping one rule.</li>
+<li><strong>Create.</strong> Invent a new route where a tempting shortcut would send the rover to a stop it cannot reach.</li>
+</ul>
+<p>Close the worked example and predict what would happen with a different input. The part you can explain in your own words is a good starting point for your next lab. <a href="https://eric.ed.gov/?id=EJ667155">David Krathwohl’s 2002 overview of the revised taxonomy (ERIC summary)</a></p>
+<h2 id="work-on-paper-in-an-editor-or-with-an-assistant">Work on paper, in an editor or with an assistant</h2>
+<p>You can sketch a route by hand, type a short note or use the blank template. For a chart, label both axes and give the units. Add a sentence naming a value someone can check against the source data. With a screenshot, include the input and result as text so a reader can follow the test without the image.</p>
+<p>If an assignment permits AI help, keep a working version and give the assistant one small job. Use synthetic data. Keep personal information, instructor feedback and coursework containing private details in approved course systems.</p>
+<blockquote>
+<p>I’m testing a minimum reserve. Ask me for a prediction, then wait. Give one hint if I need it. Show which comparison you would change and why. Leave the rest of my program alone. Let me choose the test and decide whether to keep the edit.</p>
+</blockquote>
+<p>Compare the changed lines with your copy. Check a cited passage or run your own case. Label advice as a suggestion until you verify it. Note what the tool proposed, what you observed and what you decided. On paper you can do the same review by comparing the two versions in a chapter. <a href="../NOTEBOOK-STUDY-GUIDE.html">Optional notebook practice</a></p>
+<h2 id="when-you-get-stuck">When you get stuck</h2>
+<p>If a program fails before you reach the first example, you can still ask for help. Give the step, what you expected and the first message you saw. For instance, “I’m in 6.2. I typed <code>ls</code> and saw my folder, but I can’t find <code>rover.py</code>. How do I open the right folder?” Use Lamakū Course Questions for general questions or private UH email for individual concerns. Omit usernames and private folder names.</p>
+<p>Before stopping, write the filename, the last result you trust and the next test you want to try. That gives you a way back into the work.</p>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

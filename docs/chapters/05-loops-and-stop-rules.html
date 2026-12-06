@@ -10,9 +10,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner">
 <a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
-<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
 </div></header>
-<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 05 <span> / </span> Week 6 <span> / </span> 65–85 min</p><h1>Loops and the first leg a rover cannot take</h1><div class="tools"><a class="button small" href="../examples/05/route.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-05-loops-and-stop-rules.pdf">Chapter PDF</a><a href="../labs/ECE160-05-examples.zip" download>Chapter files (ZIP)</a><a href="05-loops-and-stop-rules.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#51-can-the-rover-skip-an-expensive-leg">5.1 Can the rover skip an expensive leg?</a></li><li><a href="#52-from-a-trace-to-the-repeated-steps">5.2 From a trace to the repeated steps</a></li><li><a href="#53-run-the-loop-you-traced">5.3 Run the loop you traced</a></li><li><a href="#54-design-an-investigation">5.4 Design an investigation</a></li><li><a href="#55-practice-and-feedback">5.5 Practice and feedback</a></li><li><a href="#56-rover-lab-memo-and-independent-demonstration">5.6 Rover lab, memo, and independent demonstration</a></li><li><a href="#57-recap-and-notebook-practice">5.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#51-can-the-rover-skip-an-expensive-leg">5.1 Can the rover skip an expensive leg?</a></li><li><a href="#52-from-a-trace-to-the-repeated-steps">5.2 From a trace to the repeated steps</a></li><li><a href="#53-run-the-loop-you-traced">5.3 Run the loop you traced</a></li><li><a href="#54-design-an-investigation">5.4 Design an investigation</a></li><li><a href="#55-practice-and-feedback">5.5 Practice and feedback</a></li><li><a href="#56-rover-lab-memo-and-independent-demonstration">5.6 Rover lab, memo, and independent demonstration</a></li><li><a href="#57-recap-and-notebook-practice">5.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> Think of a running total on a shopping list. After one item, the total you carry into the next row is the amount you’ve spent so far. Here you’ll carry two numbers from stop to stop, battery charge and completed legs. Each leg costs a whole number of battery percentage points.</p>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 05 <span> / </span> Week 6 <span> / </span> 65–85 min</p><h1>Loops and the first leg a rover cannot take</h1><div class="tools"><a class="button small" href="../examples/05/route.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-05-loops-and-stop-rules.pdf">Chapter PDF</a><a href="../labs/ECE160-05-examples.zip" download>Chapter files (ZIP)</a><a href="05-loops-and-stop-rules.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#51-can-the-rover-skip-an-expensive-leg">5.1 Can the rover skip an expensive leg?</a></li><li><a href="#52-from-a-trace-to-the-repeated-steps">5.2 From a trace to the repeated steps</a></li><li><a href="#53-run-the-loop-you-traced">5.3 Run the loop you traced</a></li><li><a href="#54-design-an-investigation">5.4 Design an investigation</a></li><li><a href="#55-practice-and-feedback">5.5 Practice and feedback</a></li><li><a href="#56-rover-lab-memo-and-independent-demonstration">5.6 Rover lab, memo, and independent demonstration</a></li><li><a href="#57-recap-and-notebook-practice">5.7 Recap and notebook practice</a></li></ol></nav><p class="rail-title">Weekly work</p><nav aria-label="Related weekly work" class="related-weeks"><a href="../labs/week-06.html">Week 6 · Stop at the first blocked leg</a></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#51-can-the-rover-skip-an-expensive-leg">5.1 Can the rover skip an expensive leg?</a></li><li><a href="#52-from-a-trace-to-the-repeated-steps">5.2 From a trace to the repeated steps</a></li><li><a href="#53-run-the-loop-you-traced">5.3 Run the loop you traced</a></li><li><a href="#54-design-an-investigation">5.4 Design an investigation</a></li><li><a href="#55-practice-and-feedback">5.5 Practice and feedback</a></li><li><a href="#56-rover-lab-memo-and-independent-demonstration">5.6 Rover lab, memo, and independent demonstration</a></li><li><a href="#57-recap-and-notebook-practice">5.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> Think of a running total on a shopping list. After one item, the total you carry into the next row is the amount you’ve spent so far. Here you’ll carry two numbers from stop to stop, battery charge and completed legs. Each leg costs a whole number of battery percentage points.</p>
 <p><strong>By the end.</strong> You’ll be able to write a loop for the route and explain why it stops at a particular leg. You’ll also design a test that exposes a wrong turn. This develops O1 (design an algorithm) and O3 (write, test, and debug a small program).</p>
 <h2 id="51-can-the-rover-skip-an-expensive-leg">5.1 Can the rover skip an expensive leg?</h2>
 <p>Your student club is sending parcels along a single path. The first parcel goes to a classroom, the second to a lab farther along, and the third to a room beyond the lab. Draw an arrow for each leg. If the rover cannot reach the lab, where is the third parcel? The person waiting in the last room needs a report that reflects where the cart actually stopped.</p>
@@ -20,7 +20,7 @@
 <p>A <strong>loop</strong> lets you write the instructions for one leg and then use them for each cost in turn. A <strong>counter</strong> records how many legs the rover has finished. Suppose it has finished one leg and you are only <em>considering</em> the next. What should the counter still show? It should say one until the rover accepts another leg. The charge should also match the end of the last completed leg. A fact you can rely on each time through a loop is a <strong>loop invariant</strong>.</p>
 <h2 id="52-from-a-trace-to-the-repeated-steps">5.2 From a trace to the repeated steps</h2>
 <p>Start at 50% with a 20% reserve. The legs cost 10, 25 and 1 points. In the table, <strong>candidate</strong> means the charge you <em>would</em> have after a leg. Work from the current gauge reading. If the candidate is exactly 20%, take the leg. If it is below 20%, leave the gauge and completed count as they were and stop.</p>
-<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="record-table">
 <thead>
 <tr>
 <th scope="col">Attempt</th>
@@ -34,22 +34,22 @@
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>50%</td>
-<td>10</td>
-<td>40%</td>
-<td>Take</td>
-<td>1</td>
-<td>40%</td>
+<td><span class="cell-heading" aria-hidden="true">Attempt</span>1</td>
+<td><span class="cell-heading" aria-hidden="true">Before</span>50%</td>
+<td><span class="cell-heading" aria-hidden="true">Cost in points</span>10</td>
+<td><span class="cell-heading" aria-hidden="true">Candidate</span>40%</td>
+<td><span class="cell-heading" aria-hidden="true">Action</span>Take</td>
+<td><span class="cell-heading" aria-hidden="true">Completed after</span>1</td>
+<td><span class="cell-heading" aria-hidden="true">Charge after</span>40%</td>
 </tr>
 <tr>
-<td>2</td>
-<td>40%</td>
-<td>25</td>
-<td>15%</td>
-<td>Stop</td>
-<td>1</td>
-<td>40%</td>
+<td><span class="cell-heading" aria-hidden="true">Attempt</span>2</td>
+<td><span class="cell-heading" aria-hidden="true">Before</span>40%</td>
+<td><span class="cell-heading" aria-hidden="true">Cost in points</span>25</td>
+<td><span class="cell-heading" aria-hidden="true">Candidate</span>15%</td>
+<td><span class="cell-heading" aria-hidden="true">Action</span>Stop</td>
+<td><span class="cell-heading" aria-hidden="true">Completed after</span>1</td>
+<td><span class="cell-heading" aria-hidden="true">Charge after</span>40%</td>
 </tr>
 </tbody>
 </table>
@@ -105,7 +105,7 @@ Final charge 20%
 <p><strong>Self-check.</strong> At 45% charge with a reserve of 20%, try the leg costs <code>[8, 19, 2]</code> in section 5.3. Mark the last stop where your parcel could be delivered. Predict both the number of completed legs and the final charge before running the example.</p>
 <p><strong>Check your result.</strong> Only the first leg runs, leaving 37%. The second leg would leave 18%, so the route ends there. The low cost of the third leg never enters the decision. A counter that already reads two at the stop has counted an attempted leg as a completed one.</p>
 <h2 id="56-rover-lab-memo-and-independent-demonstration">5.6 Rover lab, memo, and independent demonstration</h2>
-<p>Cover the worked loop. Write <strong>pseudocode</strong>, a plan in your own words that you could follow by hand. Start with “When I receive the list of costs, I …” Describe the starting charge and count, what you ask for each leg, when you stop, and which values you report. Walk through an empty route on paper.</p>
+<div class="related-weeks"><a href="../labs/week-06.html">Week 6 · Stop at the first blocked leg</a></div><p>Cover the worked loop. Write <strong>pseudocode</strong>, a plan in your own words that you could follow by hand. Start with “When I receive the list of costs, I …” Describe the starting charge and count, what you ask for each leg, when you stop, and which values you report. Walk through an empty route on paper.</p>
 <ol>
 <li>Make a fresh <code>route.html</code> in a separate folder. Copy the page tags and the output area from 5.3. Inside <code>&lt;script&gt;</code>, keep only the three input lines for <code>start</code>, <code>reserve</code>, and <code>costs</code>. Write the rest from your plan.</li>
 <li>Test a normal route, one ending exactly at reserve, a blocked middle leg, and an empty array. Record both count and charge. For a route of your own, choose one to eight whole-number costs from 1 to 100 points each and compare your program with rule B in the practice lab.</li>
@@ -125,5 +125,5 @@ Final charge 20%
 <p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
 <nav class="adjacent" aria-label="Neighboring chapters"><a href="04-decisions-and-input-checks.html"><small>Previous · Chapter 04</small>Decisions and input checks</a><a href="06-compile-debug-and-document.html"><small>Next · Chapter 06</small>Compile, troubleshoot, and document a Rover program</a></nav></article></div></main>
 <footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
-<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
 </body></html>

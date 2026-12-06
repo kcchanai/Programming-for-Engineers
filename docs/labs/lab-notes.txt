@@ -1,0 +1,29 @@
+ECE 160 · Notes for one test
+
+What decision am I checking? Who needs the result?
+
+Which file or version am I running? What did I type or press?
+
+Input and units
+
+My prediction and the reason for it
+
+Actual output or diagnostic from my run
+
+First difference, if any
+
+One change I tried and why
+
+Result after repeating the same case
+
+An earlier case I ran again and its result
+
+What I kept or restored, and one limit of the test
+
+Help I used, what I checked myself and what I decided
+
+Next time I will start with...
+
+For the Python lab, include your Python version, build and run commands,
+the compiler's actual message, the repair and the successful rebuild.
+Use the weekly assignment in Lamakū for submission instructions.

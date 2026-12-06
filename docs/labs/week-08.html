@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8 · Prepare for the individual Rover checkpoint · ECE 160</title>
+<meta name="description" content="Practice spotting a decision made with the wrong battery reading. Use the instructor’s fresh case and individual-work directions for the checkpoint.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 8 <span> / </span> Chapter 6</p>
+<h1>Prepare for the individual Rover checkpoint</h1><p class="purpose">Practice spotting a decision made with the wrong battery reading. Use the instructor’s fresh case and individual-work directions for the checkpoint.</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/06-compile-debug-and-document.html#62-build-a-known-working-version">6.2 Build a known working version</a></li><li><a href="../chapters/06-compile-debug-and-document.html#64-a-successful-build-can-still-give-a-wrong-answer">6.4 A successful build can still give a wrong answer</a></li><li><a href="../chapters/06-compile-debug-and-document.html#66-individual-build-record-and-transfer">6.6 Individual build record and transfer</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="ECE160-06-examples.zip" download>Download both Python files (ZIP)</a></li><li><a href="rover.py" download>Save rover.py</a></li><li><a href="check_rover.py" download>Save check_rover.py</a></li><li><a href="../Chapter%20PDFs/ECE160-06-compile-debug-and-document.pdf">Chapter 6 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> In a practice copy, compare <code>if projected &lt; reserve:</code> with <code>if charge &lt; reserve:</code>. Sketch the state of the rover just before it considers one more trip.</li><li><strong>Evaluate.</strong> Invent a route where the current charge is enough to meet the reserve but taking the next leg would leave too little. Predict each version’s result. Compile and run each saved version. Which decision differs first?</li><li><strong>Create.</strong> Repair and comment the rule in your own words. Recompile, run the fresh route and repeat an earlier test. Practice explaining your decision with the worked answer covered.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>Give yourself two columns headed “before moving” and “after moving.” Ask which column the dispatcher’s promise is about.</p></details>
+<h2>Evidence to keep</h2><p>For your own rehearsal, record your prediction, the changed line, the two compiled runs and the repeated check. Follow Lamakū for the individual checkpoint.</p>
+<p><a href="../chapters/06-compile-debug-and-document.html#66-individual-build-record-and-transfer">Full Chapter 6 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+<details class="build-steps"><summary>Python commands for a practice run</summary>
+<p>Open a terminal in the folder with both Python files. Use the same Python 3 command throughout. If your setup uses <code>python3</code> or <code>py -3</code>, substitute it for <code>python</code> in each line.</p>
+<p>Check your version.</p><pre><code>python --version</code></pre>
+<p>Save your source and build fresh bytecode.</p><pre><code>python -m compileall -b -f rover.py</code></pre>
+<p>If the build reports an error, save the message, fix the source and build again. An earlier bytecode file may still be there. After a successful build, predict the result, then run this route.</p>
+<pre><code>echo &quot;50 20 1 30&quot; | python rover.pyc</code></pre>
+<p>Use the same build to check the test cases.</p><pre><code>python check_rover.py</code></pre>
+<p><a href="../chapters/06-compile-debug-and-document.html#62-build-a-known-working-version">See the folder setup and expected output in 6.2</a></p></details>
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-07.html"><small>Previous · Week 7</small>Compile, repair and run the Python Rover</a><a href="../labs/week-09.html"><small>Next · Week 9</small>Give a function one job</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

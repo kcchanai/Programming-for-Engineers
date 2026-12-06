@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 · Test both sides of a limit · ECE 160</title>
+<meta name="description" content="Dispatch says the rover may land exactly at its reserve. Build a test that would catch a programmer who interpreted the word “exactly” differently.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 5 <span> / </span> Chapter 4</p>
+<h1>Test both sides of a limit</h1><p class="purpose">Dispatch says the rover may land exactly at its reserve. Build a test that would catch a programmer who interpreted the word “exactly” differently.</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/04-decisions-and-input-checks.html#44-test-exactly-at-a-boundary">4.4 Test exactly at a boundary</a></li><li><a href="../chapters/04-decisions-and-input-checks.html#46-checker-lab-and-independent-demonstration">4.6 Checker lab and independent demonstration</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="campus-rover.html">Try the Rover lab</a></li><li><a href="campus-rover-memo.html">Open the Rover memo</a></li><li><a href="ECE160-04-examples.zip" download>Chapter 4 files (ZIP)</a></li><li><a href="../Chapter%20PDFs/ECE160-04-decisions-and-input-checks.pdf">Chapter 4 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> Use a 50% start, 20% reserve and a single leg. Predict the decisions for costs of 31, 30 and 29 points, one run at a time. Write the projected charge beside each cost.</li><li><strong>Evaluate.</strong> Try each cost in the Rover lab using both rules. Which input distinguishes them? For a stopped route, check the value still on the gauge.</li><li><strong>Create.</strong> Choose a different starting charge and reserve. Design your own three tests just below, at and just above that reserve. Explain which comparison you would give the dispatcher.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>Change only one cost between runs. A larger cost leaves less charge. Check the projected charge before comparing it with the minimum.</p></details>
+<h2>Evidence to keep</h2><p>Save a short comparison of predicted and observed decisions. Circle the one row that would expose a change in the comparison sign.</p>
+<p><a href="../chapters/04-decisions-and-input-checks.html#46-checker-lab-and-independent-demonstration">Full Chapter 4 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-04.html"><small>Previous · Week 4</small>Catch a plausible wrong answer</a><a href="../labs/week-06.html"><small>Next · Week 6</small>Stop at the first blocked leg</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

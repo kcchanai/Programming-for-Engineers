@@ -10,9 +10,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner">
 <a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
-<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
 </div></header>
-<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 11 <span> / </span> Weeks 15–16 <span> / </span> 75–95 min</p><h1>Revising a tool and handing it to another person</h1><div class="tools"><a class="button small" href="../examples/11/balance.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-11-revision-and-handoff.pdf">Chapter PDF</a><a href="../labs/ECE160-11-examples.zip" download>Chapter files (ZIP)</a><a href="11-revision-and-handoff.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</a></li><li><a href="#112-choose-tests-before-revising">11.2 Choose tests before revising</a></li><li><a href="#113-run-and-inspect-the-revision">11.3 Run and inspect the revision</a></li><li><a href="#114-write-a-quick-start-that-someone-can-use">11.4 Write a quick-start that someone can use</a></li><li><a href="#115-practice-and-feedback">11.5 Practice and feedback</a></li><li><a href="#116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</a></li><li><a href="#117-recap-and-notebook-practice">11.7 Recap and notebook practice</a></li></ol></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</a></li><li><a href="#112-choose-tests-before-revising">11.2 Choose tests before revising</a></li><li><a href="#113-run-and-inspect-the-revision">11.3 Run and inspect the revision</a></li><li><a href="#114-write-a-quick-start-that-someone-can-use">11.4 Write a quick-start that someone can use</a></li><li><a href="#115-practice-and-feedback">11.5 Practice and feedback</a></li><li><a href="#116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</a></li><li><a href="#117-recap-and-notebook-practice">11.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> When you work on your own project, bring your first version and your instructor’s feedback. The cart example below supplies its own starting point. In the worked example, positive and negative forces point in opposite directions. In your own project you’ll choose one change, then repeat an earlier test to see if a result you relied on still works. That repeated check is a <strong>regression test</strong>.</p>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap"><a class="back" href="../index.html#table-of-contents">← All chapters</a><p class="eyebrow">Chapter 11 <span> / </span> Weeks 15–16 <span> / </span> 75–95 min</p><h1>Revising a tool and handing it to another person</h1><div class="tools"><a class="button small" href="../examples/11/balance.html">Run the example <span aria-hidden="true">↗</span></a><a href="../Chapter%20PDFs/ECE160-11-revision-and-handoff.pdf">Chapter PDF</a><a href="../labs/ECE160-11-examples.zip" download>Chapter files (ZIP)</a><a href="11-revision-and-handoff.md" download>Markdown</a></div></div></div><div class="wrap reading-layout"><aside class="section-rail"><p class="rail-title">In this chapter</p><nav aria-label="Chapter sections"><ol><li><a href="#111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</a></li><li><a href="#112-choose-tests-before-revising">11.2 Choose tests before revising</a></li><li><a href="#113-run-and-inspect-the-revision">11.3 Run and inspect the revision</a></li><li><a href="#114-write-a-quick-start-that-someone-can-use">11.4 Write a quick-start that someone can use</a></li><li><a href="#115-practice-and-feedback">11.5 Practice and feedback</a></li><li><a href="#116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</a></li><li><a href="#117-recap-and-notebook-practice">11.7 Recap and notebook practice</a></li></ol></nav><p class="rail-title">Weekly work</p><nav aria-label="Related weekly work" class="related-weeks"><a href="../labs/week-15.html">Week 15 · Turn feedback into a test</a><a href="../labs/week-16.html">Week 16 · Hand off a tool someone else can run</a></nav></aside><article class="prose"><details class="section-mobile"><summary>In this chapter</summary><nav aria-label="Section links"><ol><li><a href="#111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</a></li><li><a href="#112-choose-tests-before-revising">11.2 Choose tests before revising</a></li><li><a href="#113-run-and-inspect-the-revision">11.3 Run and inspect the revision</a></li><li><a href="#114-write-a-quick-start-that-someone-can-use">11.4 Write a quick-start that someone can use</a></li><li><a href="#115-practice-and-feedback">11.5 Practice and feedback</a></li><li><a href="#116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</a></li><li><a href="#117-recap-and-notebook-practice">11.7 Recap and notebook practice</a></li></ol></nav></details><p><strong>Before you start.</strong> When you work on your own project, bring your first version and your instructor’s feedback. The cart example below supplies its own starting point. In the worked example, positive and negative forces point in opposite directions. In your own project you’ll choose one change, then repeat an earlier test to see if a result you relied on still works. That repeated check is a <strong>regression test</strong>.</p>
 <p><strong>By the end.</strong> You’ll be able to use feedback to improve one behavior, test it and an earlier case, and hand someone files they can run on their own. Your investigation and revision provide evidence for O3 (write, test, and debug).</p>
 <h2 id="111-what-does-close-enough-to-balanced-mean">11.1 What does “close enough to balanced” mean?</h2>
 <p>A lab partner tries two opposing pulls and sees a small net force left on the screen. “Is that close enough to zero for our test?” You need two details before you can answer.</p>
@@ -26,7 +26,7 @@
 <p>The partner’s pulls are +8 N, −3 N, and −5.5 N. Cover the decisions in the table. After the first two pulls the net is +5 N. The last pull takes it past zero to −0.5 N. With the forces held fixed, what will change when the partner narrows the allowed tolerance from 0.5 N to 0.25 N? Also keep an old case handy. The pulls +8, −3, and −5 N sum to zero and should pass even with a tolerance of zero.</p>
 <figure><a href="../figures/11-net-force-tolerance-bands.svg"><img src="../figures/11-net-force-tolerance-bands.png" alt="With a net force of −0.5 N, the test point falls on the closed endpoint of the ±0.5 N band and outside the narrower ±0.25 N band. The axes share a scale." loading="lazy" decoding="async"></a><figcaption><strong>Figure 11.1. One net force under two tolerances.</strong> The pulls of +8, −3, and −5.5 N give the same net on both lines. Follow −0.5 N from one band to the other. Which acceptance decision changes? Use −0.75 N to check the outside of the wider band.</figcaption>
 </figure>
-<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="record-table">
 <thead>
 <tr>
 <th scope="col">Behavior to preserve or change</th>
@@ -36,29 +36,29 @@
 </thead>
 <tbody>
 <tr>
-<td>Previously balanced</td>
-<td>Net 0 N, tolerance 0 N</td>
-<td>Within tolerance</td>
+<td><span class="cell-heading" aria-hidden="true">Behavior to preserve or change</span>Previously balanced</td>
+<td><span class="cell-heading" aria-hidden="true">Test</span>Net 0 N, tolerance 0 N</td>
+<td><span class="cell-heading" aria-hidden="true">Expected decision</span>Within tolerance</td>
 </tr>
 <tr>
-<td>Negative boundary</td>
-<td>Net −0.5 N, tolerance 0.5 N</td>
-<td>Within tolerance</td>
+<td><span class="cell-heading" aria-hidden="true">Behavior to preserve or change</span>Negative boundary</td>
+<td><span class="cell-heading" aria-hidden="true">Test</span>Net −0.5 N, tolerance 0.5 N</td>
+<td><span class="cell-heading" aria-hidden="true">Expected decision</span>Within tolerance</td>
 </tr>
 <tr>
-<td>Positive boundary</td>
-<td>Net +0.5 N, tolerance 0.5 N</td>
-<td>Within tolerance</td>
+<td><span class="cell-heading" aria-hidden="true">Behavior to preserve or change</span>Positive boundary</td>
+<td><span class="cell-heading" aria-hidden="true">Test</span>Net +0.5 N, tolerance 0.5 N</td>
+<td><span class="cell-heading" aria-hidden="true">Expected decision</span>Within tolerance</td>
 </tr>
 <tr>
-<td>Outside the chosen band</td>
-<td>Net −0.75 N, tolerance 0.5 N</td>
-<td>Outside tolerance</td>
+<td><span class="cell-heading" aria-hidden="true">Behavior to preserve or change</span>Outside the chosen band</td>
+<td><span class="cell-heading" aria-hidden="true">Test</span>Net −0.75 N, tolerance 0.5 N</td>
+<td><span class="cell-heading" aria-hidden="true">Expected decision</span>Outside tolerance</td>
 </tr>
 <tr>
-<td>Invalid request</td>
-<td>Negative tolerance</td>
-<td>Explain the input error</td>
+<td><span class="cell-heading" aria-hidden="true">Behavior to preserve or change</span>Invalid request</td>
+<td><span class="cell-heading" aria-hidden="true">Test</span>Negative tolerance</td>
+<td><span class="cell-heading" aria-hidden="true">Expected decision</span>Explain the input error</td>
 </tr>
 </tbody>
 </table>
@@ -181,7 +181,7 @@ magnitude of 0.5 N. Activate Evaluate.&lt;/p&gt;
 <p><strong>Self-check.</strong> A teammate wants to check the edge of a 0.50 N tolerance band. Set the tolerance to <code>0.50</code> and enter a single force of <code>-0.50</code> N. Predict the decision and select <strong>Evaluate</strong>. Repeat with <code>-0.51</code> N. Which measurement first falls outside?</p>
 <p><strong>Check your result.</strong> The first run gives <code>Within tolerance</code>, the second <code>Outside tolerance</code>. Their magnitudes are 50 and 51 hundredths of a newton. The boundary includes exactly 50. Give the teammate both inputs and both expected decisions so they can reproduce the distinction.</p>
 <h2 id="116-capstone-handoff-and-individual-explanation">11.6 Capstone handoff and individual explanation</h2>
-<p><strong>Week 15.</strong> Read the feedback on your first version. Choose one comment you can turn into a test. For example, if a reader says “I can’t tell which way the net force points,” write the input they tried and the words you want them to see. If you’re unsure what a comment means, ask your instructor about that one result. Keep a working copy, revise your tool, rerun the changed case and an earlier one, and write a quick-start with a known answer.</p>
+<div class="related-weeks"><a href="../labs/week-15.html">Week 15 · Turn feedback into a test</a><a href="../labs/week-16.html">Week 16 · Hand off a tool someone else can run</a></div><p><strong>Week 15.</strong> Read the feedback on your first version. Choose one comment you can turn into a test. For example, if a reader says “I can’t tell which way the net force points,” write the input they tried and the words you want them to see. If you’re unsure what a comment means, ask your instructor about that one result. Keep a working copy, revise your tool, rerun the changed case and an earlier one, and write a quick-start with a known answer.</p>
 <p><strong>Week 16.</strong> In Lamakū, hand in the saved source, your expected and observed test results, the quick-start, and your own explanation. Check the assignment for the presentation format. If a restricted portfolio is offered, use a non-identifying excerpt.</p>
 <p>For your individual explanation, start with an unfamiliar input. Predict the result, run it, and point to the step that decided it. Then explain which feedback led you to change something and one question your tests leave open. You can practise with the sentence “I chose ___ because I observed ___.” If AI helped, include what it suggested, what you checked, and what you decided.</p>
 <h2 id="117-recap-and-notebook-practice">11.7 Recap and notebook practice</h2>
@@ -195,5 +195,5 @@ magnitude of 0.5 N. Activate Evaluate.&lt;/p&gt;
 <p>Edition 0.6.1. Credit this chapter by title and edition. Original text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original source code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Include the <a href="../LICENSE-CODE.txt">2026 software notice</a> when redistributing code.</p>
 <nav class="adjacent" aria-label="Neighboring chapters"><a href="10-designing-an-engineering-tool.html"><small>Previous · Chapter 10</small>Designing and building a small engineering tool</a><a href="../index.html#table-of-contents"><small>Book navigation</small>All chapters</a></nav></article></div></main>
 <footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
-<nav aria-label="Book resources"><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
 </body></html>

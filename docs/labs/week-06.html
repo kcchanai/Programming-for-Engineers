@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 · Stop at the first blocked leg · ECE 160</title>
+<meta name="description" content="One leg costs more charge than the rover can spare. The next leg costs very little. Can the rover reach the start of that cheaper leg?">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 6 <span> / </span> Chapter 5</p>
+<h1>Stop at the first blocked leg</h1><p class="purpose">One leg costs more charge than the rover can spare. The next leg costs very little. Can the rover reach the start of that cheaper leg?</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/05-loops-and-stop-rules.html#52-from-a-trace-to-the-repeated-steps">5.2 From a trace to the repeated steps</a></li><li><a href="../chapters/05-loops-and-stop-rules.html#53-run-the-loop-you-traced">5.3 Run the loop you traced</a></li><li><a href="../chapters/05-loops-and-stop-rules.html#54-design-an-investigation">5.4 Design an investigation</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="campus-rover.html">Try the Rover lab</a></li><li><a href="campus-rover-memo.html">Open the Rover memo</a></li><li><a href="../examples/05/route.html">Open the example</a></li><li><a href="ECE160-05-examples.zip" download>Chapter 5 files (ZIP)</a></li><li><a href="../Chapter%20PDFs/ECE160-05-loops-and-stop-rules.pdf">Chapter 5 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> Read a route like a line of connected stops. Trace 40% starting charge, a 20% reserve and costs of 5, 30 and 1. Mark the last stop reached and the first route decision that matters.</li><li><strong>Evaluate.</strong> Compare stopping with skipping. Would a final count alone tell you where the trip went wrong? Test an empty list in your JavaScript copy. The browser practice lab accepts routes with at least one leg.</li><li><strong>Create.</strong> Cover the worked loop. Write the plan in your own words and build the loop from it. Report the first blocked leg, counting from 1, or <code>none</code>. Test a normal route, an exact landing, a blocked middle leg and an empty array.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>Run a route by hand before writing the loop. At which point should a leg count as completed? Update the stored charge and count together only after that decision.</p></details>
+<h2>Evidence to keep</h2><p>Keep your plan, source and trace. In your memo show the first disagreement, your change or practice fault, a repeated test and one thing the battery model leaves out.</p>
+<p><a href="../chapters/05-loops-and-stop-rules.html#56-rover-lab-memo-and-independent-demonstration">Full Chapter 5 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-05.html"><small>Previous · Week 5</small>Test both sides of a limit</a><a href="../labs/week-07.html"><small>Next · Week 7</small>Compile, repair and run the Python Rover</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

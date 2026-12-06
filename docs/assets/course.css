@@ -177,3 +177,114 @@ img { max-width: 100%; height: auto; }
   .prose figure, .prose tr { break-inside: avoid; }
   .prose pre { white-space: pre-wrap; }
 }
+
+/* Shared navigation and chapter-to-lab links. */
+body { overflow-wrap: anywhere; }
+.mast-inner, .mast nav { flex-wrap: wrap; }
+.mast-inner { padding-block: .75rem; row-gap: .6rem; }
+.mast nav { gap: .25rem 1.2rem; }
+.mast nav a { padding-block: .3rem; }
+.unit-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
+.unit-heading h3 { font-size: 1.2rem; }
+.unit-heading a { font-size: .94rem; font-weight: 600; }
+.unit + .unit { margin-top: 2.2rem; }
+.unit .chapter-list { margin-top: .8rem; }
+.related-weeks { display: grid; gap: .4rem; }
+.section-rail .rail-title:not(:first-child) { margin-top: 1.3rem; }
+.prose .related-weeks { margin-block: .9rem; border-left: 3px solid #689583; padding: .65rem 1rem; background: var(--wash); }
+.prose .related-weeks a { font-weight: 600; }
+.weekly { max-width: 63rem; margin-block: 2.9rem 4rem; }
+.weekly h1 { font-size: clamp(2.55rem, 5vw, 4rem); margin: .45rem 0 1rem; }
+.weekly .lede { max-width: 65ch; font-size: 1.13rem; }
+.week-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.3rem; font-size: .95rem; font-weight: 600; }
+.week-group, .topic-directory { margin-top: 2.4rem; }
+.weekly h2 { font-size: clamp(1.65rem, 2.8vw, 2.1rem); margin: 0 0 .8rem; }
+.week-list, .topic-directory ul, .work-links ul { margin: 0; list-style: none; padding: 0; }
+.week-list, .topic-directory ul { border-top: 2px solid var(--ink); }
+.week-list li { display: flex; align-items: baseline; gap: .25rem 1.5rem; }
+.week-link { display: grid; flex: 1; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .5rem; color: var(--ink); text-decoration: none; padding-block: .95rem; }
+.week-link:hover strong, .topic-directory a:hover { text-decoration: underline; }
+.week-link span { color: var(--green); font-weight: 600; }
+.chapter-reference { font-size: .9rem; }
+.download-row { margin-block: 2.2rem; }
+.topic-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 2rem; }
+.topic-directory a { display: flex; align-items: baseline; justify-content: space-between; gap: .55rem; padding-block: .55rem; text-decoration: none; }
+.topic-directory span { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.week-list li, .topic-directory li, .work-links li { border-bottom: 1px solid var(--rule); }
+.purpose { max-width: 68ch; font-size: 1.13rem; }
+.work-layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.45fr); align-items: start; gap: clamp(2rem, 5vw, 4.5rem); padding-block: 2.3rem 4rem; }
+.work-links h2 { font: 700 1.05rem var(--sans); letter-spacing: 0; }
+.work-links ul { margin: .35rem 0 1.6rem; }
+.work-links a { display: block; padding-block: .5rem; font-size: .95rem; }
+.work-steps > h2:first-child { margin-top: 0; }
+.work-steps ol { margin: 1rem 0 1.3rem; }
+.work-steps li { margin-bottom: .85rem; padding-left: .25rem; }
+.work-steps li::marker { color: var(--green); font-weight: 700; }
+.work-steps details { padding: .75rem 1rem; margin-block: 1rem; border: 1px solid var(--rule); }
+.work-steps details.hint { border: 0; border-left: 3px solid var(--green); background: var(--wash); }
+.work-steps summary { color: var(--green); font-weight: 650; }
+.work-steps details p { margin: .8rem 0 .2rem; }
+.thinking figure { text-align: center; }
+.prose img[src$="blooms-taxonomy.png"] { width: min(100%, 23rem); }
+.assignment-note { color: var(--muted); font-size: .95rem; }
+
+/* Keep the original table headers for assistive technology at every size. */
+.table-scroll { container: table / inline-size; }
+.cell-heading { display: none; }
+@container table (max-width: 36rem) {
+  .record-table, .record-table tbody { display: block; }
+  .record-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .record-table tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); border-top: 1px solid var(--rule); padding-block: .3rem; }
+  .record-table td { min-width: 0; border: 0; }
+  .cell-heading { display: block; color: var(--muted); font-size: .9em; font-weight: 650; }
+}
+@container table (max-width: 22rem) {
+  .prose table:not(.record-table) { table-layout: fixed; }
+  .prose th, .prose td { padding: .3rem; overflow-wrap: anywhere; }
+}
+@media (max-width: 62rem) {
+  .mast nav { gap: .35rem 1rem; }
+  .brand-title { display: none; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.8rem; }
+  .hero h1 { font-size: 6.2vw; }
+}
+@media (max-width: 47rem) {
+  .work-layout, .topic-directory { grid-template-columns: minmax(0, 1fr); }
+  .work-layout { gap: 1rem; padding-top: 1.6rem; }
+  .work-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .work-links h2 { grid-row: 1; }
+  .week-list li { display: block; padding: .8rem 0; }
+  .week-link { display: block; padding: 0; }
+  .week-link span { display: block; font-size: .9rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(1.8rem, 12vw, 4.5rem); }
+  .hero .cover { max-width: 31rem; }
+  .brand-title { display: inline; font-size: .9rem; }
+  .mast-inner { display: block; }
+  .brand { width: fit-content; }
+  .mast nav { margin-top: .45rem; gap: 0 .85rem; }
+  .mast nav a { font-size: .87rem; }
+  .hero h1, .guide h1, .weekly h1, .chapter-intro h1 { overflow-wrap: anywhere; }
+  .section-mobile ol { padding-left: .25rem; }
+  .weekly { margin-block: 2rem; }
+}
+@media (max-width: 35rem) {
+  .work-links { display: block; }
+  .work-links li:last-child { border-bottom: 0; }
+  .work-links ul { margin-bottom: .8rem; }
+  .work-links a { padding-block: .35rem; }
+  .hero .eyebrow { letter-spacing: .065em; }
+  .hero { padding-block: 1.8rem; }
+  .chapter-intro h1, .guide h1, .weekly h1 { font-size: clamp(1.85rem, 9vw, 2.7rem); }
+  .week-jumps { gap: .4rem .95rem; }
+  .tools { gap: .6rem 1rem; }
+  .tools .button { width: fit-content; }
+  .prose pre { padding-inline: .5rem; }
+  .work-steps details { padding: .6rem .7rem; }
+  .week-link, .related-weeks, .footer-inner nav, .mast nav { min-width: 0; }
+}
+@media print {
+  .work-layout { display: block; }
+  .work-steps details > * { display: block; }
+  .week-list li, .work-steps li { break-inside: avoid; }
+}

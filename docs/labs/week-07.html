@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 · Compile, repair and run the Python Rover · ECE 160</title>
+<meta name="description" content="A successful build and a correct route answer two different questions. Collect evidence for both in your terminal.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 7 <span> / </span> Chapter 6</p>
+<h1>Compile, repair and run the Python Rover</h1><p class="purpose">A successful build and a correct route answer two different questions. Collect evidence for both in your terminal.</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/06-compile-debug-and-document.html#62-build-a-known-working-version">6.2 Build a known working version</a></li><li><a href="../chapters/06-compile-debug-and-document.html#63-cause-and-repair-a-compiler-error">6.3 Cause and repair a compiler error</a></li><li><a href="../chapters/06-compile-debug-and-document.html#64-a-successful-build-can-still-give-a-wrong-answer">6.4 A successful build can still give a wrong answer</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="ECE160-06-examples.zip" download>Download both Python files (ZIP)</a></li><li><a href="rover.py" download>Save rover.py</a></li><li><a href="check_rover.py" download>Save check_rover.py</a></li><li><a href="../Chapter%20PDFs/ECE160-06-compile-debug-and-document.pdf">Chapter 6 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> Extract the chapter ZIP. Open its <code>labs</code> folder and find <code>rover.py</code> and <code>check_rover.py</code> together. Follow 6.2 to build and run the working version. Predict the result for <code>50 20 1 30</code> before the run.</li><li><strong>Evaluate.</strong> Remove the loop colon in a practice copy. Compile again and record the diagnostic. Restore the colon, save and rebuild successfully. Next try the comparison change in 6.4. Which problem appears only when you run the bytecode?</li><li><strong>Create.</strong> Repair the comparison, comment the reason and recompile. Add a hand-predicted route to the test runner, then run it alongside the original cases. Explain what that new route tests.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>Use <code>ls</code> to check your folder. After a compiler error, an older <code>rover.pyc</code> may still be present. Wait for a successful fresh build before running it. Follow 6.2 for the exact commands on your setup.</p></details>
+<h2>Evidence to keep</h2><p>Submit your commented <code>rover.py</code> and build and test record in Lamakū. Include the Python version, commands, diagnostic and repair, plus predicted and observed results before and after the logic fix and an earlier test you reran.</p>
+<p><a href="../chapters/06-compile-debug-and-document.html#66-individual-build-record-and-transfer">Full Chapter 6 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+<details class="build-steps"><summary>Python commands for a practice run</summary>
+<p>Open a terminal in the folder with both Python files. Use the same Python 3 command throughout. If your setup uses <code>python3</code> or <code>py -3</code>, substitute it for <code>python</code> in each line.</p>
+<p>Check your version.</p><pre><code>python --version</code></pre>
+<p>Save your source and build fresh bytecode.</p><pre><code>python -m compileall -b -f rover.py</code></pre>
+<p>If the build reports an error, save the message, fix the source and build again. An earlier bytecode file may still be there. After a successful build, predict the result, then run this route.</p>
+<pre><code>echo &quot;50 20 1 30&quot; | python rover.pyc</code></pre>
+<p>Use the same build to check the test cases.</p><pre><code>python check_rover.py</code></pre>
+<p><a href="../chapters/06-compile-debug-and-document.html#62-build-a-known-working-version">See the folder setup and expected output in 6.2</a></p></details>
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-06.html"><small>Previous · Week 6</small>Stop at the first blocked leg</a><a href="../labs/week-08.html"><small>Next · Week 8</small>Prepare for the individual Rover checkpoint</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>

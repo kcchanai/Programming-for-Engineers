@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 · Give a function one job · ECE 160</title>
+<meta name="description" content="Two people need the same velocity. One wants a label on a screen and the other needs a number for a calculation.">
+<meta name="theme-color" content="#113e3d">
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/reader.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="../index.html"><span class="brand-code">ECE 160</span><span class="brand-title">Programming for Engineers</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#table-of-contents">Chapters</a><a href="../labs/index.html" aria-current="page">Weekly labs</a><a href="../labs/lab-notes.html">Lab notes</a><a href="../getting-started.html">Study guide</a><a href="../labs/campus-rover.html">Rover lab</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="chapter-intro"><div class="wrap">
+<a class="back" href="index.html">← Weekly labs and projects</a>
+<p class="eyebrow">Week 9 <span> / </span> Chapter 7</p>
+<h1>Give a function one job</h1><p class="purpose">Two people need the same velocity. One wants a label on a screen and the other needs a number for a calculation.</p></div></div>
+<div class="wrap work-layout">
+<aside class="work-links"><h2>Read first</h2><ul><li><a href="../chapters/07-functions-and-known-answers.html#72-specify-the-contract-before-implementing-it">7.2 Specify the contract before implementing it</a></li><li><a href="../chapters/07-functions-and-known-answers.html#73-run-the-calculation-and-its-caller">7.3 Run the calculation and its caller</a></li><li><a href="../chapters/07-functions-and-known-answers.html#74-predict-the-direction-then-try-a-defect">7.4 Predict the direction, then try a defect</a></li></ul>
+<h2>Files and examples</h2><ul><li><a href="../examples/07/velocity.html">Open the example</a></li><li><a href="ECE160-07-examples.zip" download>Chapter 7 files (ZIP)</a></li><li><a href="../Chapter%20PDFs/ECE160-07-functions-and-known-answers.pdf">Chapter 7 PDF</a></li></ul></aside>
+<article class="prose work-steps"><h2>Try it yourself</h2><ol><li><strong>Analyze.</strong> Label the four inputs in the example. For a cart at 7 m at 2 s and 1 m at 5 s, predict the sign first. Then calculate the change in position and the time between readings.</li><li><strong>Evaluate.</strong> Compare a stationary cart over a real interval with two readings at the same time. Which case should return zero? Which one should flag an unusable time interval?</li><li><strong>Create.</strong> Cover the worked function body and implement <code>averageVelocity</code> from its contract. Test the backward trip and both time cases. Find the separate line that adds the unit for the reader.</li></ol>
+<details class="hint"><summary>Show a hint</summary><p>Put the first pair of readings in the first two argument positions. Check the end time before dividing. Ask what the caller can do with a number that it cannot do with a label.</p></details>
+<h2>Evidence to keep</h2><p>Keep the contract, your function, predicted and observed returns, and a display example. Explain the difference between the value returned and the text shown.</p>
+<p><a href="../chapters/07-functions-and-known-answers.html#76-motion-lab-connection-and-independent-demonstration">Full Chapter 7 task</a> · <a href="lab-notes.html">How to record a test</a> · <a href="lab-notes.txt" download>Blank notes (TXT)</a></p>
+
+<details class="thinking"><summary>Why analyze, evaluate and create?</summary>
+<p>Analyzing a program helps you find the decision that matters. Evaluating it means choosing evidence that could change your mind. Creating a new case tells you how much you can do on your own. You can go back to a simpler step whenever it helps.</p>
+<figure><a href="../assets/blooms-taxonomy.png"><img loading="lazy" src="../assets/blooms-taxonomy.png" width="1199" height="1312" alt="Bloom’s revised taxonomy groups Analyze, Evaluate and Create above Remember, Understand and Apply."></a>
+<figcaption><a href="lab-notes.html#six-levels-in-the-rover-lab">All six levels in text with Rover examples</a> · <a href="../ATTRIBUTIONS.html#ece-211-materials">Figure credit</a></figcaption></figure></details>
+<p class="assignment-note">Check Lamakū for submission directions and the help allowed on individual work.</p>
+<nav class="adjacent" aria-label="Week navigation"><a href="../labs/week-08.html"><small>Previous · Week 8</small>Prepare for the individual Rover checkpoint</a><a href="../labs/week-10.html"><small>Next · Week 10</small>Keep a missing measurement visible</a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>ECE 160</strong> · Kapiʻolani Community College<small>Fall 2027 · Edition 0.6.1</small></div>
+<nav aria-label="Book resources"><a href="../topics.html">Topic index</a><a href="../OUTCOME-MAP.html">Learning outcomes</a><a href="../NOTEBOOK-STUDY-GUIDE.html">Notebook practice</a><a href="../LICENSE.html">License and reuse</a><a href="../ATTRIBUTIONS.html">Attributions</a></nav></div></footer>
+</body></html>
